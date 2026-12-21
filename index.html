@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme: Reading Characters &amp; Plot — Adaptive Workbook</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --ink:#1f2545; --ink-soft:#4a4f6e; --paper:#fdfbf4; --card:#ffffff; --line:#e7e2d2;
+    --coral:#f0654f; --coral-dark:#d34a36; --gold:#f6b73c; --gold-dark:#cf9412;
+    --teal:#2c8c8c; --teal-soft:#e3f2f0; --navy:#1f2545;
+    --green:#3fa164; --green-soft:#e6f4ec; --red-soft:#fbe7e2;
+    --purple:#6c5ce7; --purple-soft:#eceaff;
+    --shadow:0 10px 30px rgba(31,37,69,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Arial,Helvetica,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 6%, rgba(246,183,60,.16), transparent 38%),
+      radial-gradient(circle at 88% 14%, rgba(44,140,140,.13), transparent 40%),
+      var(--paper);
+    line-height:1.6;padding:24px 16px 90px;min-height:100vh;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    text-align:center;padding:32px 24px 34px;margin-bottom:14px;
+    background:linear-gradient(135deg,#1f2545,#2c3566);border-radius:28px;color:#fff;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  header.hero::after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;
+    border-radius:50%;background:radial-gradient(circle,rgba(246,183,60,.32),transparent 70%);}
+  .tag{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    font-size:.72rem;color:var(--gold);background:rgba(246,183,60,.14);padding:6px 14px;border-radius:999px;margin-bottom:14px;}
+  .school-logo{display:block;margin:0 auto 16px;max-width:300px;width:70%;height:auto;
+    background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 6px 18px rgba(31,37,69,.18)}
+  .cert-logo{display:block;margin:0 auto 10px;max-width:230px;width:60%;height:auto}
+  header.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:2.3rem;line-height:1.12;margin-bottom:8px}
+  header.hero p{color:#cfd3ec;font-size:1.02rem;max-width:560px;margin:0 auto}
+
+  /* ---------- ENTRY / PLACEMENT GATE ---------- */
+  .gate{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 26px 28px;
+    margin-bottom:26px;box-shadow:var(--shadow)}
+  .gate h2{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:1.5rem;margin-bottom:6px}
+  .gate p.lead{color:var(--ink-soft);margin-bottom:18px}
+  .gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.gate-grid{grid-template-columns:1fr}}
+  .field label{display:block;font-weight:800;color:var(--ink-soft);margin-bottom:6px;font-size:.95rem}
+  .field .hint{font-size:.78rem;color:var(--ink-soft);font-style:italic;margin-top:4px}
+  .field input, .field select{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 14px;
+    font-family:Arial,Helvetica,sans-serif;font-size:1rem;font-weight:700;color:var(--ink);background:#fff}
+  .field input:focus, .field select:focus{outline:none;border-color:var(--gold)}
+  .gate-actions{margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .build-btn{border:none;cursor:pointer;background:var(--teal);color:#fff;font-family:Arial,Helvetica,sans-serif;
+    font-weight:800;font-size:1.05rem;padding:13px 26px;border-radius:14px;transition:.15s}
+  .build-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .gate-note{font-size:.82rem;color:var(--ink-soft);font-style:italic}
+
+  /* placement readout */
+  .placement{display:none;margin-top:20px;border-radius:16px;padding:18px 20px;border:2px dashed var(--teal);
+    background:var(--teal-soft)}
+  .placement.show{display:block;animation:pop .35s ease}
+  .placement h3{font-family:Arial,Helvetica,sans-serif;font-size:1.15rem;margin-bottom:8px;color:var(--navy)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+  .chip{font-weight:800;font-size:.78rem;letter-spacing:.04em;padding:6px 12px;border-radius:999px;
+    background:#fff;border:1.5px solid var(--line);color:var(--ink-soft)}
+  .chip.tier{color:#fff;border:none}
+  .chip.t-support{background:var(--purple)}
+  .chip.t-core{background:var(--teal)}
+  .chip.t-push{background:var(--coral)}
+  .chip.route{background:var(--gold-dark);color:#fff;border:none}
+  .placement .why{font-size:.9rem;color:var(--ink-soft);margin-top:6px}
+
+  /* the rest of the workbook is hidden until placed */
+  #workbook{display:none}
+  #workbook.show{display:block}
+
+  /* ---------- NAME BAR ---------- */
+  .namebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 18px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .namebar label{font-weight:800;color:var(--ink-soft)}
+  .namebar .who-pill{font-weight:800;color:var(--navy);background:var(--teal-soft);border:1.5px solid var(--teal);
+    padding:8px 16px;border-radius:10px}
+
+  /* ---------- PROGRESS ---------- */
+  .progress{position:sticky;top:8px;z-index:20;margin-bottom:24px;
+    background:rgba(253,251,244,.92);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;box-shadow:var(--shadow)}
+  .progress .bar{flex:1;height:10px;background:#ece6d6;border-radius:99px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s ease}
+  .progress .pct{font-weight:800;color:var(--teal);font-size:.9rem;min-width:42px;text-align:right}
+
+  /* ---------- SECTION CARD ---------- */
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:26px 26px 28px;margin-bottom:24px;box-shadow:var(--shadow)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;font-size:.74rem;color:#fff;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .b-teal{background:var(--teal)} .b-gold{background:var(--gold-dark)} .b-coral{background:var(--coral)}
+  .b-navy{background:var(--navy)} .b-purple{background:var(--purple)}
+  section.card h2{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:1.55rem;margin-bottom:10px;line-height:1.2}
+  section.card p.lead{color:var(--ink-soft);margin-bottom:14px}
+  .q{font-weight:700;margin:16px 0 8px}
+
+  textarea,input.txt{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;
+    font-family:Arial,Helvetica,sans-serif;font-size:1rem;color:var(--ink);background:#fff}
+  textarea{min-height:80px;resize:vertical}
+  textarea:focus,input.txt:focus{outline:none;border-color:var(--gold)}
+
+  /* ---------- KUDS PANEL ---------- */
+  .kuds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 4px}
+  @media(max-width:620px){.kuds{grid-template-columns:1fr}}
+  .kud{border-radius:16px;padding:14px 16px;border:2px solid}
+  .kud.k{background:#eef5fb;border-color:#bcd6ee}
+  .kud.u{background:var(--green-soft);border-color:#bfe3cc}
+  .kud.d{background:#fbf3e3;border-color:#ecd6a6}
+  .kud .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .kud.k .lbl{color:#2566a0}.kud.u .lbl{color:#2e7d4f}.kud.d .lbl{color:var(--gold-dark)}
+  .kud p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* ---------- DEFINITION CARDS ---------- */
+  .defs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 6px}
+  @media(max-width:560px){.defs{grid-template-columns:1fr}}
+  .def{border-radius:16px;padding:16px 18px;border:2px solid}
+  .def.main{background:#eef5fb;border-color:#bcd6ee}
+  .def.theme{background:var(--red-soft);border-color:#f3b9ab}
+  .def h3{font-family:Arial,Helvetica,sans-serif;font-size:1.2rem;margin-bottom:4px}
+  .def.main h3{color:#2566a0} .def.theme h3{color:var(--coral-dark)}
+  .def .qmark{font-style:italic;color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+  .def ul{margin:8px 0 0 18px;font-size:.94rem;color:var(--ink-soft)}
+  .src{font-size:.8rem;color:var(--ink-soft);font-style:italic;margin-top:12px}
+  .src a{color:var(--teal)}
+
+  /* ---------- PUSH / SUPPORT CARDS ---------- */
+  .card-tray{margin:16px 0 6px;border-radius:16px;border:1px dashed var(--line);padding:14px 16px;background:#fffdf7}
+  .card-tray .tray-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .card-tray .tray-head b{font-family:Arial,Helvetica,sans-serif;font-size:1.05rem}
+  .card-tray .tray-sub{font-size:.84rem;color:var(--ink-soft);margin-bottom:10px}
+  .deck{display:flex;gap:10px;flex-wrap:wrap}
+  .pscard{flex:1;min-width:210px;border-radius:14px;padding:14px 16px;border-left:6px solid;background:#fff;
+    border:1px solid var(--line);box-shadow:0 4px 12px rgba(31,37,69,.06)}
+  .pscard.support{border-left-color:var(--purple)}
+  .pscard.push{border-left-color:var(--coral)}
+  .pscard .ps-lbl{font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  .pscard.support .ps-lbl{color:var(--purple)}
+  .pscard.push .ps-lbl{color:var(--coral-dark)}
+  .pscard p{font-size:.93rem;color:var(--ink);margin:0}
+  .pscard .ps-tip{font-size:.8rem;color:var(--ink-soft);font-style:italic;margin-top:6px}
+  .toggle-cards{margin-top:6px;background:none;border:2px solid var(--line);color:var(--ink-soft);
+    font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:.84rem;padding:8px 16px;border-radius:10px;cursor:pointer}
+  .toggle-cards:hover{border-color:var(--gold);color:var(--gold-dark)}
+
+  /* ---------- UNIVERSAL EXPLAIN BOX ---------- */
+  .explain-box{margin-top:22px;border-radius:16px;border:2px solid var(--teal);background:var(--teal-soft);
+    padding:18px 18px 16px}
+  .explain-box .q{color:var(--navy)}
+  .nb-check{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;color:var(--ink-soft);
+    font-size:.92rem;cursor:pointer}
+  .nb-check input{width:18px;height:18px;accent-color:var(--teal);cursor:pointer}
+
+  /* ---------- VIDEO BUTTONS ---------- */
+  .clip{display:flex;gap:14px;align-items:flex-start;background:#fbf7ec;border:1px solid var(--line);
+    border-radius:16px;padding:16px;margin:14px 0}
+  .clip .ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--coral);color:#fff;font-size:1.3rem}
+  .clip:nth-of-type(odd) .ico{background:var(--teal)}
+  .clip .body{flex:1}
+  .clip .body b{font-size:1.05rem}
+  .clip a.watch{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;
+    font-weight:800;font-size:.9rem;padding:9px 18px;border-radius:10px;transition:.15s}
+  .clip a.watch:hover{filter:brightness(1.15);transform:translateY(-1px)}
+
+  /* ---------- CHOICE PILLS ---------- */
+  .choices{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .choice{flex:1;min-width:150px;cursor:pointer;border:2px solid var(--line);border-radius:14px;
+    padding:14px;background:#fff;font-weight:800;text-align:center;transition:.15s;font-size:1rem}
+  .choice:hover{border-color:var(--gold);background:#fffdf6}
+  .choice.sel{border-color:var(--teal);background:var(--teal-soft)}
+  .choice input{display:none}
+
+  /* ---------- SORT ROWS ---------- */
+  .sort-row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;transition:.15s}
+  .sort-row.row-correct{border-color:var(--green);background:var(--green-soft)}
+  .sort-row.row-wrong{border-color:var(--coral);background:var(--red-soft)}
+  .sort-text{flex:1;min-width:200px;font-size:.96rem;color:var(--ink-soft)}
+  .sort-title{display:block;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:var(--ink);font-size:1rem;margin-bottom:2px}
+  .sort-pills{display:flex;gap:8px;flex:none}
+  .pill{cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;
+    font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:.86rem;color:var(--ink-soft);transition:.15s}
+  .pill:hover{border-color:var(--gold)}
+  .pill.chosen{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .ans-reveal{display:block;margin-top:6px;font-size:.85rem;font-weight:700}
+  .ans-reveal.ok{color:#1d5e36}
+  .ans-reveal.bad{color:var(--coral-dark)}
+
+  .check-btn{margin-top:14px;border:none;cursor:pointer;background:var(--teal);color:#fff;
+    font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:1rem;padding:12px 24px;border-radius:14px;transition:.15s}
+  .check-btn.coral{background:var(--coral)}
+  .check-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+
+  .feedback{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:.98rem;display:none;border:1px solid transparent}
+  .feedback.show{display:block;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .feedback.correct{background:var(--green-soft);border-color:var(--green);color:#1d5e36}
+  .feedback.retry{background:var(--red-soft);border-color:var(--coral);color:var(--coral-dark)}
+  .feedback b{display:block;margin-bottom:4px}
+
+  .frame-box{background:linear-gradient(135deg,rgba(240,101,79,.08),rgba(246,183,60,.10));
+    border:1px dashed var(--coral);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:.96rem}
+  .frame-box b{color:var(--coral-dark)}
+  .frame-box .s{font-family:Arial,Helvetica,sans-serif;font-size:1.05rem;display:block;margin-top:4px}
+
+  .story{background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+  .story h4{font-family:Arial,Helvetica,sans-serif;font-size:1.15rem;margin-bottom:8px}
+  .story p{color:var(--ink-soft);font-size:.98rem;margin-bottom:10px}
+  .story p:last-child{margin-bottom:0}
+  .by{font-style:italic;color:var(--ink-soft);font-size:.86rem;margin-bottom:10px}
+
+  /* tier-only visibility helpers */
+  .tier-only{display:none}
+
+  /* ---------- CERTIFICATE ---------- */
+  .cert-gate{text-align:center;margin-top:8px}
+  .cert-gate p{color:var(--ink-soft);margin-bottom:12px}
+  .whatsleft-btn{display:inline-block;margin:12px auto 0;background:none;border:2px solid var(--gold-dark);
+    color:var(--gold-dark);font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:.95rem;
+    padding:10px 22px;border-radius:12px;cursor:pointer;transition:.15s}
+  .whatsleft-btn:hover{background:var(--gold-dark);color:#fff}
+  .whatsleft{display:none;margin:14px auto 0;max-width:560px;text-align:left;background:#fff7e6;
+    border:1px solid var(--gold);border-radius:14px;padding:14px 18px}
+  .whatsleft.show{display:block;animation:pop .3s ease}
+  .whatsleft h4{font-family:Arial,Helvetica,sans-serif;font-weight:800;color:var(--gold-dark);margin-bottom:8px;font-size:1rem}
+  .whatsleft ul{margin:0 0 0 18px}
+  .whatsleft li{padding:4px 0;color:var(--ink);font-weight:600;font-size:.95rem}
+  .whatsleft .done-msg{color:#1d5e36;font-weight:800}
+  .needs-attention{outline:3px solid var(--gold);outline-offset:4px;border-radius:18px;
+    animation:flash 1s ease 2}
+  @keyframes flash{0%,100%{outline-color:var(--gold)}50%{outline-color:var(--coral)}}
+  .show-cert{border:none;cursor:pointer;background:var(--gold-dark);color:#fff;font-family:Arial,Helvetica,sans-serif;
+    font-weight:800;font-size:1.05rem;padding:14px 28px;border-radius:14px;transition:.15s}
+  .show-cert:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .show-cert:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  #certWrap{display:none;margin-top:22px}
+  #certWrap.show{display:block;animation:pop .4s ease}
+  .certificate{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(246,183,60,.12), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(44,140,140,.12), transparent 40%),
+      #fffdf6;
+    border:3px double var(--gold-dark);border-radius:18px;padding:38px 34px;text-align:center;position:relative}
+  .certificate .seal{position:absolute;right:26px;bottom:24px;width:74px;height:74px;border-radius:50%;
+    background:radial-gradient(circle,var(--gold),var(--gold-dark));display:grid;place-items:center;
+    color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:1.5rem;
+    box-shadow:0 4px 12px rgba(207,148,18,.4);transform:rotate(-8deg)}
+  .certificate .ribbon{font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-size:.8rem}
+  .certificate h2{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:2rem;color:var(--navy);margin:6px 0 2px}
+  .certificate .sub{color:var(--ink-soft);margin-bottom:18px}
+  .certificate .awarded{color:var(--ink-soft);font-size:.95rem;margin-bottom:4px}
+  .certificate .who{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.9rem;color:var(--coral-dark);
+    border-bottom:2px solid var(--line);display:inline-block;padding:0 28px 6px;margin-bottom:16px;min-width:60%}
+  .certificate .desc{color:var(--ink-soft);max-width:460px;margin:0 auto 18px;font-size:.96rem}
+  .certificate .foot{display:flex;justify-content:space-between;gap:20px;margin-top:24px;font-size:.85rem;color:var(--ink-soft)}
+  .certificate .foot .lineitem{flex:1;border-top:1.5px solid var(--ink-soft);padding-top:6px}
+  .stars-cert{font-size:1.4rem;letter-spacing:.18em;color:var(--gold-dark);margin-bottom:8px}
+
+  .print-btn{display:block;margin:18px auto 0;border:none;cursor:pointer;background:var(--navy);color:#fff;
+    font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:1rem;padding:12px 26px;border-radius:12px;transition:.15s}
+  .print-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+  .cert-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .cert-actions .print-btn{margin:0}
+  .pdf-btn{background:var(--gold-dark)}
+  .pdf-btn:disabled{opacity:.6;cursor:wait}
+  .pdf-note{text-align:center;font-size:.82rem;color:var(--ink-soft);font-style:italic;margin-top:10px}
+  .reset{display:block;margin:14px auto 0;background:none;border:2px solid var(--line);color:var(--ink-soft);
+    font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.9rem;padding:9px 20px;border-radius:12px;cursor:pointer}
+  .reset:hover{border-color:var(--coral);color:var(--coral-dark)}
+
+  .lo-list{list-style:none;margin-top:6px}
+  .lo-list li{padding:8px 0 8px 30px;position:relative;font-weight:600}
+  .lo-list li::before{content:"\2605";position:absolute;left:0;top:7px;color:var(--gold-dark)}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;padding:0}
+    .progress,.namebar,.hero p,.tag,.check-btn,.show-cert,.reset,.clip a.watch,.print-btn,
+    .pdf-note,.cert-gate p,header.hero,.gate,.toggle-cards{display:none !important}
+    section.card{display:none !important}
+    #certWrap,#certWrap.show{display:block !important;margin:0}
+    .certificate{border:3px double var(--gold-dark);box-shadow:none;page-break-inside:avoid}
+    @page{size:landscape;margin:1cm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="school-logo" id="schoolLogoHero" alt="Asili Virtual School">
+    <span class="tag">Grade 5 · Reading · Adaptive</span>
+    <h1>Theme: Reading the Characters &amp; the Plot</h1>
+    <p>Find the <em>theme</em> of a story by watching what the characters do and how the plot unfolds &mdash; and learn how a theme is different from the main idea.</p>
+  </header>
+
+  <!-- ============ PLACEMENT GATE ============ -->
+  <div class="gate" id="gate">
+    <span class="badge b-navy">Before we start</span>
+    <h2>Let&rsquo;s set up your workbook</h2>
+    <p class="lead">Type in your details so the workbook gives you the right amount of challenge and support. Your teacher can read these from your latest NGRT and ISA (ACER) reports.</p>
+
+    <div class="gate-grid">
+      <div class="field">
+        <label for="stuName">My name</label>
+        <input type="text" id="stuName" placeholder="Type your name">
+      </div>
+      <div class="field">
+        <label for="ngrt">NGRT reading age (years)</label>
+        <input type="number" id="ngrt" step="0.1" min="5" max="18" placeholder="e.g. 10.6">
+        <span class="hint">Standardised reading age from your NGRT report (years).</span>
+      </div>
+      <div class="field">
+        <label for="isaBand">ISA Reading result</label>
+        <select id="isaBand">
+          <option value="">Choose one&hellip;</option>
+          <option value="below">Below my school’s Grade 5</option>
+          <option value="around">Around my school’s Grade 5</option>
+          <option value="above">Above my school’s Grade 5</option>
+        </select>
+        <span class="hint">Compare the ISA Reading scale score with your school&rsquo;s Grade 5 results.</span>
+      </div>
+      <div class="field">
+        <label for="isaAspect">ISA Reading strongest aspect</label>
+        <select id="isaAspect">
+          <option value="">Choose one&hellip;</option>
+          <option value="retrieving">Retrieving information (finding what the text says)</option>
+          <option value="interpreting">Interpreting texts (working out what it means)</option>
+          <option value="reflecting">Reflecting on texts (judging and connecting ideas)</option>
+          <option value="even">About the same across all three</option>
+        </select>
+        <span class="hint">From the ISA Reading aspect profile.</span>
+      </div>
+      <div class="field">
+        <label for="age">My age (optional)</label>
+        <input type="number" id="age" step="0.1" min="8" max="13" placeholder="e.g. 10.5">
+        <span class="hint">Used to compare your reading age to your real age. Leave blank to assume 10.5.</span>
+      </div>
+    </div>
+
+    <div class="gate-actions">
+      <button class="build-btn" id="buildBtn">Build my workbook &#8599;</button>
+      <span class="gate-note">Same learning goals for everyone &mdash; just a different route to get there.</span>
+    </div>
+
+    <div class="placement" id="placement">
+      <h3 id="placeGreeting">Here&rsquo;s your route</h3>
+      <div class="chips" id="placeChips"></div>
+      <p class="why" id="placeWhy"></p>
+      <div class="gate-actions" style="margin-top:14px">
+        <button class="build-btn" id="startBtn" style="background:var(--gold-dark)">Start the workbook &#9660;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WORKBOOK ============ -->
+  <div id="workbook">
+
+  <div class="namebar">
+    <label>Workbook for:</label>
+    <span class="who-pill" id="whoPill">Student</span>
+    <span class="who-pill" id="tierPill" style="background:#fff;border-color:var(--line);color:var(--ink-soft)">Tier</span>
+  </div>
+
+  <div class="progress">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+
+  <!-- KUDS PANEL -->
+  <section class="card">
+    <span class="badge b-gold">Learning Goals · KUDS</span>
+    <h2>Where we are all heading</h2>
+    <p class="lead">Everyone works towards the <b>same goals</b> today. The tasks adjust to give you the right challenge.</p>
+    <div class="kuds">
+      <div class="kud k">
+        <div class="lbl">Know</div>
+        <p>The <b>theme</b> is the lesson or message of a story. The <b>main idea</b> is what the story is mostly about (what happens). Detective questions help me tell them apart.</p>
+      </div>
+      <div class="kud u">
+        <div class="lbl">Understand</div>
+        <p>A theme is a general lesson that the author reveals <b>through the characters&rsquo; choices and how the plot unfolds</b> &mdash; it is bigger than the main idea.</p>
+      </div>
+      <div class="kud d">
+        <div class="lbl">Do</div>
+        <p>I can <b>identify the theme</b> of a story by examining what characters do and how the plot unfolds, and <b>explain how a theme is different from the main idea</b>.</p>
+      </div>
+    </div>
+    <ul class="lo-list" style="margin-top:16px">
+      <li>I can identify the theme of a story by examining what the characters do and how the plot unfolds.</li>
+      <li>I can explain how a theme is different from the main idea.</li>
+    </ul>
+    <p class="src">KUDS framing follows the A.C.C.E.S.S. Differentiation Handbook (Hockett, for the Tennessee Dept. of Education, 2018), built on Tomlinson&rsquo;s model of differentiation by readiness.</p>
+  </section>
+
+  <!-- DO NOW (route-adaptive) -->
+  <section class="card">
+    <span class="badge b-navy">Do Now</span>
+    <h2>Warm up your brain</h2>
+    <p class="lead" id="doNowLead">Think of your favourite film or book.</p>
+    <div class="q" id="doNowQ1">1. What is it mostly about? (Name a character and the problem.)</div>
+    <textarea data-track data-label="Do Now — What is your story mostly about?" placeholder="My film/book is mostly about..."></textarea>
+    <div class="q">2. What lesson or message did it teach you about life?</div>
+    <textarea data-track data-label="Do Now — What lesson did it teach you?" placeholder="It taught me that..."></textarea>
+    <p class="src">Keep these &mdash; you&rsquo;ll use them again at the end!</p>
+  </section>
+
+  <!-- DEFINITIONS + DETECTIVE QUESTIONS -->
+  <section class="card">
+    <span class="badge b-gold">Key Ideas</span>
+    <h2>Main idea vs. theme</h2>
+    <div class="defs">
+      <div class="def main">
+        <h3>Main Idea</h3>
+        <div class="qmark">&ldquo;What is the story mostly about?&rdquo;</div>
+        <ul>
+          <li>One sentence</li>
+          <li>Specific to one story</li>
+          <li>Names the character, the problem, and how it&rsquo;s solved</li>
+        </ul>
+      </div>
+      <div class="def theme">
+        <h3>Theme</h3>
+        <div class="qmark">&ldquo;What is the message, lesson, or moral?&rdquo;</div>
+        <ul>
+          <li>One sentence</li>
+          <li>A general lesson that fits many stories</li>
+          <li>Revealed through what characters do and how the plot unfolds</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q" style="margin-top:18px">Detective questions &mdash; use these whenever you&rsquo;re unsure:</div>
+    <div class="defs">
+      <div class="def main">
+        <h3>To find the MAIN IDEA</h3>
+        <ul>
+          <li>What happens in the story?</li>
+          <li>What are the most important plot details?</li>
+        </ul>
+      </div>
+      <div class="def theme">
+        <h3>To find the THEME</h3>
+        <ul>
+          <li>What obstacles did the characters face?</li>
+          <li>What important decisions did they make?</li>
+          <li>How did they grow or change?</li>
+          <li>What is the author implying about that topic?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src">Definitions based on Newsela ELA, &ldquo;Theme vs. Main Idea&rdquo;. A theme usually isn&rsquo;t stated &mdash; you read between the lines, following the characters&rsquo; choices through the plot.</p>
+  </section>
+
+  <!-- WE DO: TWO TRAILERS (route-adaptive) -->
+  <section class="card">
+    <span class="badge b-teal">We Do · Two Trailers</span>
+    <h2>Same film, two trailers</h2>
+    <p class="lead">Both trailers are for <b>The Lion King</b>, but they were made for different audiences. Watch each one, then explain your thinking in <b>Everybody writes</b> below.</p>
+
+    <div class="clip">
+      <div class="ico">&#9654;</div>
+      <div class="body">
+        <b>Trailer A &mdash; The Lion King (2019)</b>
+        <a class="watch" href="https://www.youtube.com/watch?v=7TavVZMewpY" target="_blank" rel="noopener">Watch Trailer A &#8599;</a>
+      </div>
+    </div>
+    <div class="q">After watching Trailer A, which sentence fits best?</div>
+    <div class="choices" data-group="trA" style="flex-direction:column">
+      <label class="choice" style="text-align:left"><input type="radio" name="trA" value="theme">Made for older fans of the original film. Big feelings, music, and a sense of destiny.</label>
+      <label class="choice" style="text-align:left"><input type="radio" name="trA" value="main">Walks you through what happens in the story, step by step. Is more suited to younger children as they can visualize whether it&rsquo;s worth watching.</label>
+    </div>
+
+    <div class="clip" style="margin-top:22px">
+      <div class="ico">&#9654;</div>
+      <div class="body">
+        <b>Trailer B &mdash; The Lion King (Original)</b>
+        <a class="watch" href="https://www.youtube.com/watch?v=lFzVJEksoDY" target="_blank" rel="noopener">Watch Trailer B &#8599;</a>
+      </div>
+    </div>
+    <div class="q">After watching Trailer B, which sentence fits best?</div>
+    <div class="choices" data-group="trB" style="flex-direction:column">
+      <label class="choice" style="text-align:left"><input type="radio" name="trB" value="theme">Made for older fans of the original film. Big feelings, music, and a sense of destiny.</label>
+      <label class="choice" style="text-align:left"><input type="radio" name="trB" value="main">Walks you through what happens in the story, step by step. Is more suited to younger children as they can visualize whether it&rsquo;s worth watching.</label>
+    </div>
+    <button class="check-btn" data-check="trChoices">Save my choices</button>
+    <div class="feedback" id="fb-trChoices"></div>
+
+    <!-- UNIVERSAL EXPLAIN QUESTION — shown to ALL students, every tier & route -->
+    <div class="explain-box">
+      <div class="q" style="margin-top:0">&#9999;&#65039; Everybody writes: <b>Which trailer shows the THEME, which shows the MAIN IDEA &mdash; and how do you know?</b></div>
+      <p class="lead" style="margin-bottom:10px">Name each trailer and give your reason. You can type your answer here <b>or</b> write it in your notebook &mdash; then tick the box and check.</p>
+      <textarea data-track data-label="Two Trailers — Which is THEME, which is MAIN IDEA, and why?" id="trExplain" placeholder="Trailer ___ shows the THEME because... Trailer ___ shows the MAIN IDEA because..."></textarea>
+      <label class="nb-check"><input type="checkbox" id="trNotebook"> I wrote my answer in my notebook instead.</label>
+      <button class="check-btn" data-check="trExplain">Check &amp; get my push card</button>
+      <div class="feedback" id="fb-trExplain"></div>
+      <!-- push card generated from the student's answer appears here -->
+      <div class="deck" id="trPushDeck" style="display:none;margin-top:14px"></div>
+    </div>
+
+    <!-- PUSH / SUPPORT TRAY for the We Do -->
+    <div class="card-tray" id="tray-wedo"></div>
+  </section>
+
+  <!-- TEST: SORT (length adapts by tier) -->
+  <section class="card">
+    <span class="badge b-navy">&#11088; Test · Main Idea or Theme?</span>
+    <h2>Sort the stories</h2>
+    <p class="lead" id="sortLead">For each card, decide whether the sentence is the story&rsquo;s <b>main idea</b> (what happens) or its <b>theme</b> (the lesson). Tap your choice, then check.</p>
+    <div id="sortList"></div>
+    <button class="check-btn" data-check="sort">Check my sort</button>
+    <div class="feedback" id="fb-sort"></div>
+    <div class="card-tray" id="tray-sort"></div>
+  </section>
+
+  <!-- ZOOTOPIA -->
+  <section class="card">
+    <span class="badge b-teal">We Do · Zootopia</span>
+    <h2>One more clip</h2>
+    <p class="lead">Watch the Zootopia trailer. Decide on your own first, then agree as a group: is it built on the theme or the main idea?</p>
+    <div class="clip">
+      <div class="ico">&#9654;</div>
+      <div class="body">
+        <b>Zootopia trailer (Think, then Share)</b>
+        <p style="color:var(--ink-soft);margin:4px 0 0">Notice the target audience and the message about how animals treat each other.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=jWM0ct-OLsM" target="_blank" rel="noopener">Watch the Zootopia trailer &#8599;</a>
+      </div>
+    </div>
+
+    <div class="q" style="margin-top:18px">&#11088; The <b>Zootopia</b> trailer &mdash; is it based mostly on THEME or MAIN IDEA?</div>
+    <div class="choices" data-group="zoot">
+      <label class="choice"><input type="radio" name="zoot" value="theme">Theme</label>
+      <label class="choice"><input type="radio" name="zoot" value="main">Main Idea</label>
+    </div>
+    <button class="check-btn" data-check="zoot">Save my choice</button>
+    <div class="feedback" id="fb-zoot"></div>
+
+    <!-- EVERYBODY WRITES — this drives the section, not the choice above -->
+    <div class="explain-box" style="margin-top:18px">
+      <div class="q" style="margin-top:0">&#9999;&#65039; Everybody writes: <b>Explain your choice. What in the trailer made you decide that &mdash; and who is the target audience?</b></div>
+      <p class="lead" style="margin-bottom:10px">There is no single right answer here &mdash; your reasoning is what matters. Type it below <b>or</b> tick the box if you wrote it in your notebook.</p>
+      <textarea data-track data-label="Zootopia — Explain your choice (theme/main idea) and the target audience" id="zootExplain" placeholder="I chose ___ because the trailer... The target audience is... and ___ works better for them because..."></textarea>
+      <label class="nb-check"><input type="checkbox" id="zootNotebook"> I wrote my explanation in my notebook instead.</label>
+      <button class="check-btn" data-check="zootExplain">Check my explanation</button>
+      <div class="feedback" id="fb-zootExplain"></div>
+    </div>
+  </section>
+
+  <!-- QUICK CHECK -->
+  <section class="card">
+    <span class="badge b-gold">&#9989; Quick Check</span>
+    <h2>Ready for the You Do?</h2>
+    <p class="lead">Decide if each statement is TRUE or FALSE.</p>
+    <div class="affirm" id="affirm">
+      <div class="aff-row" data-answer="true">
+        <div class="aff-text">The <b>main idea</b> tells what the story is mostly about (what happens).</div>
+        <div class="aff-pills">
+          <button type="button" class="pill" data-val="true">True</button>
+          <button type="button" class="pill" data-val="false">False</button>
+        </div>
+      </div>
+      <div class="aff-row" data-answer="true">
+        <div class="aff-text">The <b>theme</b> is the lesson, and it shows up across the whole story.</div>
+        <div class="aff-pills">
+          <button type="button" class="pill" data-val="true">True</button>
+          <button type="button" class="pill" data-val="false">False</button>
+        </div>
+      </div>
+      <div class="aff-row" data-answer="false">
+        <div class="aff-text">A theme is just one event that happens on a single page.</div>
+        <div class="aff-pills">
+          <button type="button" class="pill" data-val="true">True</button>
+          <button type="button" class="pill" data-val="false">False</button>
+        </div>
+      </div>
+      <div class="aff-row" data-answer="true">
+        <div class="aff-text">You can find the theme by looking at the characters&rsquo; choices and how they change.</div>
+        <div class="aff-pills">
+          <button type="button" class="pill" data-val="true">True</button>
+          <button type="button" class="pill" data-val="false">False</button>
+        </div>
+      </div>
+    </div>
+    <button class="check-btn" data-check="affirm">Check my answers</button>
+    <div class="feedback" id="fb-affirm"></div>
+  </section>
+
+  <!-- YOU DO: ENEMY PIE (task adapts by tier) -->
+  <section class="card">
+    <span class="badge b-coral">You Do · Enemy Pie</span>
+    <h2>Read, then find the theme</h2>
+    <p class="by">&ldquo;Enemy Pie&rdquo; by Derek Munson, illustrated by Tara Calahan King.</p>
+    <div class="story">
+      <h4>Enemy Pie (summary)</h4>
+      <p>Tom&rsquo;s perfect summer is ruined when Jeremy Ross moves in next door and doesn&rsquo;t invite him to a party. Jeremy becomes Tom&rsquo;s number-one enemy. Tom&rsquo;s dad says he has a secret recipe to get rid of enemies: <em>Enemy Pie</em>.</p>
+      <p>There&rsquo;s a catch. For the pie to work, Tom must spend a whole day being kind to Jeremy. Tom agrees &mdash; but as the boys ride bikes, eat lunch, and play games together, Tom starts having fun. By dinner, Jeremy doesn&rsquo;t feel like an enemy at all.</p>
+      <p>When Dad serves the pie, Tom panics and shouts, &ldquo;Don&rsquo;t eat it!&rdquo; &mdash; he doesn&rsquo;t want to hurt his new friend. The pie turns out to be delicious, and Jeremy invites Tom over the next day. Tom says he just lost his best enemy.</p>
+    </div>
+
+    <div class="q">Step 1 &mdash; Choose the best <b>theme</b> for the story. Remember: a theme is the lesson revealed through what Tom <em>does</em> across the whole plot.</div>
+    <div class="choices" data-group="eptheme" style="flex-direction:column">
+      <label class="choice" style="text-align:left"><input type="radio" name="eptheme" value="friend">The best way to beat an enemy is to make him a friend.</label>
+      <label class="choice" style="text-align:left"><input type="radio" name="eptheme" value="cook">Baking a pie is hard work.</label>
+      <label class="choice" style="text-align:left"><input type="radio" name="eptheme" value="secret">Always keep your recipes secret.</label>
+    </div>
+    <button class="check-btn coral" data-check="eptheme">Check my theme choice</button>
+    <div class="feedback" id="fb-eptheme"></div>
+
+    <!-- Frames + written task adapt by tier -->
+    <div class="frame-box" id="epFrames"></div>
+
+    <div class="q" style="margin-top:8px" id="epWriteMain">Step 2 &mdash; Write the <b>MAIN IDEA</b> (what happens): name Tom, his problem, and how it is solved.</div>
+    <textarea data-track data-label="Enemy Pie — Main idea (what happens)" placeholder="This story is mostly about..."></textarea>
+
+    <div class="q" id="epWriteTheme">Step 3 &mdash; Write the <b>THEME</b> and prove it. Explain <em>which character action</em> shows the theme.</div>
+    <textarea data-track data-label="Enemy Pie — Theme + evidence from a character action" placeholder="The theme is ___ because Tom..."></textarea>
+    <label class="nb-check"><input type="checkbox" id="epNotebook"> I wrote Steps 2 &amp; 3 in my notebook instead.</label>
+
+    <!-- PUSH-ONLY extension, shown for push tier (optional enrichment) -->
+    <div class="tier-only" id="epPush">
+      <div class="q">&#128640; Extension &mdash; Apply the theme beyond this story:</div>
+      <textarea data-track-optional data-label="Enemy Pie — Extension (push)" placeholder="Another story (or real situation) with the same theme is..."></textarea>
+      <label class="nb-check"><input type="checkbox" class="nb-extra"> I did this extension in my notebook instead.</label>
+    </div>
+
+    <div class="card-tray" id="tray-youdo"></div>
+  </section>
+
+  <!-- EXIT TICKET -->
+  <section class="card">
+    <span class="badge b-navy">Exit Ticket</span>
+    <h2>Show what you know</h2>
+    <div class="q">In one sentence, what is the difference between a <b>main idea</b> and a <b>theme</b>?</div>
+    <textarea data-track data-label="Exit Ticket — Difference between main idea and theme" placeholder="A main idea is... but a theme is..."></textarea>
+    <div class="q">Look back at your Do Now film or book. Write its <b>theme</b> in one sentence, using something a character <em>did</em>:</div>
+    <textarea data-track data-label="Exit Ticket — Theme of your Do Now story" placeholder="The theme of my film/book is... I know because the character..."></textarea>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section class="card">
+    <span class="badge b-gold">Certificate</span>
+    <h2>You did it!</h2>
+    <div class="cert-gate">
+      <p id="certHint">Pass the Story Sort, Zootopia, Quick Check, and Enemy Pie theme &mdash; then your certificate unlocks.</p>
+      <button class="show-cert" id="showCert" disabled>Show my certificate</button>
+      <button class="whatsleft-btn" id="whatsLeftBtn" type="button">What&rsquo;s left to finish?</button>
+      <div class="whatsleft" id="whatsLeft"></div>
+      <div id="certDiag" style="margin-top:10px;font-size:.78rem;color:var(--ink-soft);font-family:Arial,Helvetica,sans-serif"></div>
+    </div>
+
+    <div id="certWrap">
+      <div class="certificate" id="certificate">
+        <img class="cert-logo" id="schoolLogoCert" alt="Asili Virtual School">
+        <div class="ribbon">Theme Detective Award</div>
+        <h2>Certificate of Achievement</h2>
+        <div class="sub">Theme &mdash; Reading Characters &amp; Plot</div>
+        <div class="stars-cert" id="certStars">&#9733; &#9733; &#9733;</div>
+        <div class="awarded">This certificate is proudly awarded to</div>
+        <input class="who" id="certName" placeholder="Student name" style="border:none;border-bottom:2px solid var(--line);background:transparent;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.9rem;color:var(--coral-dark);width:100%;padding:0 28px 6px;margin-bottom:16px;" />
+        <div class="desc">for identifying the <b>theme</b> of a story through the characters&rsquo; choices and the plot &mdash; and explaining how a theme is different from the <b>main idea</b>.</div>
+        <div class="cert-zoot" id="certZoot" style="display:none;color:var(--ink-soft);font-size:.92rem;margin:-6px auto 14px;max-width:460px"></div>
+        <div class="foot">
+          <div class="lineitem">Date: <span id="certDate"></span></div>
+          <div class="lineitem">Teacher signature</div>
+        </div>
+        <div class="seal">A+</div>
+      </div>
+      <div class="cert-actions">
+        <button class="print-btn pdf-btn" id="savePdfBtn">&#11015; Download my certificate &amp; answers (PDF)</button>
+        <button class="print-btn" onclick="window.print()">Print my certificate</button>
+      </div>
+      <p class="pdf-note">The PDF includes your certificate on page 1, then all your written answers, sorted by tier, on the pages after.</p>
+    </div>
+    <button class="reset" id="resetBtn">Start over</button>
+  </section>
+
+  </div><!-- /#workbook -->
+</div>
+
+<script>
+/* ===================================================================
+   ADAPTIVE ENGINE
+   - NGRT reading age -> readiness tier (support / core / push)
+   - ISA Reading aspect profile -> route (words-led vs picture-led entry)
+   - ISA Reading result vs school Grade 5 cohort -> nudges the tier at the boundaries
+   - KUDS held constant; only route + cards + task depth change.
+=================================================================== */
+
+var STATE = { name:'', ngrt:null, age:10.5, isaBand:'', isaAspect:'', tier:'core', route:'balanced' };
+
+var SCHOOL_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzQAAAEsCAYAAAAVaPaoAAAABmJLR0QA/wD/AP+gvaeTAAAgAElEQVR4nOzdd3yV5d0/8M/3PuckJCTsISFkkMEIYchQECVKEsSBE/dubfu0v1bLUNs+fUrX01ZGrZ32sdbWWhW0VXGxbByAA2SGkQQygCDIDpB1zv39/UFsEXJCxn3OdZ/k8369eLWecV0fDuck9/dcCyAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIi88R0AHItGTAor58AqQgg1YL0VkFPhfYUSG9Ae4qipwo6AxAIugEAFFEAOje0cQKCuobbjwBQUZxQwUFADir0M4EcFMVBBfarR8sUKN21fdleAGrw705EREREEYIFTQc3aNC0+Bp/TbZYmq2QEQpNE0UKBMkAog3FqgW0TCFlIrpDVDaq2hs7eTpv3r791SpDmYiIiIjIhVjQdCC9s3LiYup9F8DGRbDkfFHNBpAaQe8DBVAK1Y0KWQcLK6t99R9+Vlhw3HQwIiIiIjIjUi5kqRVSUyf3VZ/nUlVMAOyLABkBwGM6l8P8gG4ErJUiWCX1gX+Vlq7YZzoUEREREYUHC5p2ZbonKe3oSIjmCnA1BOMBWKZTGbBFBItt6PLe8YffWbt2bb3pQEREREQUGixoIlzf4fmdY2pwFaA3qCIPaFicT6cIDguwzLb1Jf/JmNcqKxefNB2JiIiIiJzDgiYCpaTkdLK9UXli6XSoXgtIvOlMEaIa0BUqWFTbyXpp38alJ0wHIiIiIqK2YUETQQZkTrnYgn0/FNcBiDOdJ7JplUL+AdEnK4qWv286DRERERG1Dgsal0tJyelmR0XdZNn6/1SQbTpP+6TbVeXPUfA+VVLy5mem0xARERFR87GgcamU9NwLVeQBANcZPA+mo6kF8E+BPFZWvPRD02GIiIiI6NxY0LjKHCspfdWVIvgWoLmm03RogrUKfbyiqPuzwKKA6ThERERE1DgWNC6QmDg+xtMp/l6IfhtAuuk89B8KFFvAAtTXP11WVlBjOg8RERERfRELGoOysqZHVdUfvUdUfwAgwXQeatJ+VSyw/PW/YmFDRERE5B4saAwYPXq077Oq7reKyg8ADDSdh5pPgV0A5kep9w8lJW/Wms5DRERE1NGxoAkvScnIu0WBn7CQiXglIvL9sqKlL5yqc4iIiIjIBBY0YZKUlj9aLH0MwETTWcg5Anysaj9QXrJiteksRERERB0RC5oQGzAoL8Fj6w8U8mUAluk8FBIqghctv87auXN5hekwRERERB0JC5pQycnxJu3xzRDgfwB0Nh2HwkGrIPLD8oT6X6GgwG86DREREVFHwIImBFIzp4xQtf9PgbGms5ARG2wLX961fdka00GIiIiI2jsWNA5KTBwf442Nf1hVvwvAZzoPGeUX4HfVMfLdfRuXnjAdhoiIiKi9YkHjkKTM3Imi8mcejEmnU6BYbLmnfMfSVaazEBEREbVHHtMBIl5OjjclKvN/oHgKQC/TcchdBOgJwT3de6XFpqV0f2fv3r226UxERERE7QlHaNogZfDlKeoP/A2Ci0xnIfdT4CM7gDt271xWbDoLERERUXvBbYRbKSUj914NBDaxmKHmEmCcx6NrkzJz7zKdhYiIiKi94AhNC6WnT42uh/83EHzZdBaKYIJnAiePf3X37tXVpqMQERERRTIWNC2QlpY/oN7SFwUYZzoLtQvrYMkN5duXlpoOQkRERBSpOOWsmVLSc3P8lq5hMUMOGgVbP05Nz8s3HYSIiIgoUnGXs2ZIzsifDcFfAcSbzkLtTqwKbuvWK+340YM7V5sOQ0RERBRpOOWsSdM9yZmHH4fK100noQ5A8WR5Yv1/oaDAbzoKERERUaRgQRNE76ycuNg673OAXGU6C3UcCiyNUu/0kpI3j5nOQkRERBQJWNA0YsCgvATL1sWAnG86C3U8otjkUblyx46lu0xnISIiInI7FjRnSB10+aCAHVgmwADTWahDqwgEkMtDOImIiIiaxoLmNEnpk4eKWMsAJJjOQgRgn2XZ+aXbV2w0HYSIiIjIrbhtc4OktPzRItY7LGbIRfraahWkZORfYDoIERERkVuxoAGQlJk7USx9G0Av01mIvkDRXaHLk9OmXGo6ChEREZEbdfgpZ0mZuRNF5S0AnU1nIWrCCbUwpWL7spWmgxARERG5SYcuaFIy8kaq4G0oupvOQtQMx2wLk3dtX7bGdBAiIiIit+iwU84SB+dmK7CcxQxFkC6WjTcHpOUPMx2EiIiIyC065AhN4sC8DI8H7wDoZzoLUSvsF5FJZUVLt5kOQkRERGRahytoEjMv62+pZzXPmaGIpiiHzxpfvnXJXtNRiIiIiEzqUFPOBg2aFu9Rz2ssZijiCZLhD7zWOysnznQUIiIiIpM6UEEz3VNrVz8LYKTpJETOkPNja30LkZPjNZ2EiIiIyJQOU9Akpx/5lQJXm85B5CjB1JQ93t+ajkFERERkisd0gHBIzsifDcH3TOcgCg0Z3b1H+rEjh3Z8YDoJERERUbi1+00BkjLzJotiSUcp3qjDskX1irKS5UtMByEiIiIKp3Zd0AwcmJsU8MhaAL1MZyEKg0OwZEz59qWlpoMQERERhUu7XUOTkpLTKWDJSyxmqAPpAVtfSkwcH2M6CBEREVG4tNvdkdTn/S2AMaZzEIXZKG+n+D8AuNt0EKKOJD19ahe/v7rNXxJalld37lx+lJnCl4mIIl+7LGiS0/PvA/Q+0zmITFDRu5Iyc1dUFC3/q+ksRB1Fvfh3wufr2dZ2AsAJAI6cL8VMRNRRtLspZwPSL0uD2I+ZzkFkkqj8NnFgXobpHERERESh1r4KmpwcryWevwESbzoKkWFxXg+eHT16tM90ECIiIqJQaldTzpL3RM0B9ELTOYjcQIGxB6t6fg/AHNNZOoKk9PwbRfRrIetApF7q6q4rKyuoCVkfREREEajdFDRJmbkTofqI6RxEbqKq30tOy19avmPpKtNZ2jux9NtQTAhZB6pAVNS1AJ4PWR9EREQRqF1MOUtMHB8jKn/m4ZlEZ/GqpU9zK+fQSkybkh7SYqaBcvc6IiKis7SLgsYT0/mHANJN5yByIwEyPJ3i/tt0jvbMYwXCU2io5iUPmdIvLH0RERFFiIgvaFIzp4wA5EHTOYhcTfBQcnruKNMx2imByJ1h6ssDv94Rpr6IiIgiQmQXNDk5Xhv2nwBwJyeipnlF5AlgOqdlOiwlPXcSFMnh61E57YyIiOg0EV3QJO3xzYBitOkcRJFAgbHJmUceMJ2jvbFFwl1gZCWnTzk/zH0SERG5VsQWNImZl/UX4PumcxBFFNU5XIPhnISEq2MFuDHc/YrYHKUhIiJqELEFjQeenwGIM52DKLJIPPyBn5hO0V54Y2tuMPFzSIHbeGgqERHRKRFZ0CSl5Y+G4nbTOYgik9wzIHPyWNMp2gMRY9so9zp4tPsVhvomIiJylUgsaEQsfSxCsxO5gWXBeuzUjs7UWv3TpyYCuNRU/xr+tTtERESuFHFFQXJG7q0AJprOQRTRFBOS0nOnm44RyXxW4E7DP0Ov7D94ck+D/RMREbmC13SAlhg9erTvwDHrR4CajkIU+UR+gpycf6CgwG86SiRS1bsMR4jy2nIrgN8YzkEAILhfINFtbUbVrncmkEvxdSKiEIioguazqp73CjTNdI6OLNoHpPaxT/3pq0jtoxjQSxETrYiJArrGADENv6qqa4Gj1UB1HVBdK9h1QFC6X1C630LpvlP/W8tfScYIkJGyx3dHGfC06SyRJiUj/wKFDjadQ1TuYkHjDuVFy/5pOkMk4OtERKEQMXPos7KmRx2vO7IdQIrpLB2J1wIGJdqYkGnjwkEBjB5oI9qhvZX8NrB9t4VVRRY+2O7Bmh0W6jhWEF6K8rjobpmFhYvqTEeJJMkZ+b8D9L9M5zhFh5YXL99qOgW5T3JG3gEATkxLPFFevIy7ihKRa0XMCM3x+sNfAYTFTBh4LODCzACmjQ0gd0QAsVGh6cdrAVlJNrKSbNyf68eJWmD5Bg9e/diLD4oEtkZMvR25BMkn6o7cC+AJ01EiRcOXKzebzvE5ObU5wCOmcxAREZkSEVeMKSk5ndTnKwHQ33SW9iyhu+LWi/24emwAfbuaXaf06RHB4jUePP+eF5WHI+JtGskqA9XH03fvXl1tOkgkSM7IvQGQF03nOM2e8uKLkoA5tukg5C4coSGijiIiRmg0yvclKIuZUBnQU3Fnjh83X+RHlEveEed1U9yf68e9l/rx+loP/rjMi537Im5TvkiRYMXG3wngj6aDRAKB3O2ybUn6p6avzC0twVLTQYiIiExwyeVrU+ZY0JUPmk7RHiX3tvHAVQFMGRmAJS67RGvg9QDXjAvgqjEBLFnvwWOLfdh1kCM2ThNbZwJznuS3/E1LT5/aux7+qQ41VwfAkQmd9qlpZxFb0CQlXdndiq5LtkV7wUYPWFY3KDoJ7CgRy6dq10OkWlRPQqzqgK0nYVmHBYE9Vp2/sqysoMb034GIiMxx/ZVhckbu9YC8ZDpHe+LzKO65NIBvTK13bIF/uNTUA08u9+LJ5T7ukOYwW3HNrpJlr5rO4WYp6bkPqsgvHWlMsQCC2wH0daC1k52smPO2b3+1yoG2QiopfUqWhcAlCmsUoKMgyADQtY3NHgSwG8AeKLYBUiiCwmir05ZwvSbp6VO7+P3VbR5Gtiyv7ty5/KgTmdw45cyNrxMRRT73j9CIzOSxM86ZONTG92+sQ1KvyHxRO/mA/zfVj6tGB/CTF31Yuc1jOlK7IYKZAFjQNEFFHDx7xnoWakdD8A0HGoutCdRMB/CUA205TZIycy+yFHcq5CrATlAIHD5PrGfDnxEQXAEoFECNXY3kjLwKKArFko9g26stGx+E4kK4Xvw74fO1uXgIACcAtNv1KnydiCgUXF3QDMicPBaKCaZztAdeD/CtK+vx5cl+iOvH5c4tpY/iya/XYeEqL36yyIv6QDv4SxkmwCUpGfkXlBUv/dB0FjdKHJybjQBGOdGWAMVlJUs+ScrMjRUVJwoaqOjdbipoRo8e7Tt4rMftCn0EKoMMfoWSBEGSqk6FCAIeaHJG3haorBKxV0dbsS9GwsgWEREF5+pV1pZaM0xnaA8Suiv+9kAt7s9tH8XM6W6a4Mdz347cESe3UeBbpjO4lccvdzvVlgLPA0BF0fKVCuxyok0BLk4elJ/qRFttlZw25dIDx3psVODPgAwynecMAiALovcr5KnawMks04GIiKhtXFvQ9B88uSeA60zniHQ5wwJ45ZEajEhpv2u9s5JsvDi7BpcMDZiO0g7oDQmZOb1Mp3Cf6R5YcrtTranaz3/+f0Wx0KFmRQO2g1PiWmO6JyUj7xew7LcBDDabhYiIOgrXFjRe27oHQLTpHJHsmnEB/PpLdYiLMZ0k9OJjgN99pQ43jmdR00bRXvU5duHeXiRnHpkC1fOcaU02VpSs2PL5f9kePN/041vQ8qk1PkbGYUePHu1LyTjyDwUeMtE/ERF1XK4taKC4z3SESHZXjh8/u70O3g60Zt5jAT+6pQ7fmMrtz9pCgK+azuA2aqtjIx8iXyxgdm1ftgZAiUPNDxyQOWWiQ221hBys6vE3BaYZ6JuIiDo4VxY0qRn5lwAYajpHpJoxrR7fub6+3a2XaQ6RU7ugzbiaRU0bDElOnzzedAi3GDgwt6uIXONUeyqNjcjIC061b9nhn3aWkp7/oCpuCne/REREcGtBo4ovmc4Qqe7P8+P+XL/pGMbdn+fHl/k6tJ5Y95uO4BZ+r3UzgE5OtKXAR+Xbl5aedbvKc060DwAQ3JSYOD5sE01TBl+eoqI/C1d/REREZ3JdQZOQcHWsil5vOkckmjY2gG9fxZGJz824uh43jmdR00o3pKTkOHIRH+kE6tjuZpZqo4VLRcmSQgCFDnXTxRsTd61DbZ2T2oEfc70jERGZ5LqCxhtbewUPy2q5nGEB/PT2ug45zSwYEeAHN9djUlb73eEthLrA651iOoRpiWlT0h08C8sOeKSJHc3Esc0BbMCxIqwpqamT+0JxSzj6IiIiCsZ1BY1lKedht9CAnoq5d9bB67p/TfO8FjD3rlok9uQ5NS2lYnX4z6LHcnQ9ynu7ti+rDHZnwHauoBEgb8CgvASn2gvG9ll3uP2AZiIiav9cdQmckHB1rCquMJ0jkng9wNy7O8bWzK0VHwMsuLcOPg+LmpbRaeFci+FCAuBOBxtrsmDZvWNJCQRrHerOEht3ONRWcIqpTjYnwMdQLFDFnaLI8XjsQX71DvB77F5eW/p6AposIkMsyCRV3ATBLIH+EUABBIedzEJERJHDVd+sRcXVTlNFZ9M5IsnD19W160MznZKdZGPWNX787B8+01EiSZwnpvMVAF4yHcSElPTcSQqkONScv07qXzzno1SfB2S0Ex3KqWlnjzrRVqNycrzY49h0vOcsy/PD0u1vbW/m47c1dmPyoPxUDdhjxcIkqORwt0wioo7BVQUNwM0AWmLiUBu3X8yDJJvrzkl+vLvFwsptHehwnjaTGzpqQWOL3O3YkjSR5ZVFBQfO9TCvbb3gt/RRhw7HHJqUlj+6YsdSp0Z9viBxV3QKLLvNI3ii+u2ykuWPOZGpYQe5UgALASAlJec89UZdCdhXQSQP4BdmRETtkYumnE33qGKy6RSRIsoLfO8GbgLQEiLA96f7Ec1BmpaYAkzvcBVgQsLVsQLc6FR755pu9rkdO5bugmKVY/1aodscwCf2QAeaWeFUMdOYsrKCT8tLlv6pvGT5dfUnOvURkVsFWAygLlR9EhFR+LmmoEnKPDweQA/TOSLF/Xn1SOnNNSEtldzbxpcmc2vrFuiRknF0jOkQ4eaNrbnewd0Wa72255/NfrSljm0OAOito0ePDkkJr5a0/ee1k+fvnENl5eKTZUVLny8rXjatXur7QzAr2NQ1IiKKLK4paMQWRxeXtmdJvZSHZ7bB/Xl+DOCuZ80nzi78jgQi4tzIhuqbJSVvHmvuw616XQTAqbmkvQ5W9bzSoba+QO22T98S2LudSdMylUUFB8qLls0vL142pCzRv8ZEBiIico5rCpqOeNHUWg9eVc9pU23QyQc8wANIm81W7VCfzf7pUxMBvcyp9hRo0ShEaemKfQAKHOvftsNyJk2riPQzHQEFBfx2iIgowrmioElJyTkPwEjTOSJBcm8b+SO5EUBbXT4qwCl7zSTAmLS0/D6mc4SLzwrc6eDPxhP+kzGvtfhZ0rw1N81rS67sP3hyT8fa+3e7dnVbm1DgHoc2QCAiog7MFQUNfL5L+Uuteb6a74fHHf9qEc1jAV/itL3msuoFl5gOES6q6uRhmq9WVi4+2eIMNVEvAXBqGNHnteVWh9r6N1EcdKCZScmZufM74sYTRETkHFdcGqviItMZIsF53RVXjeGZM065dpwfCd05StMs0jE+o6mZU8YBGOxUe7a2bqSlouL1wwCWOpUDtoNrgj5nWeWOtKPy7eSMIxuS0/O/lJCZ08uRNomIqENxxzk04tjhbO3a7Rf7edq9g7we4JaJfixYzAVJ52JBO0RBYyNwt4ODxUe6RHd7q7VPVsXzInBmQb9gTFL65KEVJSu2ONIegJ7xB3ccONajFkC0A81lQfRJn/qeSM7I2yTQj2xgs4hVEvBrSd/uh8rWrl3LhW9ERNQo4wVN76ycONQh23QOt7NEcdUYrp1x2rRxAfzqdR8CHPhqkgKjemflxH1WWHDcdJZQycqaHnW87sgtzrWo/ygsXNTq805iPDGv1NjV1QDafHglAFhi3Q3gYSfaAoC1a9fWJ2fkfwLoeKfaBOABMFIhIwWnqjqPBzhwrEcgOSOvXIFiURSroEQExQrdVlG0vPTUW5SIiDoq4wVNTL33QjfkcLvxg2yc142/s53Wt6tiXLqN1UWumH3pZt7YmuixAP5lOkioHK87fDXgwNkqDRRWmxb2b9/+alVyRv4bgN7gTB7cAUz/LrDIsW9GVPUtEThZ0ATjATBQgIEQTDlV7AACQXJGbhVgbYbY69SW1YrA6l0lb+8IQyYiInIJ81dxtnC6WTNMG8vRmVCZNo6vbbNY7XvamcDRdSb7K4q7vt3WRrSVa3CCSEhJP5zrYHvweDwvONle60g8oOOh8nURPGOJpyQ5I29PckbeUymZ+Tf3zspx6oBUIiJyKeMFjSUYbTqD2/k8itwRvOgOlbwRAXi5x1Iz6PmmE4RKevrU3gpc7liDoi86MRJi11S9DsCxaX7q5IGhAEq3v7UdIq1eJxRCCQDuVdXnY+t8+1My8xampOdO4W6aRETtk/GCRsH1M+cyIkURG2U6RfvVOVoxPImLaJqh3X5W68R/GwDHdodo6WGawezevboakFedaKvBtenpU7s42B5s0e8DcPMHKEYV01XkreSMvMLkjNzbWNgQEbUvRguaQYOmxQNIMZkhElyQydGZULtwEF/jZhjYXqfvCODYyIUCuyqKlq90rD1np53F1CMw3cH2sGv7sjUC/NrJNkNoCCDPJmXkfZCSme/Y9txERGSW0YKmGtXD+U3ZuV2Y6eYvP9uHcenccKEZrM51UVmmQzgtcXBuNoBRTrUnioVO7roVH911CQSHnWpPxHb8TJqeXQ7NFuh7TrcbKgKMU9W1yZl515nOQkREbWe0oLECOtxk/5Ggkw8YnsyCJtRGpgYQzeNozskWu919Zj1+Z9eV2B5HR1RQWLioDqr/dKo9hUxMyswd6FR7aNjC2au+qwC872S7IRYLxcLkjNzrTQchIqK2MbpdsloYxtMDmpbSx0YUN7UOuWgfkNxLUbSXA4ZNEbXa2Tqa6R7IkducbNGyUZCckedkk3ByfQ8AsWDdBWCOg22ipOTNY+npU3PrrfoFUPm6k22HkBeQvyalT9leUbKk0HQYIiJqHaMjNKqSbrL/SJDah6Mz4ZLal6/1uWma6QROSs48mg+gn8PNdg7BH0e3BVHVu0Ix3bek5M3a8qLl3xDVSwFscLr9EOksYj/J6c9ERJHL9C5nqYb7d72BfU0n6DhS+3C4sBna1WdWbefXk0SI1NSM/ItD1XhZyfKC8uJlo0T12giZhnZhSmb+TaZDEBFR65gsaESAAQb7jwgpHKEJG77WzZLSXr7JHjgwt6uIXGM6hym26F0h7kLLSpa/Ul687OJAAJki+BEgG0PcZ+upzjQdgYiIWsdYQZOYeVkCgE6m+o8U/Xtw1CBcEnvxtW6GmJSUnHYxbuj3Wjd36J9BiumJieNjwtHV7p3LisuKlv2gvHjpCK8tSQLcC8GfAGx1yxk2CoxNTJvCadBERBHI2HJzSzwp3BDg3OI67uVW2MV34huyWbzeFACfmo7RVmLrXe1jrKnVunhiOl8H4O/h7HTHjqW7ADzd8AcJCVfHRsVWD1dLhkE1E5B0UaSraAog8eHM5vHY0wAsCGefRETUdsYKGglICoQXkOfSmRfZYRMbbTpBhBBJBfCB6RhtMSD9sjQILjKdwzSF3B3uguZMlZWLTza8n856T/UfPLmnpVaqRyVdVTMAGSzQsQqkh2Tqo2K8420SEVHImdsQ2NLzOEJzbp05QhM2LB6bSTXip5xZ4umomwF8gQC5iZmX9d9d9PYe01kas2fbioMADgJYc/rtCZk5vaIQdaWq3gMgx7kexbEDVomIKHyMraFRGz1N9R1JOGoQPp35WjeLSsR/dgXAnaZDuIRl2Z47TIdoqcqiggNlRUv/Ul687FIRuQ7ASWda1gHtZdMLIqKOxOAaGu2pLv69sfXxatMRKMyivO75dx/yrbCs1W4lK6ILmpT03El6arc2OrXd5F0AfmE6R2uVFS19OSkz/9ui+oQDzUWlp0/tVVLy5mcOtEVERGFiboQmwi+KiDoqEY3oz66KhHq74kgzdMCgvDGmQ7RFlO35C6BVTrRV7wnEOdEOERGFj8FzaLSXub6JqLXURsR+dhMSro4F9EbTOdzGCiCi1xSVlLxZC8gORxqzba5cJCKKMMYKGlH0MNU3EbVBBK+h8cbWXB/urYAjguDWrKzpUS19WnL6lPP7D57slveDI4WIeLzumHdKRETNZm7KmaCzqb6JqPUUiDWdobVEJKJHIkKo5/H6I1e2+Fmi13sD1q7kjPzfDRw8OTMkyZph4MDcrgBSnWirzq457kQ7REQUPua2bQZa/G0gEZknQETuB5eYeVl/qF7mYJPVqvqqg+21iFjoA5VLnWqv4Uyaf7biqTGA/lcgYP1XSkbuexDrT9Wd8OK+jUtPOJXtXAIe65uAOvG+rK4sKjjoQDtERBRGJguaiLwoIqLI/Ox6betOFedGpVX11YqS5bc41V5LDRo0Lb5Gq/c7NtVK9YqEzJxelUUFB1rbhkIuhurFnarx++SMvLeg8pLW+d6oqHj9sBMZG5OckXs9oHMcaq7o1CAkERFFEo7QEFHLSGR+dp3e3Uwhf3eyvZbavv3VquSMvDcAXO9Qkz6vem8F8GsH2ooBcB1Er5PoOjs5Pe8TEbxtq7wvPllTvnXJ3rZ2MHDw5MxAQB4G5D4H8p6i8pFjbRERUdiwoAnC3eeAuNf4e6/E8MvHAwA2vrUaq//8uulI5DSNvBGa1Mwp42y1hzjWoOBwl6hubznWXiupynMi6lRB8/kaIycKmtNZEIxRYIyIPgS/Ijkjr1KBTaIoUUGxCCoU+pnX0v1S7zmiatfatr/W641Rv786JhDti4Xa/cWWVMuS81WREwhgnNOHYCqw1Mn2iIgoPFjQkGO+8tyPEB3/n+nlB/IAACAASURBVPXiY264FNn5F+CPt/6P0VzkuIgraGwE7nb02tfGS4WFi+qca7B1LH/da+rzVjm2c5tidFL6lKyKkiWFjrQXXIIACRBMkVP9QiAIBASw9FSd4vGhHn7A54Nl49QeNgJo6CaEHauOrjNepBIRUcsZPIeG2pPx9175hWLmc9HxsRh/b8s3TyJySlbW9CioOLvWxSPPOdpeK5WVFdRA5BUn2xQJdMyd4BR//aywgDucERFFIJMFjfFvN8k52VMntOo+iki1pgO0xPG6w1cBjp57tbd8+4QCB9trK4eLK7kDmO5xtk3XOxGwAj83HYKIiFqHBQ05wusNfv3T1H0UgSSyChqBs2fPKOQFYI7tZJttUZ5QvxSAk1sN90tJO5TnYHuup4of7y56e4/pHERE1DosaMgZEnxiuzq6bJeM08j57KanT+2twFQn21QJGN3d7CwFBX6BvuRkk2pZHWfamchbFSUXzTUdg4iIWs9kQRNR3/LSOUjwqoX1TLsTMZ/dOvHfBsDnYJMlu4pWfOxge85Qp6ed4ZqBA3O7Otym+yjWSF3drW4acSMiopbjCA05QiT4W8myuPdEe6IRVNAI4PRIgys2AzhTWcnEdwFUOthkTMAr0x1sz3UE+p746/PKygqOmM5CRERtY+xKUxQnTPVNzvJFR8Gymhih8Qi8nZz8kpxMEuCk6QzNMSAtfxiAUc62qq4saIA5tkIWOtqkOl4MuoVCMb+sv/8yFjNERO2DsYJGxdFFrGRQ4oi0JqecAYLE7PQwJqIQO2A6QHNYluMX5OvLi5dvdbhNx3jE8a2kJw5IvyytqQeoapXDfYaWYo0l1oXlJctmoaDAbzoOERE5w+RcoIi4KKJzy7r8QkceQ5FBVSPgszvdA+jtTraoLp1u9rnSoiUfAbLDyTY9lueupu6vKFn2C3itBBG5VYEnAGxzsn+nCPQ9hVxdXrJs3KnXiYiI2hOvqY4VOMjF4pGva79eSB4z5NR/aPAdAFLGDkHXfr1wdG8EXAtTk8Ry/+hqcubRfCj6OdikegP6vIPthcrzAL7nVGOquAvAnIZPd6PKty7Z29Dv8wCQmjq5b8AjkwRyAUSGAzoCQG+nMjWTArJJRF/2+/G33TuXF4e5fyIiCiNjNUVyRv5PAHXsFy+ZcdX370PqBUOb9didHxbi9R//OeSZKLRE8KOyomU/MJ2DIkfykCn9pD4w3BYZAWCoiCZBZQCA/gBi2tyByKdQLQRknQjWSn3gX6WlK/Y5Ep6IiFzP2AiNKA7yfJLIln3FhGYXMwAw8IIsDJs6HpvfXB3SXBRatorrR2jIXRpGcfYCWHLmfQmZOb18tncABAkiVjzUjlGRWKjEqtqxgESLwA+gXoFaCzhmqx6CJQdFtTJQfaJs9+7V1Wb+ZkRE5AbmppyJvY8nlESugRdk4ZKvXtPi50362rU4cegoSj/cEpJcFHqWYL/pDNR+VBYVHGhYU7nOdBYiIopM5nY5s6TcVN/UNkMuG4PLH7kTlsfT4udaHg+mPnIXhlw2JiTZKAxsu8x0BCIiIqLPGRuhsTVQ5kHLL4jJHF90FC760lXIvmJCm9rx+LzInXEL+g5Owso/vYb6Wp6xGkkkoKWmMxARERF9zuScL0nOyDsJoJPBDNRMaROyMfFLV6NL3x6Otnv004NY+dRr2LFqk6PtUshUlxcv69zUrldERERE4WR0EUtyet52CDJNZqDgLMtC2kXZGHVdDvpmDghpX/u2V2Ddy+9gx8pNsG07pH1Rm2wpL16WZToEERER0eeMTTkDABWUCVjQuE2nuFgMyR2DEdMuRnyf7mHps++gJFz+8J2o2n8YG159D1uXr0HN8ZNh6ZtahOtniIiIyFWMFjSiKIYg32QGOiU6LgYDxw9DxsQRGDAyo1UL/p0Q36c7Jn55GibceyV2rS9G8fsbsHP1ZtQe566sbiBAiekMRERERKczW9AINnEivjk9k/tiwKhBSD5/EBKHp8PyumeTBsvjQfLowUgePRj2N27Erg3FKP+kCLvXb8fBcp6XZ4qqbDSdgYiIiOh0Zqec2bIJFkuacOnSpzsSslKROCIDSecPQuceXULUkzq6PMvy/qe4AYDjB49i17oi7N5QjMrCUhzbf9ixvqhpliXcvYGIiIhcxeimAIMGTYuvsauPms7RHlkeQc/UBCQMTUW/IanoNzQFcT27OtO4E/WKgzXP8YNHsXdLGfZuLUXlllIcLK2EHWChHAJ2TYx02bdx6QnTQYiIiIg+Z7yQSM7I2wFgoOkckS6qUzT6Dk5GwtAUnDckBf0GJ8MXE+1oH7UnqmEHbMR06exIezVVJyGWILpzjCPtfa6+uhZ7t5Xj061lqNxShn3bylFXU+toHx2RAsUVxcu4iQcRERG5itEpZwAA1Y0QYUHTQjHd4tBvSAoShw1Ev6yB6DUwAZZlhaSvo3sPYP0r76N7/94YfvVFjrXbKT4WGxavxJE9n2HkNRPRtV8vR9r1xUQjaVQmkkaduva2bRsHdlZib+FO7Ck8NYpTfeS4I311JAKunyEiIiL3ccMIzfcB/Mh0DreL6RaHASMzkZg9EP2GpqLHgL4h7a+uphblH21F0TvrUPrxFiRmp+OaH38FYgV5y6gC0vL71Fa88v0/YvemEqSOHYrMSaOQPG4Iojo5O7p0psO796OycCf2bNqJXRuKcfJwVUj7ax/0v8uLl//UdAoiIiKi0xkvaJIy8yaLYrnpHG5jWRbOG5yMlHFDMGBkJnoP7B+8mHCIv7YeuzaUYMf7G7Bj1aZ/T9OK690Ntzz2bcR0DT7VbO+2cvQbnNzofZ9uK8d5Qe4DgJqqE3jhwV/h2L5DAABPlA9JozKQftEIpI0f5vjUucYc/fQgdq0vRtnHW1CxrhiBuvqQ9xlpRJFTVrLsHdM5iIiIiE5nvKDpOzy/c6dqPeKK6W+GxXTpjNQLs5A2IRuJ2enwRvtC2p+q4sDOSlSsL8KudcWo3FJ61oW8x+fFDY9+A30zBgRt59CufdixehPG3pTb6P0fv7AcqRdmoVdyv6BtfLZjD1586Dfw157Rf5QPCUNTMWBUBpJGZqLXwARIsJEgh/hr67F7Uwl2rNqE0g8KUX2Ma+AB1Nef6NStsnIxTzslIiIiVzFe0ABAckbuWkDON53DhM49uiBtfDbSLspGQlYaLE/o/knUVhzatQ97C0uxZ0spdq0vOudaksu+NR1Z+RcEvd8OBLBo5q+RMm4oLrit8TNSP/z7UpR9tAXT53+zyQM7C5d+iLcfX9Rkns+n3vUfmop+Waem3oVy5MoOKCoLd6Bk5UbsXL0ZJw4dC1lfbqbARxXFy4K/EYiIiIgMccmoiLUS0A5T0HiifMiYOBxZ+Reg39DUkF2Q+2vrsb94Fyq3lJ7a1nhbGWqPVzf7+SOvvaTJYgYAPnpuGfaX7EbKuKFNPm5/yW589NwyXHjH5UEfk5V/AQ5V7MP6l98N+pjqI8dRVPAJigo+AQBEx8Wg3+AU9BuagoShqeiTMcDRkS3LI0gcno7E4emY9NXrsHdLKQqXfIDilZs61LQ0UbxvOgMRERFRY1xR0IhgpSq+aTpHqHVP7IMhuWMwNP8Cx7Y+Pl3dyVrsKypH5ZYy7N1S1ugUsuZKGTMEF917dZOPqVhXhLWLVjS7zTULV5xaFzRmSNDHTLzvahz79BB2frC5WW3WHq9G2ZqtKFuzFWhYe9Rr4Knzd84bmoLEYWmI6RbX7IxNEUuQMGwgEoYNxKSv1aDovfXY9PoqHCitdKR9VxNdaToCERERUWNcMeUsPX1q73rxfwogNPsOG2R5PMi8ZASGXTEB/YakONr2sf2HUbl5JyoLS1FZuBOHd+93pN3eaf1x/S++3uROY1X7D+OFBx/79/qScbflNznl7KO/LwUaRlRu/uUDTW7R7K+txz++8zvsK9rV5r8LAPQY0Bf9hqYiISsV/YcNRHyf7o60+7m9W8uw+Y1VKHp3A+xAwNG2XcL2qfe8kpI3PzMdhIiIiOhMriho0A7X0fiiozB0yjiMunaSYxfQJw4dQ8Un27FrfTH2bN6B4weOOtLu6eJ7d8f0+d9E5x5dgj7GX1uPRbN/jQM7/zMy0dyCBgB6DUzA9LnfbHJq2IlDx7Bo5q9R9dnhVv9dgonr3Q2JwwZiwMhMDBiV2eTftSWq9h/GupffQeHSD+GvaVfT0T4sL152oekQRERERI1xxZSzU6w328M6GsvrQfbU8Rhz02TEdo9vU1v+mnrsKdyBinVF2LVuOw6W73MsZ2Oi42Iw7YdfbvICX1Wx4vGFXyhmWurAzkqseHwh8mfdFnTHss49umDaD7+MFx/6TYvW/TTH8c+OYNu/PsG2f51ah9Mz+TwMaDiIs39WGrydWrcGJ75Pd1zylWsxZvpkfPzCCmx+azVsf+SP2Kjqm6YzEBEREQXjmoJGxX5LVL5nOkdriQgyJ43ChXdNRZc2jMjUnahB6cdbsGPVJpR/si1s3/R7ony46vv3oUdS0wd2fvT3pSh6Z12b+yt6Zx269++NcUFGdQCgR1JfXPPD+/GP7/0+pK/DwfJPcbD8U6x/+V14O/mQfP5gpE3IRurYoYjq3KnF7cV2j8ekr12LUddPwuq/vonid9ZBVUOSPRwssd4ynYGIiIgoGNcUNBVF3VcnZxw5BKCH6Swt1Ss1AZO+dh0SslJb9fza49XYsWoTSlZuxK4NxWH/Vl8sQf7MW8+Zv/i9Dfj4eefOQP3ouWXocl5PDL5sdNDH9B2UhCmz78Cb//s07EDoiwJ/TT12rNqEHas2wfJ6MGBEBtIvGo60CdmIjotpUVtd+nTHlFm3IXvqeBT8/p84WBaRmwccKCvuusZ0CCIiIqJggh8KEnZbtHuvtNEAskwnaS5vtA8T7r0Kkx+4GV36tnxUZu/WMnz4zFtY8fhC7Fi1CUf3HoDa4f8m/5L7r8XQvLFNPqaysBRv/PRp2AG70fv7Z6chMTut0fv2bNqBPZt2NHpf+Zpt6J+d1uQ6o+6JfRDdORbla7c1mdFpaiuO7j2A0g8LsWHx+zi65wBiusUhvne3FrUT36c7si6/ANGxnVC5pTToa+hO8vLRQ4tfNJ2CiIiIKBgXFTRAl+4DLRGZbjpHc/QdlIRrfng/UscNbdE5MnUnarD17TVY8auFWLNwBQ6UVhq9wD3/hhyMvSW3yccc2rUPr/z3H1FfUxv0Ma0taNS2sWP1JqSMG4LYbsHXHJ03KAn+mjrs3VrWZNZQsQM2DpRWYsuyj1D0zjr4a+vQPbEPfNFRzXq+iKDfkBRkXjISn5VWomq/85sdhITgB0cP7gxvJUlERETUAq4qaDp3yir1RPkfANC8q0RDsq+cgKmP3I3YFpxvcmz/YXzwzBIsXfAsdq7ajJNHqkKasTkyLh6BS79+Y9CF+WjYbeyf3/nDOfO2tqABgEC9H2UfbUHGRSOaXLMyYGQGju07hAOle5vMEmo1VSexa30xNr6+EicPHUePpL6I7ty86Wid4mMx+NIxqKk6gf3FzmxLHTpaFag+8bVjx3b7TSchIiIiCsZVBU1VVVF91x4DR4jIMNNZguma0AtXz/kSLE/zjsw5tv8w3v3jK/jX44vw6fZy2H53TDdKGDYQV37vHlje4G+BupO1ePl7T+DInnMfP9KWgubzvnZvLMGgnPPh8TW+tEtEkDJmCPYU7nTFCIftt7GvqAKbFq/EsX2H0Htg/2YVNmIJkkYPQtE761BbdTIsWVtFZNGu0ncWmo5BRERE1BTXHWQpAldfQKWMHQrLOvfLVlN1Au8+8TKe+crPsW3FGti2OwoZAOjarxeu+M7dQQsHALADAbzx87/gQGn4FrIfKK3Eaz9+CoH64AMCHp8XV/73PejWv3fYcp2LbdvYuvxj/PUrP8e7f3wZNVUnzvkcy7KQMnZoWPK1ltri6s8iEREREVxZ0NT73wBwzHSO1rIDik1vrMIz9/8CGxa/77pzSDrFd8a0H34JMV07B32MquLtXy3Crk+KwpoNDaM5y375fJObI3SKi8W0H34ZMS2Y8hcOtj+ADa++j2e+8ig2v7HayAYPDjoSBc/SZjyOiIiIyCjXFTRlZQU1CvzTdI5gyj7eEnS05WD5Prw483EU/O4fqDnuvqlElteDqd+5C90Smh7dWP30G9j6trmdeovfXY/Vf236LMeu5/XEFd+9G56o1h2CGUo1VSfwr9+9hEUzH8ehisYPQ7VtG2Ufbwl7tmYTvFRS8mbwXSCIiIiIXMJVa2g+17XXwAMCuc90jsbUVp1EzdETSBo96N+L6W3bxicv/QtL5j6LqgNHTEcMavKDNyPtwqaXJ2187X2sfqbl5yi2dQ3NmfZuKUVMl1j0zUwK+pj43t0R17sbdq7e3OK84XDi0DFsWfYxLI+F8wYnf+H98u4fXkbFJ9tNRwxKVL9x5NDO3aZzEBEREZ2Law7WPF1F0fL3kzPytgBw5SKDTW+sQsX6IqSOGQIAKF2zFUcrD5iO1aQR11yCIZeNafIx5Wu34b3/eyVsmc7l3T++gvhe3ZDaRBE25LIxOFCyB+tffS+s2ZorUFePVU+/gcKlH0XS+2VzWcnyD0yHICIiImoO1005+zfBn0xHaMrRygNY/+p7WP/qe26/OEXC0FRMvO/KJh/z2Y49eOtnz8AOuGfdh9qKt+Y9i31FTW9vfNGXr0bi8MZHh9wikt4vCvk/0xmIiIiImsu1BY3fsv8CgHP42yiuT3dc8b17YHmCzy48cegYXvvJn1HXxMGZpvhr6vH6j5/C8c+CT+WzLAtTv3s3up7XM6zZ2qlav9T93XQIIiIiouZybUGzZ9uKg3Dx5gCRwOPz4qrv3tPkjmb1tXV4dc6TTRYMpp04XIXFP34K9bV1QR/TKS4WUx+5q8mtqKk55KXKogJ3DyERERERncbVV3+22AsstW4xnSNSTfzSVeid3j/o/aqKFY+9gAM7w3fWTGsd2FmJpfP+jiu+e/e/F9efqXd6f1x031V494mXw56vvRDgcdMZiIjaKmvBgnQEAmPEshJh293UsrpaqvUATqjIUVUt89j2zkDnzkWF3/jG8XBkGvy//9vTGxV1vogMtG27P4DOlki0AkcBHBKRgxIIbOxx8uTGgjlzgh/I1s7lzJnjPdCly0jY9hABUhXoAiAGQLWIHFWg1AoEtgxKSdmw6KabjJyNEQkZO5rGrwxdJDkj7z0AE03niDQpY4fgqv+5L+jFPwCsWbjinNsjN9e42/JxwW35jd734d+X4qO/O3OkyYS7r8Do6Zc1+ZjXf/I0dn7gzp3PXK6gvHjZpaZDhFL23Ln3qsjPzrj54JCkpOGh+qWTNX/+DaL629NvU+Aojh/PLpwz56xhx+x58z5RIOELj7esaYUzZnx0rr4ae24TFMAJiBwV1SMKbFNgnQW8v2nWrG3NbANouHgU236/Jc9x2MHNs2ZlnX5D1ty5D4rII2c8bvHmWbPud6LDrLlz54vI7affJsDvNs2a9SMn2h82b14egGcauat086xZ453o43Ntec+5Sfa8eaNt4CsC3AigRzOfZgMoBPChAm/DspYUzphxyKlMWfPmDRWRO2Db10JkSLOeJHISqmsAvKiW9WxL8oTy33LY/PkDoPrxmbdvnjXrvLa2PX3hQs/WioprIHIHVPMBBJ9a8h9VAiyxRZ4prKp6DXPmhPQEc7dkbC+fV6e5eoQGAERkvqqyoGmBuF5dkTfjliaLmV2fFOHDZ1u+PbNpq595Ez1T+iFlbPDfC7kP3oznvrkHVZ8dDmu2yKfzTCcItVqRxVHAEwBOP8Co79by8ssBvB6KPkX1fgB9T7/NEnl1UyPFDE5VGX3OfDxsO6o5fTX63HM+SdGwFchl0lDlDJs37yMR+f2mGTP+ApFz7hRi2bZXW9qvs87+XSYSd9ZrodrdqQ7FsrpC9QvtN3xL65Sz3jcN+mbPnTt+0+zZq53qqC3vOTcYsWBB/4Bt/16Bq1vxLa0FIBtAtgBfhm0Hhs2bt2jzrFm3tiVT1qOPjoRl/a8AU6EKNPH7+CyqsQAuAXCJ2PbcYfPm/dMj8oMNM2ee87TrUP5bei3L4w8EHP+cD5s//+atFRU/AZAObdHGRPEK3CiqNw7r3HmrzJv33U2zZoVkioabMkb65zVUXLuG5nNlRUtfAbDVdI5IYVkWpjx0BzrFB//i4EjlAbz5qLt2NGsutRVL5/8dR5rYKSw6Lgb5s2+DZbn+7e0iur28eKIzw3UuVjRr1gEAi8+8XUTuCUV/IxYs6A8g76z+gKdC0Z+Dxqnqn4fNn18wfO7cVNNhOpqsBQt6AJgW9AGWdW9YA7nY8PnzJwdsewuAqx1q0iOnCpxWyZozJypr7tz5YllrBJjqQJ5oALcEVDdnzZ07f/TPf97VgTZdIWvBgh7D5s17DarPA0hvU2MiQxT4Z/a8eYvSH3/csS8WIiEjnRIJV3zKef3NN/qmy5AwNPj1R6DejyWP/g21x6vDmstJtcerseTRvyFQH3yKccLQVIy+qempaXQateYCoR2udw2RP595kwLTGi4iHRUIBO466+es6taNM2dGyjk/l9gi7wybP3+A6SAdidj27Q0Xso1S1ZtHz5kTG95U7pO9YMEkG3gVwUfG6gBsALAIwJMAfifAcwCWAGj6PIBWGPX4472tuLh3RWTGOQ4uPwRgPYBlDXkWQmQpgB0NU+Aa4xORGbU+3/9zOrcJI+bPzxTbXgOgqTMl9kNkKUT+pCK/wakvgpYDCPqNpgI3dqqr+zDr5z8Pfip3O8pI/+H6KWcAgPr6p+HzfQ9AoukobtZjQF+MvWlyk49Z9efXsb8k8g+A31+yGyuffgOX3B/8S8xxt+Rh5+rNOFj+aVizRaAKHzx/Mx0iXIYMGPDm1oqKvQD6nXZzlBUI3AbgN072pSL3NDLR5KyCKqRUvysijY5yKxAvIr1V9XwAVwBobErWAKi+Nn3hwvODrTPyeDyf+gOB/2pFuq8BGHFG3pcgsrwljSgQud/QNO6+c9zfpTYu7oYga2w6hPTHH++idXXPAzirsBNgna36qAdYvHH27BPB2hg+d24fG7gIwPUQuRpAq0c/sh599Lz62tq3m1gnswPAUwIs2TRz5ifBpnKO/OUvuwUCgRwANylwHYBOp9+vqq5f+3wuWQsWpNu2/S80vt7PD+CvCvyhcObMNY2+TqoyfMGCC1T1awrc0UjxOFi83oLhv/jFJRsffrhVFzyRkJG+KCIKmrKygprk9PyfQb64sJb+w/IIcmfcAk+UL+hjytZsxYbFJtftOmvjq+9hQPZApF44rNH7La8HeTNuxcJv/wq23TEGH1pDRX9SUvym+w4hCpFFN90UyJo//6+i+vDpt+upaWeOFTTD5s+fANXMM272q2pYL0JV5L3Ns2ad84M/fsGCmGO2/U0BftTI6MDwreXl9wCNH3i8/tvfPgLgDy3NljV//uWi+sWCxrI+2DxzZovbai+yHn10JICRp98mwNsKTDrjoui+jlzQdKqr+x8AZy9GV/3hphMnftScxdcbZ8/e33A8xD9HP/GEr/b48euh+q2WroUav2BBTJVtvwKgsWLmAIAfRcfH/2HtV79aDwCYNStoWw2fpZcBvDzsscf6or5+FkS+BaBdrJFIf/zxLlJX91qQzUs22JZ1+5YZMwqBJl4nEd0IfADgg6z5839pqT6rQNYZj0q1PZ6XU+bMmVg2Z05Ne8tIZ4uEKWcAgF5dD/4fgFLTOdxq1LU56JsRfFbI8YNHsXzB89CWLWZzNVXFssdewPH9wRf/907rj5HXXRLWXBGmLN7X/S+mQ4Sbt/E1LKOzFyxo9dz5s6g2ts7hzcKHHnLlkOHqGTOqC2fNehQiNwI4eyRGZLaRYB2MWNZZozM28GjDNJbTTcr+5S8Hhi+Ze0xfuNAD4Kx1bwL8dvPs2XNas5PU2q9+tX7zzJkvbJ416yLY9rUteW6VbS8AMK6Ru0os1XGbZ8369b+LmRbY/OCD+zbPnj3bI5ItwIctfb4bRdfX/x7AoDNvF9W3oo8fn/DvQqGZCmfO3FAXCIwHUNDI3aPj4+JavNlNJGSks0VMQbN27dp6CP7XdA436pbQG+OCbJmMhgv/5QueR/WxoCPvEav2eDWW/2phk4XaBbdNQbeE3mHNFSlEZE5h4aLgJ5a2Uw27Ba0683Y7EHBkc4DxCxbEALjpzNsjYDMAbJ458zWIPN3IXYM45zu0subMiQJw2+m3CVA5NClpuQJnfvEgtt8fks0s3G5refnFAHqecXNNlN//PSfa3/zQQzua+9hhc+fmAPhqI3dtsVQv2jh7dpu/iN0wc2ZRz+PHJzas0YhY2fPmTRXV2xq566M4j+f6tXPmnGxNu9sffriqPhCYBmDjmfcp8PXsuXObvc15JGSkxkVMQQMA5UXd/gzFObct7Ggu++aN8EYHn2pWuORD7NpQHNZM4bRrQzEKlwT/8sob7cNl37wxrJkigQLFZQl1z5rOYYzqWcWFiNyRM2dOm6fiVqne0MhC5f1R8fEh2RraaaL6+0Zv9/k43BlC0rnztWdeqCvw7KKbbgp0sayXARz7wuMt627MmRNRv8edIMDZ84xF3l37yCNHwx9GHm3kTL86FbmtYUqbIwrmzPEXzpz5TX8g4PovRRqlKgqceQYYANRagcBdq2fMaNM6uO0PP1xln5o2fObocrB+IzMjBRVhPwgXBcSSH5hO4SYZF49A/+y0oPcfP3gUq56OiGuoNln51OImp571z05DxsUjgt7fIal8FwUFHfY0ao2NfQHAmcOWfT6Lj7+izW2rnvXNuar+rTXTTkzYdPz4ukZeG8C2+zX6BHKEAGdNU7RU/4qGKYEQWfSFO1WThsXFNb0TTHsk0thZKI7vWnYuwx59NB/A2Ebu+mHhzJkbQtHn9ocfrgxFu6E29ial+AAAIABJREFUbN68K87aAOTUl0g/3fjww9ud6GPLzJnrADx21h0ik4bNnz+hPWSk4CKsoAHKipY+L9D3TOdwA2+0DxPuvarJx7z9+KKI3qK5uepO1mL544uanHo28b6r4e0UfCSrQ1GsrChZ+pLpGCYVfuMbxwV48czbpfG1L82W9fOfJwlw1p7hnnDvbtYWc+bYCnx25s0i0stMoPZvxIIF/VXki3OHRT7ZOHv25n//Z0Nxc4Zz7YjW7tinDp4840Y7/D/cLauxqWbHLNVfhT2Ly6ll3d/IzUfjRBxdPyL19T8FcNYmN3rqgOMmRUJGCi7iChqcOtj6gSb2au8wzr8+B136BD/4euvyj1G+dltYM5m0a30Rtr+9Nuj9cb274fxrJ4U1k0vZqvJAw6HwHV1j0zeuzJw3r9UX7pbPd3cjU1A+Pv3CNBJIIz9jtemzNagNAqdG9b74O9m2v7BuZtPMme81sjnOtdk/+1nwXwTtkFjWobNvlOHhzDB87tzOjZ1PoiJ/bWqr6I4o67e/jRPVxg4Zfa6t07jOtOk73zncsHPdFwhwfVPTiSMhIzUtIgua8pLl6xRo7JuqDiOuZ1ecf+OlQe+vPV6NlU+9FtZMbvDe/72Kmqrgv0tGT5+MuCaKwI5AoE9W7FgavPLrQDbNmvUugDMXmPmigNtb26aq3t3IzZE17/3UWRdnT+sRCT6vk9rm7GmK9b7o6Oe+cIuI6tlbNXeyfb5bQ57PRcS2G1toP3L4/PkXhitD4NQo7FmHn1qqjW2o0bHV1FzW2LbTdqheK9tubDS8y2dxccHfH5GQkZoUkQUNAHj89iNnLpDsSC6690r4ooNvS//h35e0y13NzqXm+El8/FzwM/m80T5MuKuxL2E6Cq1CvZ/r0L6osV9YrZp2lj1v3iUAzlzUVuP1eJ5vXTQzsubOHQGg81l32PYWI4HauYb3Tfrptwnw5rpvfevsaX+2fdaXedLBpp3Zqm83ejvwwvBf/OKs7XZDQqSx9Q4nBiclrQ9L/5Hl7NdK5GRWcvKaUHRmiawMMounqTUqkZCRmhCxBU1p6Yp9EPzIdA4Teqf1R8akUUHvP7RrHza9vjqsmdxk4+urcGjXvqD3Z04ahd5p/cOayS0U8v2ysgJXnoNiisey/tLIL5YRDQcctojdSCGkIv9oOCwvYojI1xq5OWABKw3E6QjOPntGpNFZCJsfemgHTl0Mnc7ZM5RcruEsp2Vn3aGaZHs864fNn/+rrHnzhoYygwBn/RJWkU8W3XTT2Wc4dXCievbPUtX1oXqtNs6efQKqZy3ib+zf7N/3RUBGalpEz9UrL+r2WHL6kVsgGGM6SziNuzUPImdO0f+P959cDDvQcX+m2oEA3n3iFVz7k680er+IYNwteXj9px1rZoACH1UUd4vocwxCYcOMGXuy585dqiKXn367eDz3Anigue0M///t3Xt8VOW5L/Dfs2YSQBJBQatUCJRwMwluRWjFraIiSqvbVgSVeump7t292262SWaidlc7x2NVmJVg2ft01x5ta61aQXu8nBYFVASxAqKQZAiXKEOCWNsIhpu5zKxn/5FwTGbWDJNkkjWX3/fzyT/vmlnzsAjMetb7vs/j9w+1gKj64Ib90oKUVeL3z1aR220OrUxmGVrqMGnx4nyN/r05gMOHX471HrWsJ0Tkwu6D+l0Apf0VZ6qxVO81RC5D9L6uwVBdJMCiYtPcrcAbhuo7AmyeVFBQl8Qb1KjyogK8n6RzJ5UAc0sqKwsTeGlcIcvq7d7CqGulIu/1NZ64Os4/JWI0XiPadIiR4kjrhAZYETZcl99uWca7ALKifNWIgjMwbkZRzON7NtVlVSGAWBq37kJwcx3GTo/8v6LDuK8VYeS4UWjak5YVMHsjZADfA1Zkb6Ybj2H8CqrdEhqoLpz26KOeREstq2HMh2pexPDeGo/nNXi9yYy2X8xfvty1o7HxDgWqoBr53RCGalKaFlJ3OYaxIGp5n+qzAZ8vZsPbweHw8la3exmAwV+8RW+e9uijFelSGryvtnu9G4tNs9y2BO4XJggwQUX+SQHUNTYeKzbNrVB9W4F1OW73+j7MntpN86dqwv+jeBVAB0DUtRKgv1cK2J0/3tKMdIiR4kjzhAbYs/O16jET51SK6t1OxzIQZiycAzHsZ2essGLDr2I+1Ms6bz3+MsacNxmGK/p6iQim3zgbKx/KmtoSDwV3r+ba7hisw4dflLy8TyOaGo5sPXToartqNHbUrtyz6m8g4uidhIiUFJkxqo4aRh5UTxdgWl1Dw7cAjLZ7map6Al5vVIdrSgKR6OVmwBP2L+6w5e67m4tN80UAN3QZHtl6+PA1AP7QL3GmoFqP52clpvm5AsvsNuhH6Sj3PBMiMwXwhMLhULFprlSRJ84ePfqFRGdvCpctG4S2tiGR42JZA9/YM8UV+Xy5AKKulQL9ugxXRJqjkjgR24pA6RAjnVja7qHpKtdy+QBk/LTEiIIvYfwFsZdJ71r3Pg7uS9UHRAPv4L6/Yvf62CsAxs8swYixowY0Jkcodkl7+4NOh5HKOp+GPx11QCSh4gAlS5d+BcBFEcPqdrudX9eo+nMB1tv+WNZKUX0CqotiJDNhAHcGvN54T8Gplzo3sHfbBKzAru1e78YTvVfs99hkVXEAdFQq/CVcrnM7E7mePjxwA7hGVJ/b0dCwraiq6qoE3oNhx44NthtXw0irvXIDYfDgwVGJAjpmP/o1+VPV6L8LVdtY0iFGOrGMSGjq61e2qoE7Or98M9aMhVfGnZ1599nY1b2y1canV8EK23/HdczSZHyT7ZBAbwsG17Y4HUiqU8uyK608t/iRR+y6kndjhULfiew9I8AbW0tLg0kNcuCEIPJ/LcM4p9bjYZPAfqIuV1QCIieYnTlu8ujRr9osWblqytKlZyYtwDRRW1paV+vxzIPLVaTAwwD29vQcChSJZa0sNk0TPl/ce6PwoEG2X8RiWanaH+9zAEf7/CNyrKcf7NS10lj3gx0l6btJhxjpxNJ+ydlxDTtXbxg78YqfquI+p2PpD8NHnRZ3dqZ+PWdn7DTvb0L9+vcxcdZ5tscLZ07F8FGn4bP9UdVRM8X9wfo17zgdRDoIVFRsLTHN97V7lRk3QqGbAVTGfKOqSGXlrTZH0qv3TFeqL6pl/XB7RzUp6gfzly931TU03BIxrBoK/S6R969YsCBc5Pc/LSJlXYZd7lDoVgCLkxtteqgtLa0DcA+Ae6YsWTLBJXJxZ3nl8zs3Xyey17a8eOjQ02oBu35SAIDPmptb8vIit8sBahjD+vpn6A8KzAl4PG/19Tx/t3Tp2FA4bNcDKCanrpUAw22GW+yWAKdDjHRiGTFDc1xwVPv/AiQj6xUXTJ8Sc3ZGLcXmZ18b8JjSxeZnX4NaMWZpDEFBjMIBaU+xYe/u4Vxq1gMK2FUki2x42M3UqqrLABREDDfnGUaq7GUIx/iJTWSeGEagsz8K9YO6xsa5ALrNpgjwRuDuuxsSPYfdbI4muEwy09VVVOyu9Xofr/V4bq/1eM5pyc3NV8P4KlQrAKyJ+29A5NaiysofxDoc9PlaAEQXX7AsuxvUrNZ5raIKXIhqfyd/dn8Xtr0L0yFGOrGMSmiwdm1Ixbo5234h6jdUx+27ku0ONH6C+g1Zt5+5Wdyum1nVrGfUMJ4C0BoxXFximtNivceyrOiER/X3fy4r+7w/YuwpBWbVejzuyJ9B+fm5Rjg8WkWuVZGnbW7wTlWRlQPZfT3L2PWeSWi52XG1HYUaIot9TCqurGRzvgj1ixa1BsrKNtV6vf5aj+eKsMs1WlWrbP69Ax03s/dPWrw4P9b5FPgo+k0ywvbF9HHkgKV6Wj9/ZnSJaZHov7MvpEOMFEdmJTQAGnat+VBF/9XpOJItuHk77JZzWpaFTc+sciSmdLLpmVUxr19wcyY2P9fvB3e8kq77NxwTKCs7AOBFm0O2T70nLV6cD8O4LnLcsp/pSSlbvve99uq77toXKC9/KVBe/m3DsmYg8iZN9SRVff7cZcv6+4s96cRm2YYaRvKWWVtW9PKlBGvjTjTNkVC9OmL4qMuynu9pGAqwOEAv1JWWfhzwessNy5oZo3zuqTk2e5yOE8Bu6dXU5EaZMaKulSHS48bFPSGAXaPMeN+J6RAjxZExe2i6ati15rcFhVdcBMEdTseSLM37m7DuFy/g4n/+JgyjIw+1LAvrfvECDjRwduZEDjR8EvP6Ne9vcjq8JJP/2rt7dXTFLkqIGsavxbIWdBsDbipctqy8ftGibk9z3S7XDZ2lYLvankiVqlRTXVHx3jmVlZeFVTd2XQqhwKhQW9vPAcx3NsKeUcs6GtWAOLpPUO8ZRj4i8hcROZzIW3OAW2z2cwy1RJqLY5XYji16LbLqgql+/79Ve71He3qybFNdUfHe2X7/Nw2RP0cV9ujoTWVbFENEtqnqpRHD06Eq3AMRZRuAWV0HFJjWX9eqcNmyQdrWVhw5LiLxWhekQ4wUR0YmNACQA/cPQwido8B0p2NJlpo/vY2Grbsw7vyOPR973q3LwJvx/pMl129jjrqyplt4fwgcOrSqOC9vH4CzugyfOqS9/R8ArOj6WrGfuUnbYgDbyst3FZnmP0rEn1OB64uXLJlTW1GRPtPBIgejhoCYS4h6zCY5UiDqM+3E+L2BTdf73soPi1yPBCumZbvOJp0vAvhm13EVuSDWexSwK7YyvKSyclJNFrSR6AkFNtrsAB529tKlZ28HAsn+vEEtLefDMKJmUC3VTekcI8WXcUvOjquvX9nqsmQegIwqX9W8vwlbX1qPrS+tz8Sb8X6X4dfvryF1X19fv9J2TTglyOezoBq92Tpir8yUJUsmRPYQARCC251QlapUFfB4nhPgpagDhlF5onK2KcUmoYnVOLSXxiT4md0UmeZ0ALFLViaJcNlZj4jIKzbDwwqXLbNt2CltbavsCguo6s39EmAaawdWd6zE7U5UI6v8JYWI2J235WTDWBfrPekQI8WXPl9OvfDBB6saYciNAEJOx0LUz0KiesNH9Sv3OR1IRlD9dVSTPpEru/b4cLlcUU/ZVeSPtXfemfZrQCUcrrC5WSsuysu7IcZbUo4CjTbDZxZVVZ3a13N33uQWRh2wrBP++xPVgapCdnHxkiXjB+iz0p+qbXW5k1pbbStd1dxzz0EAb0QdELl92qOPJlIeOmvs8niaoLo+clxUb5vl8yV1pdA0n+8kiNxkc+hP8Qq1pEOMFF9GJzQAsHfnqtchuMvpOIj6kwKeYP2atU7HkSlqKyo+ABD55eYywuGOp2o+nwGbJ3eGZaV8MYBEVN91106I/CZyXID70mWWpmj06OrOhoDdWVaflyEPaW09z2Z5WMgANsd731ifb7DdjYyoflcNY25ffgR4JuoDWcI5caq5dsPho0eju7l/8Z7/YzN6RsvhwzF72GQtkcdtRs/429ChSf0dbc3P/z6Ak6M/3vbzI1+U+jFSTBm7h6arvbtWVxUUXjEOgh86HQtRsinwaMPu1ezmnmQK/EqAbn1YRPU7AJYU5eVdEbHHBgA+GXH06B8HNsr+Y1jWTy2R2yK+JyaX5OXdVAM85WBoCVmxYEG42DQ3Aei2cVuABQBe7cu5VSR6pkqkutrjibsJP3/o0Os0oveEAIEar7fPiXCRaX4qQPdkSeQ2+Hz3wedL1Q72qcMwxkcWeQBwMODzRfUnOW7k0aN/aMrL2w1gQtdxASqLHn54VU96CiVqqt8/NB2LPeiRI89Kfv4DUO22VFNEFhc/8shLyZjZnmKaBVD12RyqrikrW4ny8rSPkWJLiydtybC3fvidKmJXjpUonf2xYffwmA3gqPcGHzmyAkD3qlUiU872+78qds02VZ9c6/NlzPLWaq93D2xKAlvAffOXL0/W5vX+JfInm9F5E00zuv9DggqXLTsZkYlDR7Jr91nd2DW9VNWkJIcBj2czgN0Rw2d1Jt90Aqo6z2a4Jt571vp8IRH5d5tDJ4vb/eQFVVVDkhchUOz3L7KARck850AJ+HxtYll2N/KnaDj8KFTtO4cnaP7y5S4X8BiAoZHHVPXHiVQqS4cYKbasSWiAFeHQkUELFWAFCcoMgi0tQ+QGNs/sH1t8vmMQWR45bojcGVkNCR03qxmx3Kwrcbl+GrkHUYCJdQ0NC52LKnFuw3jMZtnZsBzA39tzDmlrexDA6RHDbSGX6+fx3lf08MNjAFwWMaxutzt6qVhviUQlR5lYHKDENL9dYpr3TXv44aR0ci/2+xfYFPgA7IpjRKgpL18R42HpxYcta9XfLV1q1w2+R0oeeuiUYtP8PUR+piLp8TDBRo3H8xuovhk5LqrXFpvm/+5twjB/+XLXjoaGxwHMjjqo+nzA6305k2Ike1mU0AD79798TA18C0DSp4GJBlhQ2tqv/qR6VdotPUgzdiWYbwQwuOuAABsDHk/GdWitKS39EMCTNofuTYdZmq2lpZ/ZrYsX4DvFfv8DPT1fsd9/jwJRM6ICPFNXWhrVabzba3Jy/ofNd+6GraWlSWukpzYJDYBrk1EIIaWonqLA/2x1u4NFfv/9U0yzoLenKvb7vwHDsHsY0aqh0Aqb8SjtqncA+NDm0N+HwuE/F1VVXdWb2Ip8vtwS0/wndbt3AkibghwxiSgM4xaoRlefFfmXksrKFyY/+OCInpxyqt9/+o69e/+fAlH7lhQIhtrbv5dxMZKtrNhD01XjztX7zxp/5eUuw1oH4MwE3kKUaj4xDNdVe4Kr7bpbUxLVlpe/XWyaOwBMjvvCDJydOU5crge0oxhC1++LCdsbGm5Ohz4ng9rb72t1u78BoHvFL5F/LzbNmQrcF/B43op3jiLTnG6o3q8idjemH7lzc71xg1AVVFbabRRP6l6kQFlZfee+oRldhgcZ4fBCAP/Zk3OJ6kUlfViad1xY9eN+bDQ7XETudQE/Lvb716nI71yqr3Uul4yrxDSnWSJlUF1os3cGCixOdA/MLo+nqcQ0v6HAmzazd5PFslYWm+YbIvJfaGtb01khLaazq6qKxLIWCHC7Al9GZIPYNFZbXt5YtGTJt8QwVkU2JVbgH9y5ubtK/P4lrSKP7/J4YvZWmOr3n26J3GEBXkTsS+t0UFSv3fGjH32aiTFGSpN/r/0q6xIaANj3wav1o8fPmWMYuhZAjzJtIoc1qRqX79n5yk6nA8kWCvxagMVxXvJ5bnv77wcwpAFVU1r6YZFp/i5y35AA987y+Z5K9X1DW+6+u7loyZLrxTD+HDmzBuBSAdYXm+bHAN5Ukb1iWZ/CMBTAqbCs0RC5BMBotb+pDClw4/uLFsXtd1ZkmpdCZFzEcHuorS2hGYAeUX0KIjO6jYl8t6cJDUQeTMaCfjGMqIaV/UAgcokAl1giKDbNv6jIRkN1nwV8CtWDBjBIDWMYVCcBmKZAgdgkMh1nkw1HDx9+qCcB1Hg8O6YuXnyx5XK9CsBuxuhSVb0UOTnhYtPcAiAIoEmBJlF1QeSUzqT7XFhWZFKUUQIVFRtKqqq+rqov2VT7OlVFHs4FHig2zU0q8p5hWfsU+FxETtKOXlLnWR1N02PNEjcJcFWN11udyTF2k17/XvtFViY0AND4warasROumK2C16E4xel4iBJwyDIwt3Hnq0nvWkxxWNZvYRg/jfn/perzW+6+u3nA4xpAYlkPwDBujrgG4z8dOvQWACk/OxWoqNhatGTJbDGM5wCcYfOSMwHcKKqACP7/E/v4T8YPiOoNtV5v3NmdjtOI3T6WV5LxZDZKTs6zCIWqut5IKXBuUWXlOYHy8m1J/7zUdIaoXqsdiTcg0tFUKlYC05XqmzpkyNXB8vKWnn5o9V137SyqqjpPLOsJAFfHeJmrcwZtBrrElwgBnnHZL49LOzVlZW+WmOZXATynQJHNS9wAZorqzOMPExK8Yd8SBubVeTx7syFG+kJW7aGJFNy9eqsKrrHtVUCUWo6qga837lz9rtOBZJtARcVfANh1EQc6Z3AGNqKBV1tR8YHYLI9SkR8nu+lcfwlUVGxwGcb5fS3Z3GmduFzTa7zeNSd6YefG9euiDtjvd+mzztKyUXFlUnGAsMv1BlR/CyB2j5ieO6SqpVMKCi4P/OAHR3p7kkBZ2YFaj+caFblegV1Jim0dRC6s8XgWbisr+yhJ53Rcjcezwzpy5DwBfgKg19e802dQrRh55MjXkpkopEOM1CGrExoAaNi5eoMl1qUADjgdC1EMzWrgyoadqzc4HUjWUrUrDgAFggGPJ7pbeAayDOMBAJEV9b7SNHRo2jQR3FZW9lGtx3MVDGO6AM/18GFWC4CXFbio1uO5pLNgwgm15eTcCCCyfO+RfJETVtDqg+hkSfXbRT6fbfPIdLO9rCxQ6/XeNig//3QFrlLVKqi+a/P7mYgtqlqak5tbGPB6H1mxYEFSqkYGysufDxw5MkVFrhXgOYgc6+EpGgFUCjCl1uO5pLa8/O1kxJVqAj5fW43Hc78aRoEA9wDoaXGVbQA8Lbm5BbVer78/lsCmQ4zUOdtJQEHhledBrFcAnOZ0LOloxsI5+OrCObbHNj69CpueXjXgMWWIA4YYc/fsepXlxomSbJbP5z6Qn3++pXqhiJyllnUqRI5XBDsIkYOq+hGAt3HkyKZ4TRbJeZMWL87PcbtLxLImWYYxCapfko79D0NVpEUs6zBEDkE1CNVthsjWaq/3rwMRW5HPl+vKzz8vDEyDZX1FREYByAOQA6AZqgdF5G8QqVbgndry8saBiCsVTTHNArfqhRCZoqpjITIMIoNEtUWBZlUNAtjusqy3qu+6ax9jJDCh6a5gwuwpgKwG8GWnY0k3TGj6gchfwoY1Z9+ONXGbuxERERFls6xfctbV3t1r6sJhXAoF1zaS04KWFfp7JjNERERE8TGhibDvw9W7kWNcAAU3X5NTtoXUfVFj/esfOB0IERERUapjQmNjb92rH7ecJLMEeNnpWNJF69HYFS7jHaMIIq8MNoZc9FH9Sq65JSIiIkoAE5oYPqledTS4e/i3APkPp2NJB8HN22FZVtS4ZVkIbu5pQZDsJNBf7h3Vds3OnS8ddjoWIiIionQRq4MpAQC2a/OBD1aecmrhIQhmMwGMrfXwMbQ0H8WYaZMgnQ2mLMvCul+8gIb32NT+BEIKKd27e/W9CAajs0IiIiIiiolVzhI0bsKciy3ocgBfcjqWVDZs1EiMO38KAGDPu3Vo3t/kdEiprklFb2rYteaEDfqIiIiIKBoTmh74cuHcs9wSWgHga07HQhlAsMVoD8/bs+d1VtUjIiIi6iUuoeqBj+pX7stR9ywBljkdC6U3gf4yL2f4TCYzRERERH3DGZpeGjNx9q2i8h/o6EJMlKhmQL+/d/eap50OhIiIiCgTMKHpg3HjLitQt/GkQi5yOhZKCxstDX+b/WWIiIiIkodVzvrgs8/2NH82dcyTww65jongEl5PiiEkAv/Ikw/csiPwNqskEBERESURZ2iSpGD8nJkQ/TUEE52OhVKJ7hTFd4L1a95xOhIiIiKiTMQZhSRpPvhB4yknj3lM3O4wgJm8tlkvJAK/tIduDH74etDpYIiIiIgyFWdo+sFZk2eXGGF5TIAZTsdCjngfatyxt/7V95wOhIiIiCjTMaHpN/NdYwubF6moj5XQskazAj9p2D38P4EVYaeDISIiIsoGTGj62ZcnXz4iJ2zcp8APuAwtY1kQPGW0W949e177xOlgiIiIiLIJE5oBUlA4+1wVeUSAi52OhZLqTQHuDO5evdXpQIiIiIiyEROaATamcPYCiDwgwASnY6G+0J2qxo8b6lc953QkRERERNmMCY0jfMaYwg3zRPAggEKno6EeUOxVQx5sGNX2K6xdG3I6HCIiIqJsx4TGQdOmTcv52+FTbhKVnwD4itPxUGwKNAKozFX3L+rrV7Y6HQ8RERERdWBCkwIKC+cOajPabxWVMgCTnY6HuqmDoCovZ/hvA4EVbU4HQ0RERETdMaFJLTJm4uzLRfFvgFztdDBZTbFBgZ811A//A0swExEREaUuJjQpavTEy6cb6roT0OsADHY6nizRAsgfLEOXNu5c/a7TwRARERHRiTGhSXFjx84abuXmLhDV7wM4x+l4MtQOVfwmZLQ/vn/X2iangyEiIiKixDGhSSMF4+fMhKF3ALgOwDCn40lzn0HwvFj6WLB+zTtOB0NEREREvcOEJg0VFs4d1IbwHDF0PhTXAjjZ6ZjSxOeAvqaCFaEjQ57bv//lY04HRERERER9w4QmzZ111gVDXEOGfh2QeQDmABjhdEwppgmQVYD1vLSH/hQMrm1xOiAiIiIiSh4mNBnFZ4wZ//a5EJ0tIrMBnQXA7XRUA8yC4H0B1ljQNQ2jQmvZAJOIiIgoczGhyWCjJs4a6bZyZ0FwoQG9UIFzMzDBCSnwHiBvC6y32iX0Jjf2ExEREWUPJjRZ5EtT5wwdfFRmwNALAT0XkHMAHQfAcDq2BFkAPgRQDcj7otZbbceGbOJeGCIiIqLsxYQmy51WNCtvaFtukSXWVFGjBKqFEIwFMM7B/jefA9gDIChAvSVa64Jr27HBGviketVRh2IiIiIiohTEhIZiKphy5ZloD42FyDiFnCbACIiOEMhIhZ4GNUYAmtf58mEQGFDkADg+dgSCdijCAA51jh2G4lMx0KTQJqh8qsCnBvBXVSsoofCeYHDtXxz6IxMRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERG6f1RWAAAAGUlEQVQREREREREREREREREREREREVGP/TczfkvOkgeAmgAAAABJRU5ErkJggg==";
+(function(){
+  var h=document.getElementById('schoolLogoHero');
+  var c=document.getElementById('schoolLogoCert');
+  if(h)h.src=SCHOOL_LOGO;
+  if(c)c.src=SCHOOL_LOGO;
+  // Pre-fill the date on load
+  var d=new Date();
+  var el=document.getElementById('certDate');
+  if(el) el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+})();
+
+/* ----- Push & Support card bank (Appleton, 2017) -----
+   Support = simpler version / break into pieces / sentence frame / visual model
+   Push    = what-if / work in reverse / generalize / why does it work */
+var CARDS = {
+  wedo: {
+    support: [
+      { text:'Look at just ONE trailer first. Does it tell you what happens, or does it give you a big feeling?',
+        tip:'Break the task into one piece at a time.' },
+      { text:'Use this frame: "Trailer ___ tells the MAIN IDEA because it shows ___." Fill the blanks.',
+        tip:'Sentence frame.' }
+    ],
+    push: [
+      { text:'A film studio is making a THIRD trailer. Describe one shot that would show the THEME, not the plot.',
+        tip:'What-if extension.' },
+      { text:'Why does a "theme" trailer use music and feelings instead of listing events? Explain the reason.',
+        tip:'Why does it work?' }
+    ]
+  },
+  sort: {
+    support: [
+      { text:'Ask one question on each card: "Could this lesson fit MANY stories?" If yes &rarr; theme.',
+        tip:'One detective question.' },
+      { text:'Cover the title. If the sentence names a character and what they do, it is the main idea.',
+        tip:'Simpler test.' }
+    ],
+    push: [
+      { text:'Pick any "main idea" card and write the THEME that matches it in your notebook.',
+        tip:'Work it in reverse.' },
+      { text:'Write a rule: "A sentence is a THEME when ___." Make it work for every card.',
+        tip:'Generalise.' }
+    ]
+  },
+  youdo: {
+    support: [
+      { text:'Step 1 only for now: who is the story about and what is the problem? Say it out loud first.',
+        tip:'Break into smaller pieces.' },
+      { text:'Theme frame: "The theme is ___ because Tom went from ___ to ___."',
+        tip:'Sentence frame.' },
+      { text:'Find the ONE moment Tom changes his mind about Jeremy. That moment points to the theme.',
+        tip:'Visual / pinpoint model.' }
+    ],
+    push: [
+      { text:'Name another book or film with the SAME theme. How do you know it matches?',
+        tip:'Generalise across stories.' },
+      { text:'Work backwards: if the theme were "kindness is wasted on enemies," which events would have to change?',
+        tip:'Work in reverse.' },
+      { text:'The author never states the theme. Why did they show it through Tom\u2019s actions instead of telling us?',
+        tip:'Why does it work?' }
+    ]
+  }
+};
+
+/* full sort bank; tier decides how many cards appear */
+var SORT_BANK = [
+  {t:"Aladdin", s:"Aladdin, a commoner, uses a magical lamp to become a prince and marry the princess.", a:"main"},
+  {t:"Aladdin", s:"Love can be found in unexpected places \u2014 never underestimate someone.", a:"theme"},
+  {t:"Cinderella", s:"A mistreated young woman gets magical help to attend a royal ball and finds a better life.", a:"main"},
+  {t:"Cinderella", s:"Kindness and patience get rewarded, while cruelty and envy fail.", a:"theme"},
+  {t:"The Tortoise and the Hare", s:"The hare mocks the tortoise, naps mid-race, and the steady tortoise wins.", a:"main"},
+  {t:"The Tortoise and the Hare", s:"Slow and steady wins the race.", a:"theme"},
+  {t:"The Lion and the Mouse", s:"A lion spares a mouse, who later frees the lion by biting through a hunter\u2019s net.", a:"main"},
+  {t:"The Lion and the Mouse", s:"No act of kindness is ever wasted.", a:"theme"},
+  {t:"Hansel and Gretel", s:"Two abandoned children find a witch\u2019s candy house and use cleverness to escape home.", a:"main"},
+  {t:"Hansel and Gretel", s:"Resourcefulness and courage can help you overcome hardship.", a:"theme"},
+  {t:"The Ugly Duckling", s:"A bird that looks different is mocked until it grows into a beautiful swan.", a:"main"},
+  {t:"The Ugly Duckling", s:"True worth and self-acceptance take time to be revealed.", a:"theme"}
+];
+
+/* ---------- PLACEMENT LOGIC ---------- */
+function computePlacement(ngrt, age, isaBand, isaAspect){
+  var gap = ngrt - age;            // reading age relative to chronological age
+  var tier;
+  if(gap <= -1.0) tier = 'support';
+  else if(gap >= 1.0) tier = 'push';
+  else tier = 'core';
+
+  // ISA Reading aspect profile sets the route.
+  // Strongest at retrieving (finding stated detail) -> picture-led entry that pinpoints moments,
+  // building towards interpretation. Strongest at interpreting or reflecting -> words-led entry.
+  var route = (isaAspect === 'retrieving') ? 'visual'
+            : (isaAspect === 'interpreting' || isaAspect === 'reflecting') ? 'verbal'
+            : 'balanced';
+
+  // ISA Reading result against the school's Grade 5 cohort nudges borderline readers.
+  // It never lowers the KUDS: only the amount of support or push changes.
+  if(tier === 'core'){
+    if(gap <= -0.5 && isaBand === 'below') tier = 'support';
+    if(gap >= 0.5 && isaBand === 'above') tier = 'push';
+  }
+  return { tier:tier, route:route, gap:gap };
+}
+
+var TIER_LABEL = { support:'Support tier', core:'Core tier', push:'Push tier' };
+var TIER_CLASS = { support:'t-support', core:'t-core', push:'t-push' };
+var ROUTE_LABEL = { verbal:'Words-led route', visual:'Picture-led route', balanced:'Balanced route' };
+var ISA_BAND_LABEL = { below:'below school Grade 5', around:'around school Grade 5', above:'above school Grade 5' };
+var ISA_ASPECT_LABEL = { retrieving:'retrieving', interpreting:'interpreting', reflecting:'reflecting', even:'even profile' };
+
+/* ---------- BUILD BUTTON ---------- */
+document.getElementById('buildBtn').addEventListener('click', function(){
+  var name = document.getElementById('stuName').value.trim();
+  var ngrt = parseFloat(document.getElementById('ngrt').value);
+  var isaBand = document.getElementById('isaBand').value;
+  var isaAspect = document.getElementById('isaAspect').value;
+  var ageRaw = parseFloat(document.getElementById('age').value);
+  var age = isNaN(ageRaw) ? 10.5 : ageRaw;
+
+  if(isNaN(ngrt)){ alert('Please type your NGRT reading age (for example 10.6).'); return; }
+  if(!isaBand){ alert('Please choose your ISA Reading result.'); return; }
+  if(!isaAspect){ alert('Please choose your strongest ISA Reading aspect.'); return; }
+
+  var p = computePlacement(ngrt, age, isaBand, isaAspect);
+  if(!name){ alert('Please type the student\u2019s name first.'); return; }
+  STATE.name = name;
+  STATE.ngrt = ngrt; STATE.age = age; STATE.isaBand = isaBand; STATE.isaAspect = isaAspect;
+  STATE.tier = p.tier; STATE.route = p.route;
+
+  // Show the placement readout
+  var chips = document.getElementById('placeChips');
+  chips.innerHTML =
+    '<span class="chip tier '+TIER_CLASS[p.tier]+'">'+TIER_LABEL[p.tier]+'</span>'+
+    '<span class="chip route">'+ROUTE_LABEL[p.route]+'</span>'+
+    '<span class="chip">Reading age '+ngrt.toFixed(1)+'</span>'+
+    '<span class="chip">ISA Reading: '+ISA_BAND_LABEL[isaBand]+'</span>'+
+    '<span class="chip">Strongest: '+ISA_ASPECT_LABEL[isaAspect]+'</span>';
+
+  document.getElementById('placeGreeting').textContent =
+    (name ? name+', here' : 'Here') + '\u2019s your route';
+
+  var whyTier = {
+    support:'Your reading age is below your year group, so you\u2019ll get extra sentence frames, smaller steps, and support cards ready when you need them. The goals are exactly the same.',
+    core:'Your reading age is around your year group, so you\u2019ll work at the core level. Support and push cards are there if you want them.',
+    push:'Your reading age is ahead of your year group, so you\u2019ll get extra push cards and an extension &mdash; still the same goals, taken further.'
+  };
+  var whyRoute = {
+    verbal:' Because your ISA Reading shows you are strongest at '+(isaAspect==='reflecting'?'reflecting on texts':'interpreting texts')+', your starting hints lean on words and discussion.',
+    visual:' Because your ISA Reading shows you are strongest at finding information, your starting hints begin by pinpointing moments in the story, with pictures and diagrams, then build towards what they mean.',
+    balanced:''
+  };
+  document.getElementById('placeWhy').innerHTML = whyTier[p.tier] + whyRoute[p.route];
+  document.getElementById('placement').classList.add('show');
+});
+
+/* ---------- START BUTTON: render adaptive workbook ---------- */
+document.getElementById('startBtn').addEventListener('click', function(){
+  applyAdaptation();
+  document.getElementById('workbook').classList.add('show');
+  document.getElementById('whoPill').textContent = STATE.name;
+  document.getElementById('tierPill').textContent = TIER_LABEL[STATE.tier] + ' \u00b7 ' + ROUTE_LABEL[STATE.route];
+  document.getElementById('workbook').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- APPLY TIER + ROUTE ---------- */
+function applyAdaptation(){
+  var tier = STATE.tier, route = STATE.route;
+
+  /* --- Do Now route wording --- */
+  var lead = document.getElementById('doNowLead');
+  var q1 = document.getElementById('doNowQ1');
+  if(route === 'visual'){
+    lead.innerHTML = 'Picture your favourite film or book in your head. You can sketch it if that helps.';
+    q1.innerHTML = '1. What happens in it? (Picture the main character and their problem.)';
+  } else if(route === 'verbal'){
+    lead.innerHTML = 'Think of your favourite film or book and get ready to put it into words.';
+    q1.innerHTML = '1. What is it mostly about? Describe the character and the problem in a full sentence.';
+  } else {
+    lead.innerHTML = 'Think of your favourite film or book. Answer in one sentence each:';
+    q1.innerHTML = '1. What is it mostly about? (Name a character and the problem.)';
+  }
+
+  /* --- Sort length by tier --- */
+  // support: 6 cards (3 pairs), core: 10, push: 12
+  var n = tier === 'support' ? 6 : tier === 'push' ? 12 : 10;
+  buildSort(n, route);
+  var sortLead = document.getElementById('sortLead');
+  if(tier === 'support'){
+    sortLead.innerHTML = 'Three stories you know well. For each card, tap <b>Main idea</b> (what happens) or <b>Theme</b> (the lesson), then check.';
+  } else if(tier === 'push'){
+    sortLead.innerHTML = 'For each card, decide <b>main idea</b> or <b>theme</b>. Then, for any card you like, try the push challenge in the tray below.';
+  }
+
+  /* --- Enemy Pie frames + tasks by tier --- */
+  var frames = document.getElementById('epFrames');
+  if(tier === 'support'){
+    frames.innerHTML = '<b>&#9999;&#65039; Use these frames to help you write.</b>'+
+      '<span class="s"><b>Main idea:</b> &ldquo;This story is mostly about ___, who ___, and in the end ___.&rdquo;</span>'+
+      '<span class="s"><b>Theme:</b> &ldquo;The theme is ___ because Tom went from ___ to ___.&rdquo;</span>';
+  } else if(tier === 'core'){
+    frames.innerHTML = '<b>&#9999;&#65039; Sentence frames (use if you need them):</b>'+
+      '<span class="s"><b>Main idea:</b> &ldquo;This story is mostly about ___.&rdquo;</span>'+
+      '<span class="s"><b>Theme:</b> &ldquo;The theme is ___ because Tom ___.&rdquo;</span>';
+  } else {
+    frames.innerHTML = '<b>&#128221; Write in full sentences, no frames needed.</b> Make sure your theme names a lesson <em>and</em> the exact character action that proves it.';
+  }
+  if(tier === 'push'){ document.getElementById('epPush').style.display = 'block'; }
+
+  /* --- Render push/support trays --- */
+  renderTray('tray-wedo', 'wedo', tier);
+  renderTray('tray-sort', 'sort', tier);
+  renderTray('tray-youdo', 'youdo', tier);
+
+  updateProgress();
+}
+
+/* ---------- BUILD SORT (tier length, route ordering) ---------- */
+function buildSort(n, route){
+  // take first n from a shuffled bank, but keep balanced main/theme
+  var bank = SORT_BANK.slice();
+  // shuffle pairs together to keep balance, then flatten and trim
+  var pairs = [];
+  for(var i=0;i<bank.length;i+=2){ pairs.push([bank[i], bank[i+1]]); }
+  for(var j=pairs.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var x=pairs[j];pairs[j]=pairs[k];pairs[k]=x; }
+  var chosen = [];
+  for(var p=0; p<pairs.length && chosen.length<n; p++){ chosen.push(pairs[p][0]); chosen.push(pairs[p][1]); }
+  chosen = chosen.slice(0, n);
+  // shuffle the chosen cards so main/theme aren't adjacent
+  for(var m=chosen.length-1;m>0;m--){ var q=Math.floor(Math.random()*(m+1)); var y=chosen[m];chosen[m]=chosen[q];chosen[q]=y; }
+
+  var html='';
+  chosen.forEach(function(item,i){
+    html +=
+      '<div class="sort-row" data-i="'+i+'" data-answer="'+item.a+'">'+
+        '<div class="sort-text"><span class="sort-title">'+item.t+'</span>'+item.s+'</div>'+
+        '<div class="sort-pills">'+
+          '<button type="button" class="pill" data-val="main">Main idea</button>'+
+          '<button type="button" class="pill" data-val="theme">Theme</button>'+
+        '</div>'+
+      '</div>';
+  });
+  document.getElementById('sortList').innerHTML = html;
+  bindSortPills();
+}
+
+/* ---------- RENDER PUSH/SUPPORT TRAY ---------- */
+function renderTray(elId, key, tier){
+  var el = document.getElementById(elId);
+  var bank = CARDS[key];
+  var show = [];
+  // support tier: show support cards, push cards collapsible
+  // core tier: one support + one push available on demand
+  // push tier: show push cards, support collapsible
+  var supportCards = bank.support || [];
+  var pushCards = bank.push || [];
+
+  var primaryLabel, primary, secondary, secondaryLabel;
+  if(tier === 'support'){
+    primary = supportCards; primaryLabel = 'Support cards';
+    secondary = pushCards; secondaryLabel = 'Show push challenge';
+  } else if(tier === 'push'){
+    primary = pushCards; primaryLabel = 'Push cards';
+    secondary = supportCards; secondaryLabel = 'Show a support card';
+  } else {
+    // core: show nothing by default, both available
+    primary = []; primaryLabel = '';
+    secondary = supportCards.concat(pushCards); secondaryLabel = 'Need a hint or a challenge? Show cards';
+  }
+
+  var headIcon = tier === 'push' ? '\uD83D\uDE80' : tier === 'support' ? '\uD83E\uDE9C' : '\uD83C\uDFAF';
+  var headTxt = tier === 'core'
+    ? 'Cards for this task'
+    : primaryLabel + ' for this task';
+
+  var html = '<div class="tray-head"><span style="font-size:1.2rem">'+headIcon+'</span><b>'+headTxt+'</b></div>'+
+             '<div class="tray-sub">Your teacher may hand these out one at a time. Use them only if you get stuck or want to go further.</div>';
+
+  var deck = '';
+  primary.forEach(function(c){ deck += psCardHTML(tier==='push'?'push':'support', c); });
+  if(deck){ html += '<div class="deck">'+deck+'</div>'; }
+
+  // secondary collapsible
+  if(secondary && secondary.length){
+    html += '<button class="toggle-cards" data-tray="'+elId+'">'+secondaryLabel+'</button>'+
+            '<div class="deck" id="'+elId+'-extra" style="display:none;margin-top:10px"></div>';
+  }
+  el.innerHTML = html;
+
+  // store secondary data for toggle
+  el._secondary = secondary || [];
+  el._secondaryType = (tier === 'push') ? 'support' : 'push'; // for support/push tiers
+  el._tier = tier;
+}
+
+function psCardHTML(type, c){
+  var lbl = type === 'support' ? 'Support card' : 'Push card';
+  return '<div class="pscard '+type+'"><div class="ps-lbl">'+lbl+'</div><p>'+c.text+'</p>'+
+         (c.tip?'<div class="ps-tip">'+c.tip+'</div>':'')+'</div>';
+}
+
+/* toggle secondary cards */
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.toggle-cards');
+  if(!btn) return;
+  var trayId = btn.dataset.tray;
+  var tray = document.getElementById(trayId);
+  var extra = document.getElementById(trayId+'-extra');
+  if(extra.style.display === 'none'){
+    var html='';
+    var tier = tray._tier;
+    tray._secondary.forEach(function(c){
+      // in core, decide type per-card position; simplest: first half support, rest push
+      var type;
+      if(tier === 'core'){
+        type = CARDS_isPush(trayId, c) ? 'push' : 'support';
+      } else {
+        type = tray._secondaryType;
+      }
+      html += psCardHTML(type, c);
+    });
+    extra.innerHTML = html;
+    extra.style.display = 'flex';
+    btn.textContent = 'Hide cards';
+  } else {
+    extra.style.display = 'none';
+    btn.textContent = btn.dataset.orig || btn.textContent;
+  }
+});
+function CARDS_isPush(trayId, c){
+  var key = trayId.replace('tray-','');
+  return (CARDS[key].push||[]).indexOf(c) !== -1;
+}
+
+/* ===================================================================
+   WORKBOOK INTERACTIONS  (sort, checks, certificate, pdf)
+=================================================================== */
+function updateProgress(){
+  var fields = [].filter.call(document.querySelectorAll('#workbook [data-track]'), function(f){
+    // Ignore fields that are currently hidden (e.g. the push-only extension on lower tiers).
+    return f.offsetParent !== null;
+  });
+  var done = 0;
+  fields.forEach(function(f){
+    if(f.value.trim().length>2){ done++; return; }
+    // Empty field still counts as done if a notebook checkbox in the same box/section is ticked.
+    var box = f.closest('.explain-box, .pscard, section');
+    var nb = box ? box.querySelector('.nb-check input:checked') : null;
+    if(nb) done++;
+  });
+  // Single-choice groups in the workbook (trailers + zootopia choices are saved, not graded).
+  var radioGroups = ['trA','trB','zoot','eptheme'];
+  var radios = 0;
+  radioGroups.forEach(function(name){
+    if(document.querySelector('input[name="'+name+'"]:checked')) radios++;
+  });
+  var sorted = document.querySelectorAll('.sort-row[data-choice]').length;
+  var sortTotal = document.querySelectorAll('.sort-row').length;
+  var affd = document.querySelectorAll('.aff-row[data-choice]').length;
+  var affTotal = document.querySelectorAll('.aff-row').length;
+  var total = fields.length + radioGroups.length + sortTotal + affTotal;
+  if(total === 0){ return; }
+  var pct = Math.round(((done + radios + sorted + affd)/total)*100);
+  pct = Math.min(pct, 100);
+  document.getElementById('fill').style.width = pct+'%';
+  document.getElementById('pct').textContent = pct+'%';
+  if(pct >= 100){
+    document.querySelectorAll('.needs-attention').forEach(function(s){ s.classList.remove('needs-attention'); });
+    var wl = document.getElementById('whatsLeft'); if(wl){ wl.classList.remove('show'); }
+  }
+  gate();
+}
+document.addEventListener('input', updateProgress);
+document.addEventListener('change', updateProgress);
+
+/* choice highlight */
+document.addEventListener('change', function(e){
+  var group = e.target.closest('.choices');
+  if(!group) return;
+  group.querySelectorAll('.choice').forEach(function(c){c.classList.remove('sel')});
+  var ch = group.querySelector('input:checked');
+  if(ch) ch.closest('.choice').classList.add('sel');
+});
+
+var passZoot=false, passTheme=false, passSort=false, passAffirm=false;
+
+function bindSortPills(){
+  document.querySelectorAll('.sort-row .pill').forEach(function(p){
+    p.onclick = function(){
+      var row = p.closest('.sort-row');
+      if(row.dataset.locked) return;
+      row.querySelectorAll('.pill').forEach(function(x){x.classList.remove('chosen')});
+      p.classList.add('chosen');
+      row.dataset.choice = p.dataset.val;
+      row.classList.remove('row-correct','row-wrong');
+      updateProgress();
+    };
+  });
+}
+document.querySelectorAll('.aff-row .pill').forEach(function(p){
+  p.addEventListener('click', function(){
+    var row = p.closest('.aff-row');
+    if(row.dataset.locked) return;
+    row.querySelectorAll('.pill').forEach(function(x){x.classList.remove('chosen')});
+    p.classList.add('chosen');
+    row.dataset.choice = p.dataset.val;
+    row.classList.remove('row-correct','row-wrong');
+    updateProgress();
+  });
+});
+
+function fb(id, type, html){
+  var el = document.getElementById('fb-'+id);
+  el.className = 'feedback show '+type;
+  el.innerHTML = html;
+}
+
+/* ---------- ONE-ATTEMPT LOCKING ---------- */
+// Once a section's Check button is pressed, lock its inputs so the answer can't be changed.
+// Right/wrong is still stored in data-choice/data-answer for the report — we just stop edits.
+function lockRows(rows){
+  rows.forEach(function(r){
+    r.dataset.locked = '1';
+    r.querySelectorAll('.pill').forEach(function(p){
+      p.style.pointerEvents = 'none';
+      p.style.opacity = p.classList.contains('chosen') ? '1' : '0.45';
+    });
+  });
+}
+function lockRadios(name){
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(i){ i.disabled = true; });
+}
+function lockCheckBtn(btn){
+  if(btn){ btn.disabled = true; btn.style.opacity = '0.5'; btn.style.cursor = 'not-allowed'; }
+}
+
+document.querySelectorAll('[data-check]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var what = btn.dataset.check;
+
+    if(what==='trChoices'){
+      var a = document.querySelector('input[name="trA"]:checked');
+      var bb = document.querySelector('input[name="trB"]:checked');
+      if(!a || !bb){
+        fb('trChoices','retry','<b>Choose one option for each trailer first</b> (Trailer A and Trailer B), then save.');
+        gate(); return;
+      }
+      fb('trChoices','correct','<b>Choices saved. &#10003;</b> Now explain your thinking in <b>Everybody writes</b> below.');
+      gate();
+    }
+
+    if(what==='trExplain'){
+      var txt = (document.getElementById('trExplain').value || '').trim();
+      var inNotebook = document.getElementById('trNotebook').checked;
+      if(txt.length < 3 && !inNotebook){
+        fb('trExplain','retry','<b>Write your reason first.</b> Type which trailer is the theme and which is the main idea (and why), or tick the box to say it&rsquo;s in your notebook.');
+        return;
+      }
+      var deck = document.getElementById('trPushDeck');
+      // A "create & generalise" stretch for everyone, based on their written reasoning.
+      var pushCard = { text:'Now design a THIRD Lion King trailer that shows the theme even more strongly. Describe two shots (no words allowed) that would make an audience FEEL the lesson.', tip:'Push: create &amp; generalise.' };
+      fb('trExplain','correct','<b>Answer saved. &#10003;</b> Here&rsquo;s a push card to take it further. Finish it online below, or in your notebook.');
+      var cardsHTML = '<div class="pscard push"><div class="ps-lbl">Push card &middot; based on your answer</div><p>'+pushCard.text+'</p><div class="ps-tip">'+pushCard.tip+'</div>'+
+        '<textarea data-track-optional data-label="Two Trailers — Push card response" placeholder="Type your push-card answer here, or write it in your notebook." style="margin-top:10px;min-height:60px"></textarea>'+
+        '<label class="nb-check"><input type="checkbox" class="nb-extra"> I completed this push card in my notebook.</label></div>';
+      // Higher-ability students (push tier) also get a DEBATABLE push card to argue a blend.
+      if(STATE.tier === 'push'){
+        cardsHTML += '<div class="pscard push" style="border-left-color:var(--gold-dark)"><div class="ps-lbl" style="color:var(--gold-dark)">Debate card &middot; for a real challenge</div>'+
+          '<p>Some trailers <b>mix</b> the main idea and the theme. Is a blend of both a <b>better</b> way to attract <em>both</em> audiences (younger viewers and older fans) &mdash; or does mixing them weaken each one? Argue your position with at least two reasons.</p>'+
+          '<div class="ps-tip">Push: take a side and defend it &mdash; there is no single right answer.</div>'+
+          '<textarea data-track-optional data-label="Two Trailers — Debate: is a blend better?" placeholder="I think a blend is / is not better because... Reason 1... Reason 2..." style="margin-top:10px;min-height:70px"></textarea>'+
+          '<label class="nb-check"><input type="checkbox" class="nb-extra"> I argued this in my notebook instead.</label></div>';
+      }
+      deck.innerHTML = cardsHTML;
+      deck.style.display = 'flex';
+      updateProgress();
+    }
+
+    if(what==='sort'){
+      var rows = document.querySelectorAll('.sort-row');
+      var answered=0;
+      rows.forEach(function(r){ if(r.dataset.choice) answered++; });
+      if(answered < rows.length){
+        fb('sort','retry','<b>Keep going!</b> You\u2019ve sorted '+answered+' of '+rows.length+'. Tap a choice on every card, then save.');
+        passSort=false; gate(); return;
+      }
+      // All answered — record (already in data-choice), lock, show neutral confirmation. No right/wrong shown.
+      lockRows(rows);
+      lockCheckBtn(btn);
+      passSort=true;
+      fb('sort','correct','<b>Saved. &#10003;</b> Your answers are recorded.');
+      gate();
+    }
+
+    if(what==='zoot'){
+      var v = document.querySelector('input[name="zoot"]:checked');
+      if(!v){ fb('zoot','retry','<b>Pick one first</b>, then explain your thinking below.'); return; }
+      // No right/wrong here — both choices can be defended. Lock the choice and point to the writing.
+      lockRadios('zoot');
+      lockCheckBtn(btn);
+      fb('zoot','correct','<b>Choice saved. &#10003;</b> Now explain your thinking in <b>Everybody writes</b> below &mdash; that\u2019s where it counts.');
+      gate();
+    }
+
+    if(what==='zootExplain'){
+      var zTxt = (document.getElementById('zootExplain').value || '').trim();
+      var zNb = document.getElementById('zootNotebook').checked;
+      var zPick = document.querySelector('input[name="zoot"]:checked');
+      if(!zPick){ fb('zootExplain','retry','<b>Pick Theme or Main Idea first</b>, then explain why.'); passZoot=false; gate(); return; }
+      if(zTxt.length < 3 && !zNb){
+        fb('zootExplain','retry','<b>Explain your choice first.</b> Say what in the trailer made you decide, and who the audience is &mdash; or tick the notebook box.');
+        passZoot=false; gate(); return;
+      }
+      passZoot = true;
+      fb('zootExplain','correct','<b>Saved. &#10003;</b> Either Theme or Main Idea can work here &mdash; what matters is that you explained your choice using the trailer and its audience.');
+      gate();
+    }
+
+    if(what==='affirm'){
+      var arows = document.querySelectorAll('.aff-row');
+      var aAns=0;
+      arows.forEach(function(r){ if(r.dataset.choice) aAns++; });
+      if(aAns < arows.length){
+        fb('affirm','retry','<b>Keep going!</b> Answer True or False on all '+arows.length+' statements, then save.');
+        passAffirm=false; gate(); return;
+      }
+      lockRows(arows);
+      lockCheckBtn(btn);
+      passAffirm=true;
+      fb('affirm','correct','<b>Saved. &#10003;</b> Your answers are recorded.');
+      gate();
+    }
+
+    if(what==='eptheme'){
+      var c = document.querySelector('input[name="eptheme"]:checked');
+      if(!c){ fb('eptheme','retry','<b>Choose a theme first.</b> Which one is a lesson that runs through the <em>whole</em> story?'); return; }
+      // Accept any choice (recorded via the radio for the report). No right/wrong shown.
+      lockRadios('eptheme');
+      lockCheckBtn(btn);
+      passTheme=true;
+      fb('eptheme','correct','<b>Saved. &#10003;</b> Your choice is recorded. Now write your main idea and theme below, naming what Tom <em>did</em>.');
+      gate();
+    }
+  });
+});
+
+/* ---------- CERTIFICATE GATE ---------- */
+function gate(){
+  // Certificate unlocks once every item is ATTEMPTED (answered at all) — right or wrong.
+  // Right/wrong is still recorded silently in data-choice/data-answer for the teacher report.
+  // passSort/passZoot/passAffirm/passTheme now mean "attempted", not "correct".
+  var sortRows = document.querySelectorAll('.sort-row');
+  if(sortRows.length){
+    var allSorted = true;
+    sortRows.forEach(function(r){ if(!r.dataset.choice){ allSorted=false; } });
+    passSort = allSorted;
+  }
+  // Zootopia: attempted = a choice picked AND something written (typed or notebook).
+  var z = document.querySelector('input[name="zoot"]:checked');
+  var zExp = document.getElementById('zootExplain');
+  var zNb = document.getElementById('zootNotebook');
+  var zJustified = (zExp && zExp.value.trim().length>2) || (zNb && zNb.checked);
+  passZoot = !!(z && zJustified);
+  var affRows = document.querySelectorAll('.aff-row');
+  if(affRows.length){
+    var allAff=true;
+    affRows.forEach(function(r){ if(!r.dataset.choice){ allAff=false; } });
+    passAffirm = allAff;
+  }
+  // Enemy Pie theme: attempted = any option chosen (correctness no longer required).
+  var ep = document.querySelector('input[name="eptheme"]:checked');
+  passTheme = !!ep;
+
+  var checksOk = passSort && passZoot && passAffirm && passTheme;
+  // Enemy Pie written work: satisfied by typed answers OR the "wrote it in my notebook" checkbox.
+  var epM = document.querySelector('[data-label="Enemy Pie — Main idea (what happens)"]');
+  var epT = document.querySelector('[data-label="Enemy Pie — Theme + evidence from a character action"]');
+  var epTyped = epM && epT && epM.value.trim().length>2 && epT.value.trim().length>2;
+  var epNotebook = document.getElementById('epNotebook') && document.getElementById('epNotebook').checked;
+  var epWritten = epTyped || epNotebook;
+  var ready = checksOk && epWritten;
+  var btn = document.getElementById('showCert');
+  btn.disabled = !ready;
+  var hint = document.getElementById('certHint');
+  if(ready){
+    hint.textContent = 'All done! Click below to reveal your certificate.';
+  } else if(!checksOk){
+    hint.textContent = 'Answer every part of the Story Sort, Zootopia, Quick Check, and Enemy Pie to unlock your certificate.';
+  } else {
+    hint.textContent = 'Almost there! Write your Enemy Pie main idea and theme (Steps 2 & 3), or tick \u201cI wrote it in my notebook,\u201d to unlock your certificate.';
+  }
+}
+
+/* ---------- WHAT'S LEFT TO FINISH ---------- */
+function outstandingItems(){
+  var items = [];
+  function sectionOf(el){ return el ? el.closest('section.card') : null; }
+
+  // Trailer choices (saved, not graded)
+  if(!document.querySelector('input[name="trA"]:checked') || !document.querySelector('input[name="trB"]:checked')){
+    items.push({label:'Two Trailers \u2014 choose an option for Trailer A and Trailer B', el: sectionOf(document.getElementById('trExplain'))});
+  }
+  // Trailer "Everybody writes" (typed or notebook)
+  var trExp = document.getElementById('trExplain');
+  var trNb = document.getElementById('trNotebook');
+  if(trExp && trExp.value.trim().length<3 && !(trNb && trNb.checked)){
+    items.push({label:'Two Trailers \u2014 write which is THEME / MAIN IDEA and why (or tick the notebook box)', el: sectionOf(trExp)});
+  }
+  // Story Sort: every card answered
+  var sortRows = document.querySelectorAll('.sort-row');
+  var sortLeft = 0; sortRows.forEach(function(r){ if(!r.dataset.choice) sortLeft++; });
+  if(sortLeft>0){
+    items.push({label:'Story Sort \u2014 '+sortLeft+' card(s) still need Main idea / Theme', el: sectionOf(sortRows[0])});
+  }
+  // Zootopia: choice + explanation
+  if(!document.querySelector('input[name="zoot"]:checked')){
+    items.push({label:'Zootopia \u2014 choose Theme or Main Idea', el: sectionOf(document.getElementById('zootExplain'))});
+  }
+  var zExp = document.getElementById('zootExplain');
+  var zNb = document.getElementById('zootNotebook');
+  if(zExp && zExp.value.trim().length<3 && !(zNb && zNb.checked)){
+    items.push({label:'Zootopia \u2014 explain your choice (or tick the notebook box)', el: sectionOf(zExp)});
+  }
+  // Quick Check: every statement answered
+  var affRows = document.querySelectorAll('.aff-row');
+  var affLeft = 0; affRows.forEach(function(r){ if(!r.dataset.choice) affLeft++; });
+  if(affLeft>0){
+    items.push({label:'Quick Check \u2014 '+affLeft+' statement(s) still need True / False', el: sectionOf(affRows[0])});
+  }
+  // Enemy Pie theme choice
+  if(!document.querySelector('input[name="eptheme"]:checked')){
+    items.push({label:'Enemy Pie \u2014 choose the best theme', el: sectionOf(document.querySelector('input[name="eptheme"]')) });
+  }
+  // Enemy Pie writing (typed or notebook)
+  var epM = document.querySelector('[data-label="Enemy Pie — Main idea (what happens)"]');
+  var epT = document.querySelector('[data-label="Enemy Pie — Theme + evidence from a character action"]');
+  var epNb = document.getElementById('epNotebook');
+  var epOk = (epM && epT && epM.value.trim().length>2 && epT.value.trim().length>2) || (epNb && epNb.checked);
+  if(!epOk){
+    items.push({label:'Enemy Pie \u2014 write Steps 2 & 3 (or tick the notebook box)', el: sectionOf(epM)});
+  }
+  // Other required writing fields (Do Now, Exit Ticket): visible data-track not yet filled
+  [].forEach.call(document.querySelectorAll('#workbook [data-track]'), function(f){
+    if(f.offsetParent===null) return; // hidden
+    if(f.id==='trExplain' || f.id==='zootExplain') return; // handled above
+    if(f.getAttribute('data-label') && f.getAttribute('data-label').indexOf('Enemy Pie')===0) return; // handled above
+    if(f.value.trim().length>2) return;
+    var box=f.closest('.explain-box, .pscard, section');
+    var nb=box?box.querySelector('.nb-check input:checked'):null;
+    if(nb) return;
+    items.push({label: (f.getAttribute('data-label')||'A written answer')+' \u2014 not yet written', el: sectionOf(f)});
+  });
+  return items;
+}
+
+document.getElementById('whatsLeftBtn').addEventListener('click', function(){
+  var box = document.getElementById('whatsLeft');
+  var items = outstandingItems();
+  // clear previous highlights
+  document.querySelectorAll('.needs-attention').forEach(function(s){ s.classList.remove('needs-attention'); });
+  if(items.length===0){
+    box.innerHTML = '<p class="done-msg">&#10003; Everything is answered &mdash; you\u2019re at 100%! Your certificate is ready above.</p>';
+    box.classList.add('show');
+    return;
+  }
+  var html = '<h4>You still need to finish '+items.length+' thing'+(items.length>1?'s':'')+':</h4><ul>';
+  items.forEach(function(it){ html += '<li>'+it.label+'</li>'; if(it.el) it.el.classList.add('needs-attention'); });
+  html += '</ul><p style="margin-top:8px;color:var(--ink-soft);font-size:.88rem">The matching sections above are outlined. Finish them and your progress will reach 100%.</p>';
+  box.innerHTML = html;
+  box.classList.add('show');
+  // scroll to the first outstanding section
+  if(items[0] && items[0].el){ items[0].el.scrollIntoView({behavior:'smooth', block:'center'}); }
+});
+
+document.getElementById('showCert').addEventListener('click', function(){
+  try{
+  document.getElementById('certName').value = STATE.name || '';
+  var d = new Date();
+  document.getElementById('certDate').textContent = d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  // Reflect the student's Zootopia choice on the certificate.
+  var zc = document.querySelector('input[name="zoot"]:checked');
+  var certZoot = document.getElementById('certZoot');
+  if(zc && certZoot){
+    certZoot.innerHTML = 'Zootopia trailer &mdash; this student\u2019s view: <b>'+(zc.value==='theme'?'Theme':'Main Idea')+'</b>';
+    certZoot.style.display = 'block';
+  } else if(certZoot){
+    certZoot.style.display = 'none';
+  }
+  var cw = document.getElementById('certWrap');
+  cw.classList.add('show');
+  cw.style.display = 'block'; /* hard fallback in case the .show CSS rule was stripped by the host */
+  cw.scrollIntoView({behavior:'smooth'});
+  var diag = document.getElementById('certDiag');
+  if(diag) diag.textContent = '';
+  }catch(err){
+    var diag = document.getElementById('certDiag');
+    if(diag) diag.textContent = 'Certificate error: ' + err.message;
+    alert('Certificate error: ' + err.message);
+  }
+});
+
+/* ---------- SAVE PDF ---------- */
+function collectAnswers(){
+  var out = [];
+  var certNameVal = (document.getElementById('certName').value||'').trim() || STATE.name || 'Star Student';
+  out.push({q:'Student', a: certNameVal});
+  out.push({q:'Placement', a: TIER_LABEL[STATE.tier]+' \u00b7 '+ROUTE_LABEL[STATE.route]+' (NGRT reading age '+(STATE.ngrt?STATE.ngrt.toFixed(1):'?')+', ISA Reading '+(ISA_BAND_LABEL[STATE.isaBand]||'?')+', strongest aspect '+(ISA_ASPECT_LABEL[STATE.isaAspect]||'?')+')'});
+
+  var descMap = {theme:'Theme \u2014 big feelings, music, sense of destiny.', main:'Main idea \u2014 walks through what happens; suits younger viewers.'};
+  var trA = document.querySelector('input[name="trA"]:checked');
+  var trB = document.querySelector('input[name="trB"]:checked');
+  if(trA) out.push({q:'Trailer A (2019) \u2014 student\u2019s choice (saved, not graded)', a:descMap[trA.value]});
+  if(trB) out.push({q:'Trailer B (Original) \u2014 student\u2019s choice (saved, not graded)', a:descMap[trB.value]});
+
+  document.querySelectorAll('#workbook [data-track], #workbook [data-track-optional]').forEach(function(f){
+    var val = (f.value||'').trim();
+    if(!val){
+      // if a notebook checkbox sits in the same card/box and is ticked, note that
+      var box = f.closest('.explain-box, .pscard, section');
+      var nb = box ? box.querySelector('.nb-check input:checked') : null;
+      val = nb ? '(completed in notebook)' : '(left blank)';
+    }
+    out.push({q: f.getAttribute('data-label') || 'Answer', a: val});
+  });
+
+  var z = document.querySelector('input[name="zoot"]:checked');
+  if(z) out.push({q:'Zootopia \u2014 student\u2019s view (not graded)', a:(z.value==='theme'?'Theme':'Main Idea')});
+
+  // Helper: read the statement text of a row, excluding the title and any answer-reveal span.
+  function cleanStmt(rowText, selectorsToDrop){
+    if(!rowText) return '';
+    var clone = rowText.cloneNode(true);
+    selectorsToDrop.forEach(function(sel){
+      clone.querySelectorAll(sel).forEach(function(n){ n.remove(); });
+    });
+    return clone.textContent.trim();
+  }
+
+  var rows = document.querySelectorAll('.sort-row'); var sc=0;
+  rows.forEach(function(r){ if(r.dataset.choice===r.dataset.answer) sc++; });
+  out.push({q:'Story Sort score', a: sc+' / '+rows.length+' correct'});
+  rows.forEach(function(r, i){
+    var titleEl = r.querySelector('.sort-title');
+    var title = titleEl ? titleEl.textContent.trim() : ('Card '+(i+1));
+    var stmt = cleanStmt(r.querySelector('.sort-text'), ['.sort-title','.ans-reveal']);
+    var label = {main:'Main idea', theme:'Theme'};
+    var chose = r.dataset.choice ? (label[r.dataset.choice]||r.dataset.choice) : '(no answer)';
+    var right = label[r.dataset.answer]||r.dataset.answer;
+    var mark = (r.dataset.choice===r.dataset.answer) ? '\u2713 correct' : '\u2717 incorrect';
+    out.push({
+      q: '   Sort '+(i+1)+' \u2014 '+title+': "'+stmt+'"',
+      a: 'You chose: '+chose+'  |  Correct: '+right+'  \u2014 '+mark
+    });
+  });
+
+  var arows = document.querySelectorAll('.aff-row'); var ac=0;
+  arows.forEach(function(r){ if(r.dataset.choice===r.dataset.answer) ac++; });
+  out.push({q:'Quick Check score', a: ac+' / '+arows.length+' correct'});
+  arows.forEach(function(r, i){
+    var stmt = cleanStmt(r.querySelector('.aff-text'), ['.ans-reveal']) || ('Statement '+(i+1));
+    var label = {'true':'True','false':'False'};
+    var chose = r.dataset.choice ? (label[r.dataset.choice]||r.dataset.choice) : '(no answer)';
+    var right = label[r.dataset.answer]||r.dataset.answer;
+    var mark = (r.dataset.choice===r.dataset.answer) ? '\u2713 correct' : '\u2717 incorrect';
+    out.push({
+      q: '   Quick Check '+(i+1)+': "'+stmt+'"',
+      a: 'You chose: '+chose+'  |  Correct: '+right+'  \u2014 '+mark
+    });
+  });
+
+  var et = document.querySelector('input[name="eptheme"]:checked');
+  var etMap = {friend:'The best way to beat an enemy is to make him a friend.', cook:'Baking a pie is hard work.', secret:'Always keep your recipes secret.'};
+  if(et) out.push({q:'Enemy Pie \u2014 Theme chosen', a: etMap[et.value]||et.value});
+  return out;
+}
+
+document.getElementById('savePdfBtn').addEventListener('click', function(){
+  var btn = this;
+  var jsPDFns = window.jspdf;
+  if(!jsPDFns || !window.html2canvas){ alert('PDF tools are still loading \u2014 wait a moment, or try again.'); return; }
+  btn.disabled = true;
+  var oldLabel = btn.innerHTML;
+  btn.innerHTML = 'Building your PDF\u2026';
+
+  var name = (document.getElementById('certName').value||'').trim() || STATE.name || 'Student';
+
+  /* ── helpers ── */
+  function val(label){
+    var el = document.querySelector('[data-label="'+label+'"]');
+    if(!el) return '';
+    var v = (el.value||'').trim();
+    if(v) return v;
+    var box = el.closest('.explain-box, .pscard, section');
+    var nb = box ? box.querySelector('.nb-check input:checked') : null;
+    return nb ? '(written in notebook)' : '';
+  }
+  function radioLabel(name){
+    var el = document.querySelector('input[name="'+name+'"]:checked');
+    if(!el) return '';
+    var map = {theme:'Theme \u2014 big feelings, music, sense of destiny.',
+               main:'Main idea \u2014 walks through what happens; suits younger viewers.',
+               'true':'True','false':'False',
+               friend:'The best way to beat an enemy is to make him a friend.',
+               cook:'Baking a pie is hard work.',
+               secret:'Always keep your recipes secret.'};
+    return map[el.value] || el.value;
+  }
+
+  /* ── build answer blocks ── */
+  var trAChoice  = radioLabel('trA');
+  var trBChoice  = radioLabel('trB');
+  var trExplain  = val('Two Trailers \u2014 Which is THEME, which is MAIN IDEA, and why?');
+  var trPush     = val('Two Trailers \u2014 Push card response');
+  var trDebate   = val('Two Trailers \u2014 Debate: is a blend better?');
+  var etDiff     = val('Exit Ticket \u2014 Difference between main idea and theme');
+  var etTheme    = val('Exit Ticket \u2014 Theme of your Do Now story');
+  var doNowAbout = val('Do Now \u2014 What is your story mostly about?');
+  var doNowLesson= val('Do Now \u2014 What lesson did it teach you?');
+  var epMain     = val('Enemy Pie \u2014 Main idea (what happens)');
+  var epTheme    = val('Enemy Pie \u2014 Theme + evidence from a character action');
+  var epPush     = val('Enemy Pie \u2014 Extension (push)');
+  var zootExp    = val('Zootopia \u2014 Explain your choice (theme/main idea) and the target audience');
+
+  var sortRows = document.querySelectorAll('.sort-row');
+  var sortCorrect = 0;
+  sortRows.forEach(function(r){ if(r.dataset.choice===r.dataset.answer) sortCorrect++; });
+  var affRows = document.querySelectorAll('.aff-row');
+  var affCorrect = 0;
+  affRows.forEach(function(r){ if(r.dataset.choice===r.dataset.answer) affCorrect++; });
+
+  var d = new Date();
+  var dateStr = d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var tierLabel = (typeof TIER_LABEL!=='undefined') ? (TIER_LABEL[STATE.tier]||'') : '';
+  var routeLabel = (typeof ROUTE_LABEL!=='undefined') ? (ROUTE_LABEL[STATE.route]||'') : '';
+
+  /* ── render cert via html2canvas, then build PDF ── */
+  var cert = document.getElementById('certificate');
+  html2canvas(cert, {scale:2, backgroundColor:'#fffdf6', useCORS:true}).then(function(canvas){
+    var pdf = new jsPDFns.jsPDF({orientation:'landscape', unit:'pt', format:'a4'});
+    var PW = pdf.internal.pageSize.getWidth();
+    var PH = pdf.internal.pageSize.getHeight();
+
+    /* ── PAGE 1: certificate image ── */
+    var imgW = PW - 60;
+    var imgH = canvas.height * (imgW / canvas.width);
+    if(imgH > PH - 60){ imgH = PH - 60; imgW = canvas.width * (imgH / canvas.height); }
+    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (PW-imgW)/2, (PH-imgH)/2, imgW, imgH);
+
+    /* ── shared layout helpers ── */
+    var M = 50; // margin
+    var LW = PW - M*2; // line width
+
+    function newPortraitPage(){
+      pdf.addPage('a4','portrait');
+      PW = pdf.internal.pageSize.getWidth();
+      PH = pdf.internal.pageSize.getHeight();
+      LW = PW - M*2;
+      return M; // return top cursor
+    }
+
+    function heading(text, top){
+      pdf.setFont('helvetica','bold');
+      pdf.setFontSize(15);
+      pdf.setTextColor(31,37,69);
+      pdf.text(text, M, top);
+      top += 6;
+      pdf.setDrawColor(44,140,140);
+      pdf.setLineWidth(1.5);
+      pdf.line(M, top, PW-M, top);
+      top += 14;
+      return top;
+    }
+
+    function subheading(text, top){
+      pdf.setFont('helvetica','bold');
+      pdf.setFontSize(11);
+      pdf.setTextColor(44,140,140);
+      var lines = pdf.splitTextToSize(text, LW);
+      pdf.text(lines, M, top);
+      return top + lines.length * 14 + 2;
+    }
+
+    function body(text, top, indent){
+      indent = indent || 0;
+      if(!text) return top;
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(10.5);
+      pdf.setTextColor(31,37,69);
+      var lines = pdf.splitTextToSize(text, LW - indent);
+      pdf.text(lines, M + indent, top);
+      return top + lines.length * 13 + 6;
+    }
+
+    function blankLine(text, top){
+      if(!text){ text = '(not completed)'; }
+      pdf.setFont('helvetica','italic');
+      pdf.setFontSize(10.5);
+      pdf.setTextColor(120,120,120);
+      var lines = pdf.splitTextToSize(text, LW - 8);
+      pdf.text(lines, M + 8, top);
+      return top + lines.length * 13 + 6;
+    }
+
+    function answerBlock(label, value, top, required){
+      if(top > PH - 80){ top = newPortraitPage(); }
+      top = subheading(label, top);
+      if(value){
+        top = body(value, top, 8);
+      } else {
+        top = blankLine(required ? '(not completed)' : '(left blank / in notebook)', top);
+      }
+      top += 4;
+      return top;
+    }
+
+    function spacer(top, amount){
+      return top + (amount||10);
+    }
+
+    /* ── PAGE 2: Trailers ── */
+    var top = newPortraitPage();
+
+    // Header bar
+    pdf.setFillColor(31,37,69);
+    pdf.rect(M, top-8, LW, 26, 'F');
+    pdf.setFont('helvetica','bold');
+    pdf.setFontSize(13);
+    pdf.setTextColor(255,255,255);
+    pdf.text('Theme: Reading Characters & Plot  \u2014  ' + name, M+8, top+10);
+    top += 30;
+    pdf.setTextColor(100,100,100);
+    pdf.setFont('helvetica','normal');
+    pdf.setFontSize(9);
+    pdf.text(tierLabel + (routeLabel ? ' \u00b7 ' + routeLabel : '') + '   \u2022   ' + dateStr, M, top);
+    top += 18;
+
+    top = heading('Section 1 \u2014 Two Trailers (The Lion King)', top);
+    top = subheading('Trailer A \u2014 2019 remake: student\u2019s choice', top);
+    top = body(trAChoice || '(no choice saved)', top, 8);
+    top = spacer(top, 4);
+    top = subheading('Trailer B \u2014 Original: student\u2019s choice', top);
+    top = body(trBChoice || '(no choice saved)', top, 8);
+    top = spacer(top, 8);
+    top = answerBlock('Everybody writes \u2014 Which is THEME, which is MAIN IDEA, and why?', trExplain, top, true);
+
+    if(trPush){
+      top = spacer(top, 4);
+      top = answerBlock('Push card response \u2014 Design a third trailer', trPush, top, false);
+    }
+    if(trDebate){
+      top = spacer(top, 4);
+      top = answerBlock('Debate card \u2014 Is a blend better?', trDebate, top, false);
+    }
+
+    /* ── PAGE 3: Exit Ticket ── */
+    top = newPortraitPage();
+    top = heading('Section 2 \u2014 Exit Ticket', top);
+    top = answerBlock('In one sentence, what is the difference between a main idea and a theme?', etDiff, top, true);
+    top = spacer(top, 4);
+    top = answerBlock('Theme of your Do Now story \u2014 using a character\u2019s action', etTheme, top, true);
+
+    /* ── PAGE 4: Full answers (all remaining sections) ── */
+    top = newPortraitPage();
+    top = heading('Full Answer Record', top);
+
+    top = subheading('Do Now', top);
+    top = answerBlock('What is your story mostly about?', doNowAbout, top, false);
+    top = answerBlock('What lesson did it teach you?', doNowLesson, top, false);
+    top = spacer(top, 6);
+
+    top = subheading('Story Sort', top);
+    var sortSummary = sortCorrect + ' / ' + sortRows.length + ' correct';
+    top = body(sortSummary, top, 8);
+    top = spacer(top, 2);
+    sortRows.forEach(function(r, i){
+      if(top > PH-80){ top = newPortraitPage(); }
+      var titleEl = r.querySelector('.sort-title');
+      var title = titleEl ? titleEl.textContent.trim() : ('Card '+(i+1));
+      var labelMap = {main:'Main idea', theme:'Theme'};
+      var chose = r.dataset.choice ? (labelMap[r.dataset.choice]||r.dataset.choice) : 'no answer';
+      var right = labelMap[r.dataset.answer]||r.dataset.answer;
+      var mark = (r.dataset.choice===r.dataset.answer) ? '\u2713' : '\u2717';
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(9.5);
+      pdf.setTextColor(r.dataset.choice===r.dataset.answer ? 44 : 200, r.dataset.choice===r.dataset.answer ? 140 : 50, r.dataset.choice===r.dataset.answer ? 44 : 50);
+      var line = mark + '  ' + title + ' \u2192 You chose: ' + chose + '  |  Correct: ' + right;
+      var ls = pdf.splitTextToSize(line, LW-8);
+      pdf.text(ls, M+8, top);
+      top += ls.length * 12 + 3;
+    });
+    top = spacer(top, 6);
+
+    top = subheading('Quick Check (True/False)', top);
+    var affSummary = affCorrect + ' / ' + affRows.length + ' correct';
+    top = body(affSummary, top, 8);
+    top = spacer(top, 2);
+    affRows.forEach(function(r, i){
+      if(top > PH-80){ top = newPortraitPage(); }
+      var textEl = r.querySelector('.aff-text');
+      var stmtNode = textEl ? textEl.cloneNode(true) : null;
+      if(stmtNode){ stmtNode.querySelectorAll('.ans-reveal').forEach(function(n){n.remove();}); }
+      var stmt = stmtNode ? stmtNode.textContent.trim() : ('Statement '+(i+1));
+      var labelMap = {'true':'True','false':'False'};
+      var chose = r.dataset.choice ? (labelMap[r.dataset.choice]||r.dataset.choice) : 'no answer';
+      var right = labelMap[r.dataset.answer]||r.dataset.answer;
+      var mark = (r.dataset.choice===r.dataset.answer) ? '\u2713' : '\u2717';
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(9.5);
+      pdf.setTextColor(r.dataset.choice===r.dataset.answer ? 44 : 200, r.dataset.choice===r.dataset.answer ? 140 : 50, r.dataset.choice===r.dataset.answer ? 44 : 50);
+      var line = mark + '  ' + stmt.substring(0,90) + (stmt.length>90?'\u2026':'') + ' \u2192 ' + chose + ' (correct: ' + right + ')';
+      var ls = pdf.splitTextToSize(line, LW-8);
+      pdf.text(ls, M+8, top);
+      top += ls.length * 12 + 3;
+    });
+    top = spacer(top, 6);
+
+    if(top > PH - 100){ top = newPortraitPage(); }
+    top = subheading('Zootopia', top);
+    var zootChoice = document.querySelector('input[name="zoot"]:checked');
+    if(zootChoice){
+      top = body('Choice: ' + (zootChoice.value==='theme'?'Theme':'Main Idea'), top, 8);
+    }
+    top = answerBlock('Explanation and target audience', zootExp, top, false);
+    top = spacer(top, 6);
+
+    if(top > PH - 100){ top = newPortraitPage(); }
+    top = subheading('Enemy Pie', top);
+    var epChoice = radioLabel('eptheme');
+    if(epChoice){ top = body('Theme chosen: ' + epChoice, top, 8); }
+    top = answerBlock('Main idea (what happens)', epMain, top, false);
+    top = answerBlock('Theme + evidence from a character action', epTheme, top, false);
+    if(epPush){
+      top = answerBlock('Extension (push) \u2014 Apply the theme beyond this story', epPush, top, false);
+    }
+
+    /* ── save ── */
+    pdf.save('Theme_' + name.replace(/[^a-z0-9]+/gi,'_') + '.pdf');
+    btn.disabled = false;
+    btn.innerHTML = oldLabel;
+  }).catch(function(err){
+    console.error(err);
+    alert('PDF could not be generated. Try again or use Print.');
+    btn.disabled = false;
+    btn.innerHTML = oldLabel;
+  });
+});
+
+/* ---------- RESET ---------- */
+document.getElementById('resetBtn').addEventListener('click', function(){
+  document.getElementById('workbook').classList.remove('show');
+  document.getElementById('placement').classList.remove('show');
+  document.querySelectorAll('#workbook textarea').forEach(function(t){t.value=''});
+  document.querySelectorAll('#workbook input[type=radio]').forEach(function(r){r.checked=false});
+  document.querySelectorAll('#workbook input[type=checkbox]').forEach(function(c){c.checked=false});
+  var trDeck = document.getElementById('trPushDeck'); if(trDeck){ trDeck.innerHTML=''; trDeck.style.display='none'; }
+  document.querySelectorAll('.choice').forEach(function(c){c.classList.remove('sel')});
+  document.querySelectorAll('.sort-row, .aff-row').forEach(function(r){
+    r.classList.remove('row-correct','row-wrong'); delete r.dataset.choice;
+    r.querySelectorAll('.pill').forEach(function(p){p.classList.remove('chosen')});
+    r.querySelectorAll('.ans-reveal').forEach(function(n){n.remove()});
+  });
+  document.querySelectorAll('.feedback').forEach(function(f){f.className='feedback'});
+  document.querySelectorAll('.needs-attention').forEach(function(s){ s.classList.remove('needs-attention'); });
+  var wl = document.getElementById('whatsLeft'); if(wl){ wl.classList.remove('show'); wl.innerHTML=''; }
+  passZoot=passTheme=passSort=passAffirm=false;
+  document.getElementById('showCert').disabled=true;
+  document.getElementById('certWrap').classList.remove('show');
+  document.getElementById('stuName').value='';
+  document.getElementById('ngrt').value='';
+  document.getElementById('isaBand').value='';
+  document.getElementById('isaAspect').value='';
+  document.getElementById('age').value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- LOAD-TIME SELF-CHECK (visible on the live host) ---------- */
+window.addEventListener('load', function(){
+  var diag = document.getElementById('certDiag');
+  if(!diag) return;
+  var pdfReady = !!(window.jspdf && window.html2canvas);
+  diag.textContent = 'Workbook script loaded \u2713  \u2014  PDF download tools: ' +
+    (pdfReady ? 'ready \u2713' : 'not loaded (on-screen certificate still works; PDF/Print may not)');
+  diag.style.color = pdfReady ? '#2c8c8c' : '#cf9412';
+});
+</script>
+</body>
+</html>
