@@ -325,14 +325,14 @@
         <span class="hint">Standardised reading age from your NGRT report (years).</span>
       </div>
       <div class="field">
-        <label for="isaBand">ISA Reading result</label>
+        <label for="isaBand">ISA Reading: Grade 5 band</label>
         <select id="isaBand">
           <option value="">Choose one&hellip;</option>
-          <option value="below">Below my school’s Grade 5</option>
-          <option value="around">Around my school’s Grade 5</option>
-          <option value="above">Above my school’s Grade 5</option>
+          <option value="below">Below the shaded Grade 5 band</option>
+          <option value="around">Inside the shaded Grade 5 band</option>
+          <option value="above">Above the shaded Grade 5 band</option>
         </select>
-        <span class="hint">Compare the ISA Reading scale score with your school&rsquo;s Grade 5 results.</span>
+        <span class="hint">On the ISA Individual Student report, where does the Reading score sit against the shaded band (the middle 60% of Grade 5 students)?</span>
       </div>
       <div class="field">
         <label for="isaAspect">ISA Reading strongest aspect</label>
@@ -809,7 +809,7 @@ function computePlacement(ngrt, age, isaBand, isaAspect){
 var TIER_LABEL = { support:'Support tier', core:'Core tier', push:'Push tier' };
 var TIER_CLASS = { support:'t-support', core:'t-core', push:'t-push' };
 var ROUTE_LABEL = { verbal:'Words-led route', visual:'Picture-led route', balanced:'Balanced route' };
-var ISA_BAND_LABEL = { below:'below school Grade 5', around:'around school Grade 5', above:'above school Grade 5' };
+var ISA_BAND_LABEL = { below:'below Grade 5 band', around:'inside Grade 5 band', above:'above Grade 5 band' };
 var ISA_ASPECT_LABEL = { retrieving:'retrieving', interpreting:'interpreting', reflecting:'reflecting', even:'even profile' };
 
 /* ---------- BUILD BUTTON ---------- */
@@ -822,7 +822,7 @@ document.getElementById('buildBtn').addEventListener('click', function(){
   var age = isNaN(ageRaw) ? 10.5 : ageRaw;
 
   if(isNaN(ngrt)){ alert('Please type your NGRT reading age (for example 10.6).'); return; }
-  if(!isaBand){ alert('Please choose your ISA Reading result.'); return; }
+  if(!isaBand){ alert('Please choose where your ISA Reading score sits on the Grade 5 band.'); return; }
   if(!isaAspect){ alert('Please choose your strongest ISA Reading aspect.'); return; }
 
   var p = computePlacement(ngrt, age, isaBand, isaAspect);
