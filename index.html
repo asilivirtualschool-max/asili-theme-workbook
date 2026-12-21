@@ -218,6 +218,11 @@
 
   .story{background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
   .story h4{font-family:Arial,Helvetica,sans-serif;font-size:1.15rem;margin-bottom:8px}
+  .story .pn{display:inline-block;min-width:1.6em;font-weight:800;color:var(--ink-soft);font-size:.85rem}
+  .isa-q{border-top:1px dashed var(--line);padding-top:12px;margin-top:14px}
+  .asp{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:middle;color:#fff}
+  .asp.ret{background:var(--teal,#2c8c8c)} .asp.int{background:var(--navy,#1f2545)} .asp.ref{background:var(--coral-dark,#c94f3a)}
+  .isa-choices{flex-direction:column} .isa-choices .choice{text-align:left}
   .story p{color:var(--ink-soft);font-size:.98rem;margin-bottom:10px}
   .story p:last-child{margin-bottom:0}
   .by{font-style:italic;color:var(--ink-soft);font-size:.86rem;margin-bottom:10px}
@@ -312,17 +317,12 @@
   <div class="gate" id="gate">
     <span class="badge b-navy">Before we start</span>
     <h2>Let&rsquo;s set up your workbook</h2>
-    <p class="lead">Type in your details so the workbook gives you the right amount of challenge and support. Your teacher can read these from your latest NGRT and ISA (ACER) reports.</p>
+    <p class="lead">Type in your details so the workbook gives you the right amount of challenge and support. Your teacher can read these from your latest ISA (ACER) Reading report.</p>
 
     <div class="gate-grid">
       <div class="field">
         <label for="stuName">My name</label>
         <input type="text" id="stuName" placeholder="Type your name">
-      </div>
-      <div class="field">
-        <label for="ngrt">NGRT reading age (years)</label>
-        <input type="number" id="ngrt" step="0.1" min="5" max="18" placeholder="e.g. 10.6">
-        <span class="hint">Standardised reading age from your NGRT report (years).</span>
       </div>
       <div class="field">
         <label for="isaBand">ISA Reading: Grade 5 band</label>
@@ -344,11 +344,6 @@
           <option value="even">About the same across all three</option>
         </select>
         <span class="hint">From the ISA Reading aspect profile.</span>
-      </div>
-      <div class="field">
-        <label for="age">My age (optional)</label>
-        <input type="number" id="age" step="0.1" min="8" max="13" placeholder="e.g. 10.5">
-        <span class="hint">Used to compare your reading age to your real age. Leave blank to assume 10.5.</span>
       </div>
     </div>
 
@@ -407,16 +402,68 @@
     <p class="src">KUDS framing follows the A.C.C.E.S.S. Differentiation Handbook (Hockett, for the Tennessee Dept. of Education, 2018), built on Tomlinson&rsquo;s model of differentiation by readiness.</p>
   </section>
 
-  <!-- DO NOW (route-adaptive) -->
-  <section class="card">
-    <span class="badge b-navy">Do Now</span>
-    <h2>Warm up your brain</h2>
-    <p class="lead" id="doNowLead">Think of your favourite film or book.</p>
-    <div class="q" id="doNowQ1">1. What is it mostly about? (Name a character and the problem.)</div>
-    <textarea data-track data-label="Do Now — What is your story mostly about?" placeholder="My film/book is mostly about..."></textarea>
-    <div class="q">2. What lesson or message did it teach you about life?</div>
-    <textarea data-track data-label="Do Now — What lesson did it teach you?" placeholder="It taught me that..."></textarea>
-    <p class="src">Keep these &mdash; you&rsquo;ll use them again at the end!</p>
+  <!-- DO NOW: ISA-style reading practice (route- and tier-adaptive) -->
+  <section class="card" id="doNow">
+    <span class="badge b-navy">Do Now &middot; ISA Reading practice</span>
+    <h2>Read like it&rsquo;s the ISA</h2>
+    <p class="lead" id="doNowLead">Read the story carefully. Then answer the questions, just like in the ISA Reading test. Each question shows which reading skill it checks.</p>
+    <div class="story" id="isaStory">
+      <h4>The Torn Kite</h4>
+      <p><span class="pn">1</span>Layla had won the Grade 5 kite contest last year, and she planned to win it again. So when Ms Haddad paired her with Sami, Layla groaned. Sami was the quietest boy in the class, and he took forever to finish anything. &ldquo;I&rsquo;ll do the building,&rdquo; Layla told him. &ldquo;You can just hold things.&rdquo;</p>
+      <p><span class="pn">2</span>For a whole week, Layla cut, glued and painted while Sami watched. Once, he pointed out that the paper was pulling loose at one corner. Layla did not look up. &ldquo;It&rsquo;s fine,&rdquo; she said.</p>
+      <p><span class="pn">3</span>On contest morning, a gust of wind slammed the kite against the fence. The loose corner ripped open. Layla felt her eyes sting. Without a word, Sami opened his pencil case, took out a needle and thread, and began to sew. His stitches were small and slow and perfectly straight. &ldquo;My grandmother taught me,&rdquo; he said.</p>
+      <p><span class="pn">4</span>The kite flew. It wobbled a little, and it did not win. But as they wound in the string, Layla turned to Sami. &ldquo;Next year,&rdquo; she said, &ldquo;will you be my partner again? You can do the hardest part.&rdquo; Sami smiled.</p>
+    </div>
+    <p class="src">An original practice text, written in the style of ISA Reading. It is not an ACER test item.</p>
+
+    <div class="isa-q">
+      <div class="q"><span class="asp ret">Retrieving</span>1. Why did Layla groan when she was paired with Sami?</div>
+      <div class="choices isa-choices" data-group="isa1">
+        <label class="choice"><input type="radio" name="isa1" value="a">She thought Sami would slow her down.</label>
+        <label class="choice"><input type="radio" name="isa1" value="b">She did not like making kites.</label>
+        <label class="choice"><input type="radio" name="isa1" value="c">Sami had broken her kite last year.</label>
+        <label class="choice"><input type="radio" name="isa1" value="d">She wanted to work with Ms Haddad.</label>
+      </div>
+    </div>
+
+    <div class="isa-q">
+      <div class="q"><span class="asp ret">Retrieving</span>2. What did Sami do when the kite ripped?</div>
+      <div class="choices isa-choices" data-group="isa2">
+        <label class="choice"><input type="radio" name="isa2" value="a">He went to fetch Ms Haddad.</label>
+        <label class="choice"><input type="radio" name="isa2" value="b">He sewed the torn corner with a needle and thread.</label>
+        <label class="choice"><input type="radio" name="isa2" value="c">He glued on a new piece of paper.</label>
+        <label class="choice"><input type="radio" name="isa2" value="d">He told Layla it was her fault.</label>
+      </div>
+    </div>
+
+    <div class="isa-q">
+      <div class="q"><span class="asp int">Interpreting</span>3. Which sentence best gives the <b>MAIN IDEA</b> of the story (what it is mostly about)?</div>
+      <div class="choices isa-choices" data-group="isa3">
+        <label class="choice"><input type="radio" name="isa3" value="a">Everyone has something to offer, even people we overlook.</label>
+        <label class="choice"><input type="radio" name="isa3" value="b">Sami&rsquo;s grandmother taught him to sew.</label>
+        <label class="choice"><input type="radio" name="isa3" value="c">Layla and Sami enter a kite contest; when the kite tears, Sami mends it and they fly it together.</label>
+        <label class="choice"><input type="radio" name="isa3" value="d">Windy days are bad for flying kites.</label>
+      </div>
+    </div>
+
+    <div class="isa-q">
+      <div class="q"><span class="asp int">Interpreting</span>4. Which sentence best gives the <b>THEME</b> of the story (the lesson)?</div>
+      <div class="choices isa-choices" data-group="isa4">
+        <label class="choice"><input type="radio" name="isa4" value="a">Layla and Sami build a kite and fly it at the contest.</label>
+        <label class="choice"><input type="radio" name="isa4" value="b">Everyone has something to offer, even people we overlook.</label>
+        <label class="choice"><input type="radio" name="isa4" value="c">Kites should always be made from strong paper.</label>
+        <label class="choice"><input type="radio" name="isa4" value="d">Winning a contest is the most important thing.</label>
+      </div>
+    </div>
+
+    <button class="check-btn" data-check="isaMC">Save my answers</button>
+    <div class="feedback" id="fb-isaMC"></div>
+
+    <div class="isa-q">
+      <div class="q"><span class="asp ref">Reflecting</span>5. In paragraph 4, Layla asks Sami to be her partner again. How does what Layla <b>does</b> at the end show the theme? Use evidence from the story.</div>
+      <div class="frame-box" id="isaFrame"></div>
+      <textarea data-track data-label="Do Now — ISA Q5: How Layla's action shows the theme" placeholder="At the end, Layla... This shows the theme because..."></textarea>
+    </div>
   </section>
 
   <!-- DEFINITIONS + DETECTIVE QUESTIONS -->
@@ -646,8 +693,8 @@
     <h2>Show what you know</h2>
     <div class="q">In one sentence, what is the difference between a <b>main idea</b> and a <b>theme</b>?</div>
     <textarea data-track data-label="Exit Ticket — Difference between main idea and theme" placeholder="A main idea is... but a theme is..."></textarea>
-    <div class="q">Look back at your Do Now film or book. Write its <b>theme</b> in one sentence, using something a character <em>did</em>:</div>
-    <textarea data-track data-label="Exit Ticket — Theme of your Do Now story" placeholder="The theme of my film/book is... I know because the character..."></textarea>
+    <div class="q">Now think of a film or book <b>you</b> know well. Write its <b>theme</b> in one sentence, using something a character <em>did</em>:</div>
+    <textarea data-track data-label="Exit Ticket — Theme of a film or book you know" placeholder="The theme of ___ is... I know because the character..."></textarea>
   </section>
 
   <!-- CERTIFICATE -->
@@ -694,13 +741,12 @@
 <script>
 /* ===================================================================
    ADAPTIVE ENGINE
-   - NGRT reading age -> readiness tier (support / core / push)
+   - ISA Reading score vs the shaded Grade 5 band -> readiness tier (support / core / push)
    - ISA Reading aspect profile -> route (words-led vs picture-led entry)
-   - ISA Reading result vs school Grade 5 cohort -> nudges the tier at the boundaries
    - KUDS held constant; only route + cards + task depth change.
 =================================================================== */
 
-var STATE = { name:'', ngrt:null, age:10.5, isaBand:'', isaAspect:'', tier:'core', route:'balanced' };
+var STATE = { name:'', isaBand:'', isaAspect:'', tier:'core', route:'balanced' };
 
 var SCHOOL_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzQAAAEsCAYAAAAVaPaoAAAABmJLR0QA/wD/AP+gvaeTAAAgAElEQVR4nOzdd3yV5d0/8M/3PuckJCTsISFkkMEIYchQECVKEsSBE/dubfu0v1bLUNs+fUrX01ZGrZ32sdbWWhW0VXGxbByAA2SGkQQygCDIDpB1zv39/UFsEXJCxn3OdZ/k8369eLWecV0fDuck9/dcCyAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIi88R0AHItGTAor58AqQgg1YL0VkFPhfYUSG9Ae4qipwo6AxAIugEAFFEAOje0cQKCuobbjwBQUZxQwUFADir0M4EcFMVBBfarR8sUKN21fdleAGrw705EREREEYIFTQc3aNC0+Bp/TbZYmq2QEQpNE0UKBMkAog3FqgW0TCFlIrpDVDaq2hs7eTpv3r791SpDmYiIiIjIhVjQdCC9s3LiYup9F8DGRbDkfFHNBpAaQe8DBVAK1Y0KWQcLK6t99R9+Vlhw3HQwIiIiIjIjUi5kqRVSUyf3VZ/nUlVMAOyLABkBwGM6l8P8gG4ErJUiWCX1gX+Vlq7YZzoUEREREYUHC5p2ZbonKe3oSIjmCnA1BOMBWKZTGbBFBItt6PLe8YffWbt2bb3pQEREREQUGixoIlzf4fmdY2pwFaA3qCIPaFicT6cIDguwzLb1Jf/JmNcqKxefNB2JiIiIiJzDgiYCpaTkdLK9UXli6XSoXgtIvOlMEaIa0BUqWFTbyXpp38alJ0wHIiIiIqK2YUETQQZkTrnYgn0/FNcBiDOdJ7JplUL+AdEnK4qWv286DRERERG1Dgsal0tJyelmR0XdZNn6/1SQbTpP+6TbVeXPUfA+VVLy5mem0xARERFR87GgcamU9NwLVeQBANcZPA+mo6kF8E+BPFZWvPRD02GIiIiI6NxY0LjKHCspfdWVIvgWoLmm03RogrUKfbyiqPuzwKKA6ThERERE1DgWNC6QmDg+xtMp/l6IfhtAuuk89B8KFFvAAtTXP11WVlBjOg8RERERfRELGoOysqZHVdUfvUdUfwAgwXQeatJ+VSyw/PW/YmFDRERE5B4saAwYPXq077Oq7reKyg8ADDSdh5pPgV0A5kep9w8lJW/Wms5DRERE1NGxoAkvScnIu0WBn7CQiXglIvL9sqKlL5yqc4iIiIjIBBY0YZKUlj9aLH0MwETTWcg5Anysaj9QXrJiteksRERERB0RC5oQGzAoL8Fj6w8U8mUAluk8FBIqghctv87auXN5hekwRERERB0JC5pQycnxJu3xzRDgfwB0Nh2HwkGrIPLD8oT6X6GgwG86DREREVFHwIImBFIzp4xQtf9PgbGms5ARG2wLX961fdka00GIiIiI2jsWNA5KTBwf442Nf1hVvwvAZzoPGeUX4HfVMfLdfRuXnjAdhoiIiKi9YkHjkKTM3Imi8mcejEmnU6BYbLmnfMfSVaazEBEREbVHHtMBIl5OjjclKvN/oHgKQC/TcchdBOgJwT3de6XFpqV0f2fv3r226UxERERE7QlHaNogZfDlKeoP/A2Ci0xnIfdT4CM7gDt271xWbDoLERERUXvBbYRbKSUj914NBDaxmKHmEmCcx6NrkzJz7zKdhYiIiKi94AhNC6WnT42uh/83EHzZdBaKYIJnAiePf3X37tXVpqMQERERRTIWNC2QlpY/oN7SFwUYZzoLtQvrYMkN5duXlpoOQkRERBSpOOWsmVLSc3P8lq5hMUMOGgVbP05Nz8s3HYSIiIgoUnGXs2ZIzsifDcFfAcSbzkLtTqwKbuvWK+340YM7V5sOQ0RERBRpOOWsSdM9yZmHH4fK100noQ5A8WR5Yv1/oaDAbzoKERERUaRgQRNE76ycuNg673OAXGU6C3UcCiyNUu/0kpI3j5nOQkRERBQJWNA0YsCgvATL1sWAnG86C3U8otjkUblyx46lu0xnISIiInI7FjRnSB10+aCAHVgmwADTWahDqwgEkMtDOImIiIiaxoLmNEnpk4eKWMsAJJjOQgRgn2XZ+aXbV2w0HYSIiIjIrbhtc4OktPzRItY7LGbIRfraahWkZORfYDoIERERkVuxoAGQlJk7USx9G0Av01mIvkDRXaHLk9OmXGo6ChEREZEbdfgpZ0mZuRNF5S0AnU1nIWrCCbUwpWL7spWmgxARERG5SYcuaFIy8kaq4G0oupvOQtQMx2wLk3dtX7bGdBAiIiIit+iwU84SB+dmK7CcxQxFkC6WjTcHpOUPMx2EiIiIyC065AhN4sC8DI8H7wDoZzoLUSvsF5FJZUVLt5kOQkRERGRahytoEjMv62+pZzXPmaGIpiiHzxpfvnXJXtNRiIiIiEzqUFPOBg2aFu9Rz2ssZijiCZLhD7zWOysnznQUIiIiIpM6UEEz3VNrVz8LYKTpJETOkPNja30LkZPjNZ2EiIiIyJQOU9Akpx/5lQJXm85B5CjB1JQ93t+ajkFERERkisd0gHBIzsifDcH3TOcgCg0Z3b1H+rEjh3Z8YDoJERERUbi1+00BkjLzJotiSUcp3qjDskX1irKS5UtMByEiIiIKp3Zd0AwcmJsU8MhaAL1MZyEKg0OwZEz59qWlpoMQERERhUu7XUOTkpLTKWDJSyxmqAPpAVtfSkwcH2M6CBEREVG4tNvdkdTn/S2AMaZzEIXZKG+n+D8AuNt0EKKOJD19ahe/v7rNXxJalld37lx+lJnCl4mIIl+7LGiS0/PvA/Q+0zmITFDRu5Iyc1dUFC3/q+ksRB1Fvfh3wufr2dZ2AsAJAI6cL8VMRNRRtLspZwPSL0uD2I+ZzkFkkqj8NnFgXobpHERERESh1r4KmpwcryWevwESbzoKkWFxXg+eHT16tM90ECIiIqJQaldTzpL3RM0B9ELTOYjcQIGxB6t6fg/AHNNZOoKk9PwbRfRrIetApF7q6q4rKyuoCVkfREREEajdFDRJmbkTofqI6RxEbqKq30tOy19avmPpKtNZ2jux9NtQTAhZB6pAVNS1AJ4PWR9EREQRqF1MOUtMHB8jKn/m4ZlEZ/GqpU9zK+fQSkybkh7SYqaBcvc6IiKis7SLgsYT0/mHANJN5yByIwEyPJ3i/tt0jvbMYwXCU2io5iUPmdIvLH0RERFFiIgvaFIzp4wA5EHTOYhcTfBQcnruKNMx2imByJ1h6ssDv94Rpr6IiIgiQmQXNDk5Xhv2nwBwJyeipnlF5AlgOqdlOiwlPXcSFMnh61E57YyIiOg0EV3QJO3xzYBitOkcRJFAgbHJmUceMJ2jvbFFwl1gZCWnTzk/zH0SERG5VsQWNImZl/UX4PumcxBFFNU5XIPhnISEq2MFuDHc/YrYHKUhIiJqELEFjQeenwGIM52DKLJIPPyBn5hO0V54Y2tuMPFzSIHbeGgqERHRKRFZ0CSl5Y+G4nbTOYgik9wzIHPyWNMp2gMRY9so9zp4tPsVhvomIiJylUgsaEQsfSxCsxO5gWXBeuzUjs7UWv3TpyYCuNRU/xr+tTtERESuFHFFQXJG7q0AJprOQRTRFBOS0nOnm44RyXxW4E7DP0Ov7D94ck+D/RMREbmC13SAlhg9erTvwDHrR4CajkIU+UR+gpycf6CgwG86SiRS1bsMR4jy2nIrgN8YzkEAILhfINFtbUbVrncmkEvxdSKiEIioguazqp73CjTNdI6OLNoHpPaxT/3pq0jtoxjQSxETrYiJArrGADENv6qqa4Gj1UB1HVBdK9h1QFC6X1C630LpvlP/W8tfScYIkJGyx3dHGfC06SyRJiUj/wKFDjadQ1TuYkHjDuVFy/5pOkMk4OtERKEQMXPos7KmRx2vO7IdQIrpLB2J1wIGJdqYkGnjwkEBjB5oI9qhvZX8NrB9t4VVRRY+2O7Bmh0W6jhWEF6K8rjobpmFhYvqTEeJJMkZ+b8D9L9M5zhFh5YXL99qOgW5T3JG3gEATkxLPFFevIy7ihKRa0XMCM3x+sNfAYTFTBh4LODCzACmjQ0gd0QAsVGh6cdrAVlJNrKSbNyf68eJWmD5Bg9e/diLD4oEtkZMvR25BMkn6o7cC+AJ01EiRcOXKzebzvE5ObU5wCOmcxAREZkSEVeMKSk5ndTnKwHQ33SW9iyhu+LWi/24emwAfbuaXaf06RHB4jUePP+eF5WHI+JtGskqA9XH03fvXl1tOkgkSM7IvQGQF03nOM2e8uKLkoA5tukg5C4coSGijiIiRmg0yvclKIuZUBnQU3Fnjh83X+RHlEveEed1U9yf68e9l/rx+loP/rjMi537Im5TvkiRYMXG3wngj6aDRAKB3O2ybUn6p6avzC0twVLTQYiIiExwyeVrU+ZY0JUPmk7RHiX3tvHAVQFMGRmAJS67RGvg9QDXjAvgqjEBLFnvwWOLfdh1kCM2ThNbZwJznuS3/E1LT5/aux7+qQ41VwfAkQmd9qlpZxFb0CQlXdndiq5LtkV7wUYPWFY3KDoJ7CgRy6dq10OkWlRPQqzqgK0nYVmHBYE9Vp2/sqysoMb034GIiMxx/ZVhckbu9YC8ZDpHe+LzKO65NIBvTK13bIF/uNTUA08u9+LJ5T7ukOYwW3HNrpJlr5rO4WYp6bkPqsgvHWlMsQCC2wH0daC1k52smPO2b3+1yoG2QiopfUqWhcAlCmsUoKMgyADQtY3NHgSwG8AeKLYBUiiCwmir05ZwvSbp6VO7+P3VbR5Gtiyv7ty5/KgTmdw45cyNrxMRRT73j9CIzOSxM86ZONTG92+sQ1KvyHxRO/mA/zfVj6tGB/CTF31Yuc1jOlK7IYKZAFjQNEFFHDx7xnoWakdD8A0HGoutCdRMB/CUA205TZIycy+yFHcq5CrATlAIHD5PrGfDnxEQXAEoFECNXY3kjLwKKArFko9g26stGx+E4kK4Xvw74fO1uXgIACcAtNv1KnydiCgUXF3QDMicPBaKCaZztAdeD/CtK+vx5cl+iOvH5c4tpY/iya/XYeEqL36yyIv6QDv4SxkmwCUpGfkXlBUv/dB0FjdKHJybjQBGOdGWAMVlJUs+ScrMjRUVJwoaqOjdbipoRo8e7Tt4rMftCn0EKoMMfoWSBEGSqk6FCAIeaHJG3haorBKxV0dbsS9GwsgWEREF5+pV1pZaM0xnaA8Suiv+9kAt7s9tH8XM6W6a4Mdz347cESe3UeBbpjO4lccvdzvVlgLPA0BF0fKVCuxyok0BLk4elJ/qRFttlZw25dIDx3psVODPgAwynecMAiALovcr5KnawMks04GIiKhtXFvQ9B88uSeA60zniHQ5wwJ45ZEajEhpv2u9s5JsvDi7BpcMDZiO0g7oDQmZOb1Mp3Cf6R5YcrtTranaz3/+f0Wx0KFmRQO2g1PiWmO6JyUj7xew7LcBDDabhYiIOgrXFjRe27oHQLTpHJHsmnEB/PpLdYiLMZ0k9OJjgN99pQ43jmdR00bRXvU5duHeXiRnHpkC1fOcaU02VpSs2PL5f9kePN/041vQ8qk1PkbGYUePHu1LyTjyDwUeMtE/ERF1XK4taKC4z3SESHZXjh8/u70O3g60Zt5jAT+6pQ7fmMrtz9pCgK+azuA2aqtjIx8iXyxgdm1ftgZAiUPNDxyQOWWiQ221hBys6vE3BaYZ6JuIiDo4VxY0qRn5lwAYajpHpJoxrR7fub6+3a2XaQ6RU7ugzbiaRU0bDElOnzzedAi3GDgwt6uIXONUeyqNjcjIC061b9nhn3aWkp7/oCpuCne/REREcGtBo4ovmc4Qqe7P8+P+XL/pGMbdn+fHl/k6tJ5Y95uO4BZ+r3UzgE5OtKXAR+Xbl5aedbvKc060DwAQ3JSYOD5sE01TBl+eoqI/C1d/REREZ3JdQZOQcHWsil5vOkckmjY2gG9fxZGJz824uh43jmdR00o3pKTkOHIRH+kE6tjuZpZqo4VLRcmSQgCFDnXTxRsTd61DbZ2T2oEfc70jERGZ5LqCxhtbewUPy2q5nGEB/PT2ug45zSwYEeAHN9djUlb73eEthLrA651iOoRpiWlT0h08C8sOeKSJHc3Esc0BbMCxIqwpqamT+0JxSzj6IiIiCsZ1BY1lKedht9CAnoq5d9bB67p/TfO8FjD3rlok9uQ5NS2lYnX4z6LHcnQ9ynu7ti+rDHZnwHauoBEgb8CgvASn2gvG9ll3uP2AZiIiav9cdQmckHB1rCquMJ0jkng9wNy7O8bWzK0VHwMsuLcOPg+LmpbRaeFci+FCAuBOBxtrsmDZvWNJCQRrHerOEht3ONRWcIqpTjYnwMdQLFDFnaLI8XjsQX71DvB77F5eW/p6AposIkMsyCRV3ATBLIH+EUABBIedzEJERJHDVd+sRcXVTlNFZ9M5IsnD19W160MznZKdZGPWNX787B8+01EiSZwnpvMVAF4yHcSElPTcSQqkONScv07qXzzno1SfB2S0Ex3KqWlnjzrRVqNycrzY49h0vOcsy/PD0u1vbW/m47c1dmPyoPxUDdhjxcIkqORwt0wioo7BVQUNwM0AWmLiUBu3X8yDJJvrzkl+vLvFwsptHehwnjaTGzpqQWOL3O3YkjSR5ZVFBQfO9TCvbb3gt/RRhw7HHJqUlj+6YsdSp0Z9viBxV3QKLLvNI3ii+u2ykuWPOZGpYQe5UgALASAlJec89UZdCdhXQSQP4BdmRETtkYumnE33qGKy6RSRIsoLfO8GbgLQEiLA96f7Ec1BmpaYAkzvcBVgQsLVsQLc6FR755pu9rkdO5bugmKVY/1aodscwCf2QAeaWeFUMdOYsrKCT8tLlv6pvGT5dfUnOvURkVsFWAygLlR9EhFR+LmmoEnKPDweQA/TOSLF/Xn1SOnNNSEtldzbxpcmc2vrFuiRknF0jOkQ4eaNrbnewd0Wa72255/NfrSljm0OAOito0ePDkkJr5a0/ee1k+fvnENl5eKTZUVLny8rXjatXur7QzAr2NQ1IiKKLK4paMQWRxeXtmdJvZSHZ7bB/Xl+DOCuZ80nzi78jgQi4tzIhuqbJSVvHmvuw616XQTAqbmkvQ5W9bzSoba+QO22T98S2LudSdMylUUFB8qLls0vL142pCzRv8ZEBiIico5rCpqOeNHUWg9eVc9pU23QyQc8wANIm81W7VCfzf7pUxMBvcyp9hRo0ShEaemKfQAKHOvftsNyJk2riPQzHQEFBfx2iIgowrmioElJyTkPwEjTOSJBcm8b+SO5EUBbXT4qwCl7zSTAmLS0/D6mc4SLzwrc6eDPxhP+kzGvtfhZ0rw1N81rS67sP3hyT8fa+3e7dnVbm1DgHoc2QCAiog7MFQUNfL5L+Uuteb6a74fHHf9qEc1jAV/itL3msuoFl5gOES6q6uRhmq9WVi4+2eIMNVEvAXBqGNHnteVWh9r6N1EcdKCZScmZufM74sYTRETkHFdcGqviItMZIsF53RVXjeGZM065dpwfCd05StMs0jE+o6mZU8YBGOxUe7a2bqSlouL1wwCWOpUDtoNrgj5nWeWOtKPy7eSMIxuS0/O/lJCZ08uRNomIqENxxzk04tjhbO3a7Rf7edq9g7we4JaJfixYzAVJ52JBO0RBYyNwt4ODxUe6RHd7q7VPVsXzInBmQb9gTFL65KEVJSu2ONIegJ7xB3ccONajFkC0A81lQfRJn/qeSM7I2yTQj2xgs4hVEvBrSd/uh8rWrl3LhW9ERNQo4wVN76ycONQh23QOt7NEcdUYrp1x2rRxAfzqdR8CHPhqkgKjemflxH1WWHDcdJZQycqaHnW87sgtzrWo/ygsXNTq805iPDGv1NjV1QDafHglAFhi3Q3gYSfaAoC1a9fWJ2fkfwLoeKfaBOABMFIhIwWnqjqPBzhwrEcgOSOvXIFiURSroEQExQrdVlG0vPTUW5SIiDoq4wVNTL33QjfkcLvxg2yc142/s53Wt6tiXLqN1UWumH3pZt7YmuixAP5lOkioHK87fDXgwNkqDRRWmxb2b9/+alVyRv4bgN7gTB7cAUz/LrDIsW9GVPUtEThZ0ATjATBQgIEQTDlV7AACQXJGbhVgbYbY69SW1YrA6l0lb+8IQyYiInIJ81dxtnC6WTNMG8vRmVCZNo6vbbNY7XvamcDRdSb7K4q7vt3WRrSVa3CCSEhJP5zrYHvweDwvONle60g8oOOh8nURPGOJpyQ5I29PckbeUymZ+Tf3zspx6oBUIiJyKeMFjSUYbTqD2/k8itwRvOgOlbwRAXi5x1Iz6PmmE4RKevrU3gpc7liDoi86MRJi11S9DsCxaX7q5IGhAEq3v7UdIq1eJxRCCQDuVdXnY+t8+1My8xampOdO4W6aRETtk/GCRsH1M+cyIkURG2U6RfvVOVoxPImLaJqh3X5W68R/GwDHdodo6WGawezevboakFedaKvBtenpU7s42B5s0e8DcPMHKEYV01XkreSMvMLkjNzbWNgQEbUvRguaQYOmxQNIMZkhElyQydGZULtwEF/jZhjYXqfvCODYyIUCuyqKlq90rD1np53F1CMw3cH2sGv7sjUC/NrJNkNoCCDPJmXkfZCSme/Y9txERGSW0YKmGtXD+U3ZuV2Y6eYvP9uHcenccKEZrM51UVmmQzgtcXBuNoBRTrUnioVO7roVH911CQSHnWpPxHb8TJqeXQ7NFuh7TrcbKgKMU9W1yZl515nOQkREbWe0oLECOtxk/5Ggkw8YnsyCJtRGpgYQzeNozskWu919Zj1+Z9eV2B5HR1RQWLioDqr/dKo9hUxMyswd6FR7aNjC2au+qwC872S7IRYLxcLkjNzrTQchIqK2MbpdsloYxtMDmpbSx0YUN7UOuWgfkNxLUbSXA4ZNEbXa2Tqa6R7IkducbNGyUZCckedkk3ByfQ8AsWDdBWCOg22ipOTNY+npU3PrrfoFUPm6k22HkBeQvyalT9leUbKk0HQYIiJqHaMjNKqSbrL/SJDah6Mz4ZLal6/1uWma6QROSs48mg+gn8PNdg7BH0e3BVHVu0Ix3bek5M3a8qLl3xDVSwFscLr9EOksYj/J6c9ERJHL9C5nqYb7d72BfU0n6DhS+3C4sBna1WdWbefXk0SI1NSM/ItD1XhZyfKC8uJlo0T12giZhnZhSmb+TaZDEBFR65gsaESAAQb7jwgpHKEJG77WzZLSXr7JHjgwt6uIXGM6hym26F0h7kLLSpa/Ul687OJAAJki+BEgG0PcZ+upzjQdgYiIWsdYQZOYeVkCgE6m+o8U/Xtw1CBcEnvxtW6GmJSUnHYxbuj3Wjd36J9BiumJieNjwtHV7p3LisuKlv2gvHjpCK8tSQLcC8GfAGx1yxk2CoxNTJvCadBERBHI2HJzSzwp3BDg3OI67uVW2MV34huyWbzeFACfmo7RVmLrXe1jrKnVunhiOl8H4O/h7HTHjqW7ADzd8AcJCVfHRsVWD1dLhkE1E5B0UaSraAog8eHM5vHY0wAsCGefRETUdsYKGglICoQXkOfSmRfZYRMbbTpBhBBJBfCB6RhtMSD9sjQILjKdwzSF3B3uguZMlZWLTza8n856T/UfPLmnpVaqRyVdVTMAGSzQsQqkh2Tqo2K8420SEVHImdsQ2NLzOEJzbp05QhM2LB6bSTXip5xZ4umomwF8gQC5iZmX9d9d9PYe01kas2fbioMADgJYc/rtCZk5vaIQdaWq3gMgx7kexbEDVomIKHyMraFRGz1N9R1JOGoQPp35WjeLSsR/dgXAnaZDuIRl2Z47TIdoqcqiggNlRUv/Ul687FIRuQ7ASWda1gHtZdMLIqKOxOAaGu2pLv69sfXxatMRKMyivO75dx/yrbCs1W4lK6ILmpT03El6arc2OrXd5F0AfmE6R2uVFS19OSkz/9ui+oQDzUWlp0/tVVLy5mcOtEVERGFiboQmwi+KiDoqEY3oz66KhHq74kgzdMCgvDGmQ7RFlO35C6BVTrRV7wnEOdEOERGFj8FzaLSXub6JqLXURsR+dhMSro4F9EbTOdzGCiCi1xSVlLxZC8gORxqzba5cJCKKMMYKGlH0MNU3EbVBBK+h8cbWXB/urYAjguDWrKzpUS19WnL6lPP7D57slveDI4WIeLzumHdKRETNZm7KmaCzqb6JqPUUiDWdobVEJKJHIkKo5/H6I1e2+Fmi13sD1q7kjPzfDRw8OTMkyZph4MDcrgBSnWirzq457kQ7REQUPua2bQZa/G0gEZknQETuB5eYeVl/qF7mYJPVqvqqg+21iFjoA5VLnWqv4Uyaf7biqTGA/lcgYP1XSkbuexDrT9Wd8OK+jUtPOJXtXAIe65uAOvG+rK4sKjjoQDtERBRGJguaiLwoIqLI/Ox6betOFedGpVX11YqS5bc41V5LDRo0Lb5Gq/c7NtVK9YqEzJxelUUFB1rbhkIuhurFnarx++SMvLeg8pLW+d6oqHj9sBMZG5OckXs9oHMcaq7o1CAkERFFEo7QEFHLSGR+dp3e3Uwhf3eyvZbavv3VquSMvDcAXO9Qkz6vem8F8GsH2ooBcB1Er5PoOjs5Pe8TEbxtq7wvPllTvnXJ3rZ2MHDw5MxAQB4G5D4H8p6i8pFjbRERUdiwoAnC3eeAuNf4e6/E8MvHAwA2vrUaq//8uulI5DSNvBGa1Mwp42y1hzjWoOBwl6hubznWXiupynMi6lRB8/kaIycKmtNZEIxRYIyIPgS/Ijkjr1KBTaIoUUGxCCoU+pnX0v1S7zmiatfatr/W641Rv786JhDti4Xa/cWWVMuS81WREwhgnNOHYCqw1Mn2iIgoPFjQkGO+8tyPEB3/n+nlB/IAACAASURBVPXiY264FNn5F+CPt/6P0VzkuIgraGwE7nb02tfGS4WFi+qca7B1LH/da+rzVjm2c5tidFL6lKyKkiWFjrQXXIIACRBMkVP9QiAIBASw9FSd4vGhHn7A54Nl49QeNgJo6CaEHauOrjNepBIRUcsZPIeG2pPx9175hWLmc9HxsRh/b8s3TyJySlbW9CioOLvWxSPPOdpeK5WVFdRA5BUn2xQJdMyd4BR//aywgDucERFFIJMFjfFvN8k52VMntOo+iki1pgO0xPG6w1cBjp57tbd8+4QCB9trK4eLK7kDmO5xtk3XOxGwAj83HYKIiFqHBQ05wusNfv3T1H0UgSSyChqBs2fPKOQFYI7tZJttUZ5QvxSAk1sN90tJO5TnYHuup4of7y56e4/pHERE1DosaMgZEnxiuzq6bJeM08j57KanT+2twFQn21QJGN3d7CwFBX6BvuRkk2pZHWfamchbFSUXzTUdg4iIWs9kQRNR3/LSOUjwqoX1TLsTMZ/dOvHfBsDnYJMlu4pWfOxge85Qp6ed4ZqBA3O7Otym+yjWSF3drW4acSMiopbjCA05QiT4W8myuPdEe6IRVNAI4PRIgys2AzhTWcnEdwFUOthkTMAr0x1sz3UE+p746/PKygqOmM5CRERtY+xKUxQnTPVNzvJFR8Gymhih8Qi8nZz8kpxMEuCk6QzNMSAtfxiAUc62qq4saIA5tkIWOtqkOl4MuoVCMb+sv/8yFjNERO2DsYJGxdFFrGRQ4oi0JqecAYLE7PQwJqIQO2A6QHNYluMX5OvLi5dvdbhNx3jE8a2kJw5IvyytqQeoapXDfYaWYo0l1oXlJctmoaDAbzoOERE5w+RcoIi4KKJzy7r8QkceQ5FBVSPgszvdA+jtTraoLp1u9rnSoiUfAbLDyTY9lueupu6vKFn2C3itBBG5VYEnAGxzsn+nCPQ9hVxdXrJs3KnXiYiI2hOvqY4VOMjF4pGva79eSB4z5NR/aPAdAFLGDkHXfr1wdG8EXAtTk8Ry/+hqcubRfCj6OdikegP6vIPthcrzAL7nVGOquAvAnIZPd6PKty7Z29Dv8wCQmjq5b8AjkwRyAUSGAzoCQG+nMjWTArJJRF/2+/G33TuXF4e5fyIiCiNjNUVyRv5PAHXsFy+ZcdX370PqBUOb9didHxbi9R//OeSZKLRE8KOyomU/MJ2DIkfykCn9pD4w3BYZAWCoiCZBZQCA/gBi2tyByKdQLQRknQjWSn3gX6WlK/Y5Ep6IiFzP2AiNKA7yfJLIln3FhGYXMwAw8IIsDJs6HpvfXB3SXBRatorrR2jIXRpGcfYCWHLmfQmZOb18tncABAkiVjzUjlGRWKjEqtqxgESLwA+gXoFaCzhmqx6CJQdFtTJQfaJs9+7V1Wb+ZkRE5AbmppyJvY8nlESugRdk4ZKvXtPi50362rU4cegoSj/cEpJcFHqWYL/pDNR+VBYVHGhYU7nOdBYiIopM5nY5s6TcVN/UNkMuG4PLH7kTlsfT4udaHg+mPnIXhlw2JiTZKAxsu8x0BCIiIqLPGRuhsTVQ5kHLL4jJHF90FC760lXIvmJCm9rx+LzInXEL+g5Owso/vYb6Wp6xGkkkoKWmMxARERF9zuScL0nOyDsJoJPBDNRMaROyMfFLV6NL3x6Otnv004NY+dRr2LFqk6PtUshUlxcv69zUrldERERE4WR0EUtyet52CDJNZqDgLMtC2kXZGHVdDvpmDghpX/u2V2Ddy+9gx8pNsG07pH1Rm2wpL16WZToEERER0eeMTTkDABWUCVjQuE2nuFgMyR2DEdMuRnyf7mHps++gJFz+8J2o2n8YG159D1uXr0HN8ZNh6ZtahOtniIiIyFWMFjSiKIYg32QGOiU6LgYDxw9DxsQRGDAyo1UL/p0Q36c7Jn55GibceyV2rS9G8fsbsHP1ZtQe566sbiBAiekMRERERKczW9AINnEivjk9k/tiwKhBSD5/EBKHp8PyumeTBsvjQfLowUgePRj2N27Erg3FKP+kCLvXb8fBcp6XZ4qqbDSdgYiIiOh0Zqec2bIJFkuacOnSpzsSslKROCIDSecPQuceXULUkzq6PMvy/qe4AYDjB49i17oi7N5QjMrCUhzbf9ixvqhpliXcvYGIiIhcxeimAIMGTYuvsauPms7RHlkeQc/UBCQMTUW/IanoNzQFcT27OtO4E/WKgzXP8YNHsXdLGfZuLUXlllIcLK2EHWChHAJ2TYx02bdx6QnTQYiIiIg+Z7yQSM7I2wFgoOkckS6qUzT6Dk5GwtAUnDckBf0GJ8MXE+1oH7UnqmEHbMR06exIezVVJyGWILpzjCPtfa6+uhZ7t5Xj061lqNxShn3bylFXU+toHx2RAsUVxcu4iQcRERG5itEpZwAA1Y0QYUHTQjHd4tBvSAoShw1Ev6yB6DUwAZZlhaSvo3sPYP0r76N7/94YfvVFjrXbKT4WGxavxJE9n2HkNRPRtV8vR9r1xUQjaVQmkkaduva2bRsHdlZib+FO7Ck8NYpTfeS4I311JAKunyEiIiL3ccMIzfcB/Mh0DreL6RaHASMzkZg9EP2GpqLHgL4h7a+uphblH21F0TvrUPrxFiRmp+OaH38FYgV5y6gC0vL71Fa88v0/YvemEqSOHYrMSaOQPG4Iojo5O7p0psO796OycCf2bNqJXRuKcfJwVUj7ax/0v8uLl//UdAoiIiKi0xkvaJIy8yaLYrnpHG5jWRbOG5yMlHFDMGBkJnoP7B+8mHCIv7YeuzaUYMf7G7Bj1aZ/T9OK690Ntzz2bcR0DT7VbO+2cvQbnNzofZ9uK8d5Qe4DgJqqE3jhwV/h2L5DAABPlA9JozKQftEIpI0f5vjUucYc/fQgdq0vRtnHW1CxrhiBuvqQ9xlpRJFTVrLsHdM5iIiIiE5nvKDpOzy/c6dqPeKK6W+GxXTpjNQLs5A2IRuJ2enwRvtC2p+q4sDOSlSsL8KudcWo3FJ61oW8x+fFDY9+A30zBgRt59CufdixehPG3pTb6P0fv7AcqRdmoVdyv6BtfLZjD1586Dfw157Rf5QPCUNTMWBUBpJGZqLXwARIsJEgh/hr67F7Uwl2rNqE0g8KUX2Ma+AB1Nef6NStsnIxTzslIiIiVzFe0ABAckbuWkDON53DhM49uiBtfDbSLspGQlYaLE/o/knUVhzatQ97C0uxZ0spdq0vOudaksu+NR1Z+RcEvd8OBLBo5q+RMm4oLrit8TNSP/z7UpR9tAXT53+zyQM7C5d+iLcfX9Rkns+n3vUfmop+Waem3oVy5MoOKCoLd6Bk5UbsXL0ZJw4dC1lfbqbARxXFy4K/EYiIiIgMccmoiLUS0A5T0HiifMiYOBxZ+Reg39DUkF2Q+2vrsb94Fyq3lJ7a1nhbGWqPVzf7+SOvvaTJYgYAPnpuGfaX7EbKuKFNPm5/yW589NwyXHjH5UEfk5V/AQ5V7MP6l98N+pjqI8dRVPAJigo+AQBEx8Wg3+AU9BuagoShqeiTMcDRkS3LI0gcno7E4emY9NXrsHdLKQqXfIDilZs61LQ0UbxvOgMRERFRY1xR0IhgpSq+aTpHqHVP7IMhuWMwNP8Cx7Y+Pl3dyVrsKypH5ZYy7N1S1ugUsuZKGTMEF917dZOPqVhXhLWLVjS7zTULV5xaFzRmSNDHTLzvahz79BB2frC5WW3WHq9G2ZqtKFuzFWhYe9Rr4Knzd84bmoLEYWmI6RbX7IxNEUuQMGwgEoYNxKSv1aDovfXY9PoqHCitdKR9VxNdaToCERERUWNcMeUsPX1q73rxfwogNPsOG2R5PMi8ZASGXTEB/YakONr2sf2HUbl5JyoLS1FZuBOHd+93pN3eaf1x/S++3uROY1X7D+OFBx/79/qScbflNznl7KO/LwUaRlRu/uUDTW7R7K+txz++8zvsK9rV5r8LAPQY0Bf9hqYiISsV/YcNRHyf7o60+7m9W8uw+Y1VKHp3A+xAwNG2XcL2qfe8kpI3PzMdhIiIiOhMriho0A7X0fiiozB0yjiMunaSYxfQJw4dQ8Un27FrfTH2bN6B4weOOtLu6eJ7d8f0+d9E5x5dgj7GX1uPRbN/jQM7/zMy0dyCBgB6DUzA9LnfbHJq2IlDx7Bo5q9R9dnhVv9dgonr3Q2JwwZiwMhMDBiV2eTftSWq9h/GupffQeHSD+GvaVfT0T4sL152oekQRERERI1xxZSzU6w328M6GsvrQfbU8Rhz02TEdo9vU1v+mnrsKdyBinVF2LVuOw6W73MsZ2Oi42Iw7YdfbvICX1Wx4vGFXyhmWurAzkqseHwh8mfdFnTHss49umDaD7+MFx/6TYvW/TTH8c+OYNu/PsG2f51ah9Mz+TwMaDiIs39WGrydWrcGJ75Pd1zylWsxZvpkfPzCCmx+azVsf+SP2Kjqm6YzEBEREQXjmoJGxX5LVL5nOkdriQgyJ43ChXdNRZc2jMjUnahB6cdbsGPVJpR/si1s3/R7ony46vv3oUdS0wd2fvT3pSh6Z12b+yt6Zx269++NcUFGdQCgR1JfXPPD+/GP7/0+pK/DwfJPcbD8U6x/+V14O/mQfP5gpE3IRurYoYjq3KnF7cV2j8ekr12LUddPwuq/vonid9ZBVUOSPRwssd4ynYGIiIgoGNcUNBVF3VcnZxw5BKCH6Swt1Ss1AZO+dh0SslJb9fza49XYsWoTSlZuxK4NxWH/Vl8sQf7MW8+Zv/i9Dfj4eefOQP3ouWXocl5PDL5sdNDH9B2UhCmz78Cb//s07EDoiwJ/TT12rNqEHas2wfJ6MGBEBtIvGo60CdmIjotpUVtd+nTHlFm3IXvqeBT8/p84WBaRmwccKCvuusZ0CCIiIqJggh8KEnZbtHuvtNEAskwnaS5vtA8T7r0Kkx+4GV36tnxUZu/WMnz4zFtY8fhC7Fi1CUf3HoDa4f8m/5L7r8XQvLFNPqaysBRv/PRp2AG70fv7Z6chMTut0fv2bNqBPZt2NHpf+Zpt6J+d1uQ6o+6JfRDdORbla7c1mdFpaiuO7j2A0g8LsWHx+zi65wBiusUhvne3FrUT36c7si6/ANGxnVC5pTToa+hO8vLRQ4tfNJ2CiIiIKBgXFTRAl+4DLRGZbjpHc/QdlIRrfng/UscNbdE5MnUnarD17TVY8auFWLNwBQ6UVhq9wD3/hhyMvSW3yccc2rUPr/z3H1FfUxv0Ma0taNS2sWP1JqSMG4LYbsHXHJ03KAn+mjrs3VrWZNZQsQM2DpRWYsuyj1D0zjr4a+vQPbEPfNFRzXq+iKDfkBRkXjISn5VWomq/85sdhITgB0cP7gxvJUlERETUAq4qaDp3yir1RPkfANC8q0RDsq+cgKmP3I3YFpxvcmz/YXzwzBIsXfAsdq7ajJNHqkKasTkyLh6BS79+Y9CF+WjYbeyf3/nDOfO2tqABgEC9H2UfbUHGRSOaXLMyYGQGju07hAOle5vMEmo1VSexa30xNr6+EicPHUePpL6I7ty86Wid4mMx+NIxqKk6gf3FzmxLHTpaFag+8bVjx3b7TSchIiIiCsZVBU1VVVF91x4DR4jIMNNZguma0AtXz/kSLE/zjsw5tv8w3v3jK/jX44vw6fZy2H53TDdKGDYQV37vHlje4G+BupO1ePl7T+DInnMfP9KWgubzvnZvLMGgnPPh8TW+tEtEkDJmCPYU7nTFCIftt7GvqAKbFq/EsX2H0Htg/2YVNmIJkkYPQtE761BbdTIsWVtFZNGu0ncWmo5BRERE1BTXHWQpAldfQKWMHQrLOvfLVlN1Au8+8TKe+crPsW3FGti2OwoZAOjarxeu+M7dQQsHALADAbzx87/gQGn4FrIfKK3Eaz9+CoH64AMCHp8XV/73PejWv3fYcp2LbdvYuvxj/PUrP8e7f3wZNVUnzvkcy7KQMnZoWPK1ltri6s8iEREREVxZ0NT73wBwzHSO1rIDik1vrMIz9/8CGxa/77pzSDrFd8a0H34JMV07B32MquLtXy3Crk+KwpoNDaM5y375fJObI3SKi8W0H34ZMS2Y8hcOtj+ADa++j2e+8ig2v7HayAYPDjoSBc/SZjyOiIiIyCjXFTRlZQU1CvzTdI5gyj7eEnS05WD5Prw483EU/O4fqDnuvqlElteDqd+5C90Smh7dWP30G9j6trmdeovfXY/Vf236LMeu5/XEFd+9G56o1h2CGUo1VSfwr9+9hEUzH8ehisYPQ7VtG2Ufbwl7tmYTvFRS8mbwXSCIiIiIXMJVa2g+17XXwAMCuc90jsbUVp1EzdETSBo96N+L6W3bxicv/QtL5j6LqgNHTEcMavKDNyPtwqaXJ2187X2sfqbl5yi2dQ3NmfZuKUVMl1j0zUwK+pj43t0R17sbdq7e3OK84XDi0DFsWfYxLI+F8wYnf+H98u4fXkbFJ9tNRwxKVL9x5NDO3aZzEBEREZ2Law7WPF1F0fL3kzPytgBw5SKDTW+sQsX6IqSOGQIAKF2zFUcrD5iO1aQR11yCIZeNafIx5Wu34b3/eyVsmc7l3T++gvhe3ZDaRBE25LIxOFCyB+tffS+s2ZorUFePVU+/gcKlH0XS+2VzWcnyD0yHICIiImoO1005+zfBn0xHaMrRygNY/+p7WP/qe26/OEXC0FRMvO/KJh/z2Y49eOtnz8AOuGfdh9qKt+Y9i31FTW9vfNGXr0bi8MZHh9wikt4vCvk/0xmIiIiImsu1BY3fsv8CgHP42yiuT3dc8b17YHmCzy48cegYXvvJn1HXxMGZpvhr6vH6j5/C8c+CT+WzLAtTv3s3up7XM6zZ2qlav9T93XQIIiIiouZybUGzZ9uKg3Dx5gCRwOPz4qrv3tPkjmb1tXV4dc6TTRYMpp04XIXFP34K9bV1QR/TKS4WUx+5q8mtqKk55KXKogJ3DyERERERncbVV3+22AsstW4xnSNSTfzSVeid3j/o/aqKFY+9gAM7w3fWTGsd2FmJpfP+jiu+e/e/F9efqXd6f1x031V494mXw56vvRDgcdMZiIjaKmvBgnQEAmPEshJh293UsrpaqvUATqjIUVUt89j2zkDnzkWF3/jG8XBkGvy//9vTGxV1vogMtG27P4DOlki0AkcBHBKRgxIIbOxx8uTGgjlzgh/I1s7lzJnjPdCly0jY9hABUhXoAiAGQLWIHFWg1AoEtgxKSdmw6KabjJyNEQkZO5rGrwxdJDkj7z0AE03niDQpY4fgqv+5L+jFPwCsWbjinNsjN9e42/JxwW35jd734d+X4qO/O3OkyYS7r8Do6Zc1+ZjXf/I0dn7gzp3PXK6gvHjZpaZDhFL23Ln3qsjPzrj54JCkpOGh+qWTNX/+DaL629NvU+Aojh/PLpwz56xhx+x58z5RIOELj7esaYUzZnx0rr4ae24TFMAJiBwV1SMKbFNgnQW8v2nWrG3NbANouHgU236/Jc9x2MHNs2ZlnX5D1ty5D4rII2c8bvHmWbPud6LDrLlz54vI7affJsDvNs2a9SMn2h82b14egGcauat086xZ453o43Ntec+5Sfa8eaNt4CsC3AigRzOfZgMoBPChAm/DspYUzphxyKlMWfPmDRWRO2Db10JkSLOeJHISqmsAvKiW9WxL8oTy33LY/PkDoPrxmbdvnjXrvLa2PX3hQs/WioprIHIHVPMBBJ9a8h9VAiyxRZ4prKp6DXPmhPQEc7dkbC+fV6e5eoQGAERkvqqyoGmBuF5dkTfjliaLmV2fFOHDZ1u+PbNpq595Ez1T+iFlbPDfC7kP3oznvrkHVZ8dDmu2yKfzTCcItVqRxVHAEwBOP8Co79by8ssBvB6KPkX1fgB9T7/NEnl1UyPFDE5VGX3OfDxsO6o5fTX63HM+SdGwFchl0lDlDJs37yMR+f2mGTP+ApFz7hRi2bZXW9qvs87+XSYSd9ZrodrdqQ7FsrpC9QvtN3xL65Sz3jcN+mbPnTt+0+zZq53qqC3vOTcYsWBB/4Bt/16Bq1vxLa0FIBtAtgBfhm0Hhs2bt2jzrFm3tiVT1qOPjoRl/a8AU6EKNPH7+CyqsQAuAXCJ2PbcYfPm/dMj8oMNM2ee87TrUP5bei3L4w8EHP+cD5s//+atFRU/AZAObdHGRPEK3CiqNw7r3HmrzJv33U2zZoVkioabMkb65zVUXLuG5nNlRUtfAbDVdI5IYVkWpjx0BzrFB//i4EjlAbz5qLt2NGsutRVL5/8dR5rYKSw6Lgb5s2+DZbn+7e0iur28eKIzw3UuVjRr1gEAi8+8XUTuCUV/IxYs6A8g76z+gKdC0Z+Dxqnqn4fNn18wfO7cVNNhOpqsBQt6AJgW9AGWdW9YA7nY8PnzJwdsewuAqx1q0iOnCpxWyZozJypr7tz5YllrBJjqQJ5oALcEVDdnzZ07f/TPf97VgTZdIWvBgh7D5s17DarPA0hvU2MiQxT4Z/a8eYvSH3/csS8WIiEjnRIJV3zKef3NN/qmy5AwNPj1R6DejyWP/g21x6vDmstJtcerseTRvyFQH3yKccLQVIy+qempaXQateYCoR2udw2RP595kwLTGi4iHRUIBO466+es6taNM2dGyjk/l9gi7wybP3+A6SAdidj27Q0Xso1S1ZtHz5kTG95U7pO9YMEkG3gVwUfG6gBsALAIwJMAfifAcwCWAGj6PIBWGPX4472tuLh3RWTGOQ4uPwRgPYBlDXkWQmQpgB0NU+Aa4xORGbU+3/9zOrcJI+bPzxTbXgOgqTMl9kNkKUT+pCK/wakvgpYDCPqNpgI3dqqr+zDr5z8Pfip3O8pI/+H6KWcAgPr6p+HzfQ9AoukobtZjQF+MvWlyk49Z9efXsb8k8g+A31+yGyuffgOX3B/8S8xxt+Rh5+rNOFj+aVizRaAKHzx/Mx0iXIYMGPDm1oqKvQD6nXZzlBUI3AbgN072pSL3NDLR5KyCKqRUvysijY5yKxAvIr1V9XwAVwBobErWAKi+Nn3hwvODrTPyeDyf+gOB/2pFuq8BGHFG3pcgsrwljSgQud/QNO6+c9zfpTYu7oYga2w6hPTHH++idXXPAzirsBNgna36qAdYvHH27BPB2hg+d24fG7gIwPUQuRpAq0c/sh599Lz62tq3m1gnswPAUwIs2TRz5ifBpnKO/OUvuwUCgRwANylwHYBOp9+vqq5f+3wuWQsWpNu2/S80vt7PD+CvCvyhcObMNY2+TqoyfMGCC1T1awrc0UjxOFi83oLhv/jFJRsffrhVFzyRkJG+KCIKmrKygprk9PyfQb64sJb+w/IIcmfcAk+UL+hjytZsxYbFJtftOmvjq+9hQPZApF44rNH7La8HeTNuxcJv/wq23TEGH1pDRX9SUvym+w4hCpFFN90UyJo//6+i+vDpt+upaWeOFTTD5s+fANXMM272q2pYL0JV5L3Ns2ad84M/fsGCmGO2/U0BftTI6MDwreXl9wCNH3i8/tvfPgLgDy3NljV//uWi+sWCxrI+2DxzZovbai+yHn10JICRp98mwNsKTDrjoui+jlzQdKqr+x8AZy9GV/3hphMnftScxdcbZ8/e33A8xD9HP/GEr/b48euh+q2WroUav2BBTJVtvwKgsWLmAIAfRcfH/2HtV79aDwCYNStoWw2fpZcBvDzsscf6or5+FkS+BaBdrJFIf/zxLlJX91qQzUs22JZ1+5YZMwqBJl4nEd0IfADgg6z5839pqT6rQNYZj0q1PZ6XU+bMmVg2Z05Ne8tIZ4uEKWcAgF5dD/4fgFLTOdxq1LU56JsRfFbI8YNHsXzB89CWLWZzNVXFssdewPH9wRf/907rj5HXXRLWXBGmLN7X/S+mQ4Sbt/E1LKOzFyxo9dz5s6g2ts7hzcKHHnLlkOHqGTOqC2fNehQiNwI4eyRGZLaRYB2MWNZZozM28GjDNJbTTcr+5S8Hhi+Ze0xfuNAD4Kx1bwL8dvPs2XNas5PU2q9+tX7zzJkvbJ416yLY9rUteW6VbS8AMK6Ru0os1XGbZ8369b+LmRbY/OCD+zbPnj3bI5ItwIctfb4bRdfX/x7AoDNvF9W3oo8fn/DvQqGZCmfO3FAXCIwHUNDI3aPj4+JavNlNJGSks0VMQbN27dp6CP7XdA436pbQG+OCbJmMhgv/5QueR/WxoCPvEav2eDWW/2phk4XaBbdNQbeE3mHNFSlEZE5h4aLgJ5a2Uw27Ba0683Y7EHBkc4DxCxbEALjpzNsjYDMAbJ458zWIPN3IXYM45zu0subMiQJw2+m3CVA5NClpuQJnfvEgtt8fks0s3G5refnFAHqecXNNlN//PSfa3/zQQzua+9hhc+fmAPhqI3dtsVQv2jh7dpu/iN0wc2ZRz+PHJzas0YhY2fPmTRXV2xq566M4j+f6tXPmnGxNu9sffriqPhCYBmDjmfcp8PXsuXObvc15JGSkxkVMQQMA5UXd/gzFObct7Ggu++aN8EYHn2pWuORD7NpQHNZM4bRrQzEKlwT/8sob7cNl37wxrJkigQLFZQl1z5rOYYzqWcWFiNyRM2dOm6fiVqne0MhC5f1R8fEh2RraaaL6+0Zv9/k43BlC0rnztWdeqCvw7KKbbgp0sayXARz7wuMt627MmRNRv8edIMDZ84xF3l37yCNHwx9GHm3kTL86FbmtYUqbIwrmzPEXzpz5TX8g4PovRRqlKgqceQYYANRagcBdq2fMaNM6uO0PP1xln5o2fObocrB+IzMjBRVhPwgXBcSSH5hO4SYZF49A/+y0oPcfP3gUq56OiGuoNln51OImp571z05DxsUjgt7fIal8FwUFHfY0ao2NfQHAmcOWfT6Lj7+izW2rnvXNuar+rTXTTkzYdPz4ukZeG8C2+zX6BHKEAGdNU7RU/4qGKYEQWfSFO1WThsXFNb0TTHsk0thZKI7vWnYuwx59NB/A2Ebu+mHhzJkbQtHn9ocfrgxFu6E29ial+AAAIABJREFUbN68K87aAOTUl0g/3fjww9ud6GPLzJnrADx21h0ik4bNnz+hPWSk4CKsoAHKipY+L9D3TOdwA2+0DxPuvarJx7z9+KKI3qK5uepO1mL544uanHo28b6r4e0UfCSrQ1GsrChZ+pLpGCYVfuMbxwV48czbpfG1L82W9fOfJwlw1p7hnnDvbtYWc+bYCnx25s0i0stMoPZvxIIF/VXki3OHRT7ZOHv25n//Z0Nxc4Zz7YjW7tinDp4840Y7/D/cLauxqWbHLNVfhT2Ly6ll3d/IzUfjRBxdPyL19T8FcNYmN3rqgOMmRUJGCi7iChqcOtj6gSb2au8wzr8+B136BD/4euvyj1G+dltYM5m0a30Rtr+9Nuj9cb274fxrJ4U1k0vZqvJAw6HwHV1j0zeuzJw3r9UX7pbPd3cjU1A+Pv3CNBJIIz9jtemzNagNAqdG9b74O9m2v7BuZtPMme81sjnOtdk/+1nwXwTtkFjWobNvlOHhzDB87tzOjZ1PoiJ/bWqr6I4o67e/jRPVxg4Zfa6t07jOtOk73zncsHPdFwhwfVPTiSMhIzUtIgua8pLl6xRo7JuqDiOuZ1ecf+OlQe+vPV6NlU+9FtZMbvDe/72Kmqrgv0tGT5+MuCaKwI5AoE9W7FgavPLrQDbNmvUugDMXmPmigNtb26aq3t3IzZE17/3UWRdnT+sRCT6vk9rm7GmK9b7o6Oe+cIuI6tlbNXeyfb5bQ57PRcS2G1toP3L4/PkXhitD4NQo7FmHn1qqjW2o0bHV1FzW2LbTdqheK9tubDS8y2dxccHfH5GQkZoUkQUNAHj89iNnLpDsSC6690r4ooNvS//h35e0y13NzqXm+El8/FzwM/m80T5MuKuxL2E6Cq1CvZ/r0L6osV9YrZp2lj1v3iUAzlzUVuP1eJ5vXTQzsubOHQGg81l32PYWI4HauYb3Tfrptwnw5rpvfevsaX+2fdaXedLBpp3Zqm83ejvwwvBf/OKs7XZDQqSx9Q4nBiclrQ9L/5Hl7NdK5GRWcvKaUHRmiawMMounqTUqkZCRmhCxBU1p6Yp9EPzIdA4Teqf1R8akUUHvP7RrHza9vjqsmdxk4+urcGjXvqD3Z04ahd5p/cOayS0U8v2ysgJXnoNiisey/tLIL5YRDQcctojdSCGkIv9oOCwvYojI1xq5OWABKw3E6QjOPntGpNFZCJsfemgHTl0Mnc7ZM5RcruEsp2Vn3aGaZHs864fNn/+rrHnzhoYygwBn/RJWkU8W3XTT2Wc4dXCievbPUtX1oXqtNs6efQKqZy3ib+zf7N/3RUBGalpEz9UrL+r2WHL6kVsgGGM6SziNuzUPImdO0f+P959cDDvQcX+m2oEA3n3iFVz7k680er+IYNwteXj9px1rZoACH1UUd4vocwxCYcOMGXuy585dqiKXn367eDz3Anigue0M///t3Xt8VOW5L/Dfs2YSQBJBQatUCJRwMwluRWjFraIiSqvbVgSVeump7t292262SWaidlc7x2NVmJVg2ft01x5ta61aQXu8nBYFVASxAqKQZAiXKEOCWNsIhpu5zKxn/5FwTGbWDJNkkjWX3/fzyT/vmlnzsAjMetb7vs/j9w+1gKj64Ib90oKUVeL3z1aR220OrUxmGVrqMGnx4nyN/r05gMOHX471HrWsJ0Tkwu6D+l0Apf0VZ6qxVO81RC5D9L6uwVBdJMCiYtPcrcAbhuo7AmyeVFBQl8Qb1KjyogK8n6RzJ5UAc0sqKwsTeGlcIcvq7d7CqGulIu/1NZ64Os4/JWI0XiPadIiR4kjrhAZYETZcl99uWca7ALKifNWIgjMwbkZRzON7NtVlVSGAWBq37kJwcx3GTo/8v6LDuK8VYeS4UWjak5YVMHsjZADfA1Zkb6Ybj2H8CqrdEhqoLpz26KOeREstq2HMh2pexPDeGo/nNXi9yYy2X8xfvty1o7HxDgWqoBr53RCGalKaFlJ3OYaxIGp5n+qzAZ8vZsPbweHw8la3exmAwV+8RW+e9uijFelSGryvtnu9G4tNs9y2BO4XJggwQUX+SQHUNTYeKzbNrVB9W4F1OW73+j7MntpN86dqwv+jeBVAB0DUtRKgv1cK2J0/3tKMdIiR4kjzhAbYs/O16jET51SK6t1OxzIQZiycAzHsZ2essGLDr2I+1Ms6bz3+MsacNxmGK/p6iQim3zgbKx/KmtoSDwV3r+ba7hisw4dflLy8TyOaGo5sPXToartqNHbUrtyz6m8g4uidhIiUFJkxqo4aRh5UTxdgWl1Dw7cAjLZ7map6Al5vVIdrSgKR6OVmwBP2L+6w5e67m4tN80UAN3QZHtl6+PA1AP7QL3GmoFqP52clpvm5AsvsNuhH6Sj3PBMiMwXwhMLhULFprlSRJ84ePfqFRGdvCpctG4S2tiGR42JZA9/YM8UV+Xy5AKKulQL9ugxXRJqjkjgR24pA6RAjnVja7qHpKtdy+QBk/LTEiIIvYfwFsZdJ71r3Pg7uS9UHRAPv4L6/Yvf62CsAxs8swYixowY0Jkcodkl7+4NOh5HKOp+GPx11QCSh4gAlS5d+BcBFEcPqdrudX9eo+nMB1tv+WNZKUX0CqotiJDNhAHcGvN54T8Gplzo3sHfbBKzAru1e78YTvVfs99hkVXEAdFQq/CVcrnM7E7mePjxwA7hGVJ/b0dCwraiq6qoE3oNhx44NthtXw0irvXIDYfDgwVGJAjpmP/o1+VPV6L8LVdtY0iFGOrGMSGjq61e2qoE7Or98M9aMhVfGnZ1599nY1b2y1canV8EK23/HdczSZHyT7ZBAbwsG17Y4HUiqU8uyK608t/iRR+y6kndjhULfiew9I8AbW0tLg0kNcuCEIPJ/LcM4p9bjYZPAfqIuV1QCIieYnTlu8ujRr9osWblqytKlZyYtwDRRW1paV+vxzIPLVaTAwwD29vQcChSJZa0sNk0TPl/ce6PwoEG2X8RiWanaH+9zAEf7/CNyrKcf7NS10lj3gx0l6btJhxjpxNJ+ydlxDTtXbxg78YqfquI+p2PpD8NHnRZ3dqZ+PWdn7DTvb0L9+vcxcdZ5tscLZ07F8FGn4bP9UdVRM8X9wfo17zgdRDoIVFRsLTHN97V7lRk3QqGbAVTGfKOqSGXlrTZH0qv3TFeqL6pl/XB7RzUp6gfzly931TU03BIxrBoK/S6R969YsCBc5Pc/LSJlXYZd7lDoVgCLkxtteqgtLa0DcA+Ae6YsWTLBJXJxZ3nl8zs3Xyey17a8eOjQ02oBu35SAIDPmptb8vIit8sBahjD+vpn6A8KzAl4PG/19Tx/t3Tp2FA4bNcDKCanrpUAw22GW+yWAKdDjHRiGTFDc1xwVPv/AiQj6xUXTJ8Sc3ZGLcXmZ18b8JjSxeZnX4NaMWZpDEFBjMIBaU+xYe/u4Vxq1gMK2FUki2x42M3UqqrLABREDDfnGUaq7GUIx/iJTWSeGEagsz8K9YO6xsa5ALrNpgjwRuDuuxsSPYfdbI4muEwy09VVVOyu9Xofr/V4bq/1eM5pyc3NV8P4KlQrAKyJ+29A5NaiysofxDoc9PlaAEQXX7AsuxvUrNZ5raIKXIhqfyd/dn8Xtr0L0yFGOrGMSmiwdm1Ixbo5234h6jdUx+27ku0ONH6C+g1Zt5+5Wdyum1nVrGfUMJ4C0BoxXFximtNivceyrOiER/X3fy4r+7w/YuwpBWbVejzuyJ9B+fm5Rjg8WkWuVZGnbW7wTlWRlQPZfT3L2PWeSWi52XG1HYUaIot9TCqurGRzvgj1ixa1BsrKNtV6vf5aj+eKsMs1WlWrbP69Ax03s/dPWrw4P9b5FPgo+k0ywvbF9HHkgKV6Wj9/ZnSJaZHov7MvpEOMFEdmJTQAGnat+VBF/9XpOJItuHk77JZzWpaFTc+sciSmdLLpmVUxr19wcyY2P9fvB3e8kq77NxwTKCs7AOBFm0O2T70nLV6cD8O4LnLcsp/pSSlbvve99uq77toXKC9/KVBe/m3DsmYg8iZN9SRVff7cZcv6+4s96cRm2YYaRvKWWVtW9PKlBGvjTjTNkVC9OmL4qMuynu9pGAqwOEAv1JWWfhzwessNy5oZo3zuqTk2e5yOE8Bu6dXU5EaZMaKulSHS48bFPSGAXaPMeN+J6RAjxZExe2i6ati15rcFhVdcBMEdTseSLM37m7DuFy/g4n/+JgyjIw+1LAvrfvECDjRwduZEDjR8EvP6Ne9vcjq8JJP/2rt7dXTFLkqIGsavxbIWdBsDbipctqy8ftGibk9z3S7XDZ2lYLvankiVqlRTXVHx3jmVlZeFVTd2XQqhwKhQW9vPAcx3NsKeUcs6GtWAOLpPUO8ZRj4i8hcROZzIW3OAW2z2cwy1RJqLY5XYji16LbLqgql+/79Ve71He3qybFNdUfHe2X7/Nw2RP0cV9ujoTWVbFENEtqnqpRHD06Eq3AMRZRuAWV0HFJjWX9eqcNmyQdrWVhw5LiLxWhekQ4wUR0YmNACQA/cPQwido8B0p2NJlpo/vY2Grbsw7vyOPR973q3LwJvx/pMl129jjrqyplt4fwgcOrSqOC9vH4CzugyfOqS9/R8ArOj6WrGfuUnbYgDbyst3FZnmP0rEn1OB64uXLJlTW1GRPtPBIgejhoCYS4h6zCY5UiDqM+3E+L2BTdf73soPi1yPBCumZbvOJp0vAvhm13EVuSDWexSwK7YyvKSyclJNFrSR6AkFNtrsAB529tKlZ28HAsn+vEEtLefDMKJmUC3VTekcI8WXcUvOjquvX9nqsmQegIwqX9W8vwlbX1qPrS+tz8Sb8X6X4dfvryF1X19fv9J2TTglyOezoBq92Tpir8yUJUsmRPYQARCC251QlapUFfB4nhPgpagDhlF5onK2KcUmoYnVOLSXxiT4md0UmeZ0ALFLViaJcNlZj4jIKzbDwwqXLbNt2CltbavsCguo6s39EmAaawdWd6zE7U5UI6v8JYWI2J235WTDWBfrPekQI8WXPl9OvfDBB6saYciNAEJOx0LUz0KiesNH9Sv3OR1IRlD9dVSTPpEru/b4cLlcUU/ZVeSPtXfemfZrQCUcrrC5WSsuysu7IcZbUo4CjTbDZxZVVZ3a13N33uQWRh2wrBP++xPVgapCdnHxkiXjB+iz0p+qbXW5k1pbbStd1dxzz0EAb0QdELl92qOPJlIeOmvs8niaoLo+clxUb5vl8yV1pdA0n+8kiNxkc+hP8Qq1pEOMFF9GJzQAsHfnqtchuMvpOIj6kwKeYP2atU7HkSlqKyo+ABD55eYywuGOp2o+nwGbJ3eGZaV8MYBEVN91106I/CZyXID70mWWpmj06OrOhoDdWVaflyEPaW09z2Z5WMgANsd731ifb7DdjYyoflcNY25ffgR4JuoDWcI5caq5dsPho0eju7l/8Z7/YzN6RsvhwzF72GQtkcdtRs/429ChSf0dbc3P/z6Ak6M/3vbzI1+U+jFSTBm7h6arvbtWVxUUXjEOgh86HQtRsinwaMPu1ezmnmQK/EqAbn1YRPU7AJYU5eVdEbHHBgA+GXH06B8HNsr+Y1jWTy2R2yK+JyaX5OXdVAM85WBoCVmxYEG42DQ3Aei2cVuABQBe7cu5VSR6pkqkutrjibsJP3/o0Os0oveEAIEar7fPiXCRaX4qQPdkSeQ2+Hz3wedL1Q72qcMwxkcWeQBwMODzRfUnOW7k0aN/aMrL2w1gQtdxASqLHn54VU96CiVqqt8/NB2LPeiRI89Kfv4DUO22VFNEFhc/8shLyZjZnmKaBVD12RyqrikrW4ny8rSPkWJLiydtybC3fvidKmJXjpUonf2xYffwmA3gqPcGHzmyAkD3qlUiU872+78qds02VZ9c6/NlzPLWaq93D2xKAlvAffOXL0/W5vX+JfInm9F5E00zuv9DggqXLTsZkYlDR7Jr91nd2DW9VNWkJIcBj2czgN0Rw2d1Jt90Aqo6z2a4Jt571vp8IRH5d5tDJ4vb/eQFVVVDkhchUOz3L7KARck850AJ+HxtYll2N/KnaDj8KFTtO4cnaP7y5S4X8BiAoZHHVPXHiVQqS4cYKbasSWiAFeHQkUELFWAFCcoMgi0tQ+QGNs/sH1t8vmMQWR45bojcGVkNCR03qxmx3Kwrcbl+GrkHUYCJdQ0NC52LKnFuw3jMZtnZsBzA39tzDmlrexDA6RHDbSGX6+fx3lf08MNjAFwWMaxutzt6qVhviUQlR5lYHKDENL9dYpr3TXv44aR0ci/2+xfYFPgA7IpjRKgpL18R42HpxYcta9XfLV1q1w2+R0oeeuiUYtP8PUR+piLp8TDBRo3H8xuovhk5LqrXFpvm/+5twjB/+XLXjoaGxwHMjjqo+nzA6305k2Ike1mU0AD79798TA18C0DSp4GJBlhQ2tqv/qR6VdotPUgzdiWYbwQwuOuAABsDHk/GdWitKS39EMCTNofuTYdZmq2lpZ/ZrYsX4DvFfv8DPT1fsd9/jwJRM6ICPFNXWhrVabzba3Jy/ofNd+6GraWlSWukpzYJDYBrk1EIIaWonqLA/2x1u4NFfv/9U0yzoLenKvb7vwHDsHsY0aqh0Aqb8SjtqncA+NDm0N+HwuE/F1VVXdWb2Ip8vtwS0/wndbt3AkibghwxiSgM4xaoRlefFfmXksrKFyY/+OCInpxyqt9/+o69e/+fAlH7lhQIhtrbv5dxMZKtrNhD01XjztX7zxp/5eUuw1oH4MwE3kKUaj4xDNdVe4Kr7bpbUxLVlpe/XWyaOwBMjvvCDJydOU5crge0oxhC1++LCdsbGm5Ohz4ng9rb72t1u78BoHvFL5F/LzbNmQrcF/B43op3jiLTnG6o3q8idjemH7lzc71xg1AVVFbabRRP6l6kQFlZfee+oRldhgcZ4fBCAP/Zk3OJ6kUlfViad1xY9eN+bDQ7XETudQE/Lvb716nI71yqr3Uul4yrxDSnWSJlUF1os3cGCixOdA/MLo+nqcQ0v6HAmzazd5PFslYWm+YbIvJfaGtb01khLaazq6qKxLIWCHC7Al9GZIPYNFZbXt5YtGTJt8QwVkU2JVbgH9y5ubtK/P4lrSKP7/J4YvZWmOr3n26J3GEBXkTsS+t0UFSv3fGjH32aiTFGSpN/r/0q6xIaANj3wav1o8fPmWMYuhZAjzJtIoc1qRqX79n5yk6nA8kWCvxagMVxXvJ5bnv77wcwpAFVU1r6YZFp/i5y35AA987y+Z5K9X1DW+6+u7loyZLrxTD+HDmzBuBSAdYXm+bHAN5Ukb1iWZ/CMBTAqbCs0RC5BMBotb+pDClw4/uLFsXtd1ZkmpdCZFzEcHuorS2hGYAeUX0KIjO6jYl8t6cJDUQeTMaCfjGMqIaV/UAgcokAl1giKDbNv6jIRkN1nwV8CtWDBjBIDWMYVCcBmKZAgdgkMh1nkw1HDx9+qCcB1Hg8O6YuXnyx5XK9CsBuxuhSVb0UOTnhYtPcAiAIoEmBJlF1QeSUzqT7XFhWZFKUUQIVFRtKqqq+rqov2VT7OlVFHs4FHig2zU0q8p5hWfsU+FxETtKOXlLnWR1N02PNEjcJcFWN11udyTF2k17/XvtFViY0AND4warasROumK2C16E4xel4iBJwyDIwt3Hnq0nvWkxxWNZvYRg/jfn/perzW+6+u3nA4xpAYlkPwDBujrgG4z8dOvQWACk/OxWoqNhatGTJbDGM5wCcYfOSMwHcKKqACP7/E/v4T8YPiOoNtV5v3NmdjtOI3T6WV5LxZDZKTs6zCIWqut5IKXBuUWXlOYHy8m1J/7zUdIaoXqsdiTcg0tFUKlYC05XqmzpkyNXB8vKWnn5o9V137SyqqjpPLOsJAFfHeJmrcwZtBrrElwgBnnHZL49LOzVlZW+WmOZXATynQJHNS9wAZorqzOMPExK8Yd8SBubVeTx7syFG+kJW7aGJFNy9eqsKrrHtVUCUWo6qga837lz9rtOBZJtARcVfANh1EQc6Z3AGNqKBV1tR8YHYLI9SkR8nu+lcfwlUVGxwGcb5fS3Z3GmduFzTa7zeNSd6YefG9euiDtjvd+mzztKyUXFlUnGAsMv1BlR/CyB2j5ieO6SqpVMKCi4P/OAHR3p7kkBZ2YFaj+caFblegV1Jim0dRC6s8XgWbisr+yhJ53Rcjcezwzpy5DwBfgKg19e802dQrRh55MjXkpkopEOM1CGrExoAaNi5eoMl1qUADjgdC1EMzWrgyoadqzc4HUjWUrUrDgAFggGPJ7pbeAayDOMBAJEV9b7SNHRo2jQR3FZW9lGtx3MVDGO6AM/18GFWC4CXFbio1uO5pLNgwgm15eTcCCCyfO+RfJETVtDqg+hkSfXbRT6fbfPIdLO9rCxQ6/XeNig//3QFrlLVKqi+a/P7mYgtqlqak5tbGPB6H1mxYEFSqkYGysufDxw5MkVFrhXgOYgc6+EpGgFUCjCl1uO5pLa8/O1kxJVqAj5fW43Hc78aRoEA9wDoaXGVbQA8Lbm5BbVer78/lsCmQ4zUOdtJQEHhledBrFcAnOZ0LOloxsI5+OrCObbHNj69CpueXjXgMWWIA4YYc/fsepXlxomSbJbP5z6Qn3++pXqhiJyllnUqRI5XBDsIkYOq+hGAt3HkyKZ4TRbJeZMWL87PcbtLxLImWYYxCapfko79D0NVpEUs6zBEDkE1CNVthsjWaq/3rwMRW5HPl+vKzz8vDEyDZX1FREYByAOQA6AZqgdF5G8QqVbgndry8saBiCsVTTHNArfqhRCZoqpjITIMIoNEtUWBZlUNAtjusqy3qu+6ax9jJDCh6a5gwuwpgKwG8GWnY0k3TGj6gchfwoY1Z9+ONXGbuxERERFls6xfctbV3t1r6sJhXAoF1zaS04KWFfp7JjNERERE8TGhibDvw9W7kWNcAAU3X5NTtoXUfVFj/esfOB0IERERUapjQmNjb92rH7ecJLMEeNnpWNJF69HYFS7jHaMIIq8MNoZc9FH9Sq65JSIiIkoAE5oYPqledTS4e/i3APkPp2NJB8HN22FZVtS4ZVkIbu5pQZDsJNBf7h3Vds3OnS8ddjoWIiIionQRq4MpAQC2a/OBD1aecmrhIQhmMwGMrfXwMbQ0H8WYaZMgnQ2mLMvCul+8gIb32NT+BEIKKd27e/W9CAajs0IiIiIiiolVzhI0bsKciy3ocgBfcjqWVDZs1EiMO38KAGDPu3Vo3t/kdEiprklFb2rYteaEDfqIiIiIKBoTmh74cuHcs9wSWgHga07HQhlAsMVoD8/bs+d1VtUjIiIi6iUuoeqBj+pX7stR9ywBljkdC6U3gf4yL2f4TCYzRERERH3DGZpeGjNx9q2i8h/o6EJMlKhmQL+/d/eap50OhIiIiCgTMKHpg3HjLitQt/GkQi5yOhZKCxstDX+b/WWIiIiIkodVzvrgs8/2NH82dcyTww65jongEl5PiiEkAv/Ikw/csiPwNqskEBERESURZ2iSpGD8nJkQ/TUEE52OhVKJ7hTFd4L1a95xOhIiIiKiTMQZhSRpPvhB4yknj3lM3O4wgJm8tlkvJAK/tIduDH74etDpYIiIiIgyFWdo+sFZk2eXGGF5TIAZTsdCjngfatyxt/7V95wOhIiIiCjTMaHpN/NdYwubF6moj5XQskazAj9p2D38P4EVYaeDISIiIsoGTGj62ZcnXz4iJ2zcp8APuAwtY1kQPGW0W949e177xOlgiIiIiLIJE5oBUlA4+1wVeUSAi52OhZLqTQHuDO5evdXpQIiIiIiyEROaATamcPYCiDwgwASnY6G+0J2qxo8b6lc953QkRERERNmMCY0jfMaYwg3zRPAggEKno6EeUOxVQx5sGNX2K6xdG3I6HCIiIqJsx4TGQdOmTcv52+FTbhKVnwD4itPxUGwKNAKozFX3L+rrV7Y6HQ8RERERdWBCkwIKC+cOajPabxWVMgCTnY6HuqmDoCovZ/hvA4EVbU4HQ0RERETdMaFJLTJm4uzLRfFvgFztdDBZTbFBgZ811A//A0swExEREaUuJjQpavTEy6cb6roT0OsADHY6nizRAsgfLEOXNu5c/a7TwRARERHRiTGhSXFjx84abuXmLhDV7wM4x+l4MtQOVfwmZLQ/vn/X2iangyEiIiKixDGhSSMF4+fMhKF3ALgOwDCn40lzn0HwvFj6WLB+zTtOB0NEREREvcOEJg0VFs4d1IbwHDF0PhTXAjjZ6ZjSxOeAvqaCFaEjQ57bv//lY04HRERERER9w4QmzZ111gVDXEOGfh2QeQDmABjhdEwppgmQVYD1vLSH/hQMrm1xOiAiIiIiSh4mNBnFZ4wZ//a5EJ0tIrMBnQXA7XRUA8yC4H0B1ljQNQ2jQmvZAJOIiIgoczGhyWCjJs4a6bZyZ0FwoQG9UIFzMzDBCSnwHiBvC6y32iX0Jjf2ExEREWUPJjRZ5EtT5wwdfFRmwNALAT0XkHMAHQfAcDq2BFkAPgRQDcj7otZbbceGbOJeGCIiIqLsxYQmy51WNCtvaFtukSXWVFGjBKqFEIwFMM7B/jefA9gDIChAvSVa64Jr27HBGviketVRh2IiIiIiohTEhIZiKphy5ZloD42FyDiFnCbACIiOEMhIhZ4GNUYAmtf58mEQGFDkADg+dgSCdijCAA51jh2G4lMx0KTQJqh8qsCnBvBXVSsoofCeYHDtXxz6IxMRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERG6f1RWAAAAGUlEQVQREREREREREREREREREREREVGP/TczfkvOkgeAmgAAAABJRU5ErkJggg==";
 (function(){
@@ -783,52 +829,49 @@ var SORT_BANK = [
 ];
 
 /* ---------- PLACEMENT LOGIC ---------- */
-function computePlacement(ngrt, age, isaBand, isaAspect){
-  var gap = ngrt - age;            // reading age relative to chronological age
-  var tier;
-  if(gap <= -1.0) tier = 'support';
-  else if(gap >= 1.0) tier = 'push';
-  else tier = 'core';
+function computePlacement(isaBand, isaAspect){
+  // ISA Reading score against the shaded Grade 5 band (middle 60% of ISA Grade 5 students)
+  var tier = (isaBand === 'below') ? 'support' : (isaBand === 'above') ? 'push' : 'core';
 
   // ISA Reading aspect profile sets the route.
   // Strongest at retrieving (finding stated detail) -> picture-led entry that pinpoints moments,
   // building towards interpretation. Strongest at interpreting or reflecting -> words-led entry.
+  // Neither changes the KUDS: only the amount of support or push and the entry route change.
   var route = (isaAspect === 'retrieving') ? 'visual'
             : (isaAspect === 'interpreting' || isaAspect === 'reflecting') ? 'verbal'
             : 'balanced';
-
-  // ISA Reading result against the school's Grade 5 cohort nudges borderline readers.
-  // It never lowers the KUDS: only the amount of support or push changes.
-  if(tier === 'core'){
-    if(gap <= -0.5 && isaBand === 'below') tier = 'support';
-    if(gap >= 0.5 && isaBand === 'above') tier = 'push';
-  }
-  return { tier:tier, route:route, gap:gap };
+  return { tier:tier, route:route };
 }
 
 var TIER_LABEL = { support:'Support tier', core:'Core tier', push:'Push tier' };
 var TIER_CLASS = { support:'t-support', core:'t-core', push:'t-push' };
 var ROUTE_LABEL = { verbal:'Words-led route', visual:'Picture-led route', balanced:'Balanced route' };
+var ISA_GROUPS = ['isa1','isa2','isa3','isa4'];
+var ISA_KEY = { isa1:'a', isa2:'b', isa3:'c', isa4:'b' };
+var ISA_ASPECT_OF = { isa1:'Retrieving', isa2:'Retrieving', isa3:'Interpreting (main idea)', isa4:'Interpreting (theme)' };
+function isaChoiceText(name, value){
+  var inp = document.querySelector('input[name="'+name+'"][value="'+value+'"]');
+  return inp ? inp.parentNode.textContent.trim() : value;
+}
+function isaScore(){
+  var s=0; ISA_GROUPS.forEach(function(n){ var c=document.querySelector('input[name="'+n+'"]:checked'); if(c && c.value===ISA_KEY[n]) s++; }); return s;
+}
 var ISA_BAND_LABEL = { below:'below Grade 5 band', around:'inside Grade 5 band', above:'above Grade 5 band' };
 var ISA_ASPECT_LABEL = { retrieving:'retrieving', interpreting:'interpreting', reflecting:'reflecting', even:'even profile' };
 
 /* ---------- BUILD BUTTON ---------- */
 document.getElementById('buildBtn').addEventListener('click', function(){
   var name = document.getElementById('stuName').value.trim();
-  var ngrt = parseFloat(document.getElementById('ngrt').value);
   var isaBand = document.getElementById('isaBand').value;
   var isaAspect = document.getElementById('isaAspect').value;
-  var ageRaw = parseFloat(document.getElementById('age').value);
-  var age = isNaN(ageRaw) ? 10.5 : ageRaw;
 
-  if(isNaN(ngrt)){ alert('Please type your NGRT reading age (for example 10.6).'); return; }
   if(!isaBand){ alert('Please choose where your ISA Reading score sits on the Grade 5 band.'); return; }
   if(!isaAspect){ alert('Please choose your strongest ISA Reading aspect.'); return; }
 
-  var p = computePlacement(ngrt, age, isaBand, isaAspect);
+  var p = computePlacement(isaBand, isaAspect);
   if(!name){ alert('Please type the student\u2019s name first.'); return; }
   STATE.name = name;
-  STATE.ngrt = ngrt; STATE.age = age; STATE.isaBand = isaBand; STATE.isaAspect = isaAspect;
+  STATE.isaBand = isaBand; STATE.isaAspect = isaAspect;
   STATE.tier = p.tier; STATE.route = p.route;
 
   // Show the placement readout
@@ -836,7 +879,6 @@ document.getElementById('buildBtn').addEventListener('click', function(){
   chips.innerHTML =
     '<span class="chip tier '+TIER_CLASS[p.tier]+'">'+TIER_LABEL[p.tier]+'</span>'+
     '<span class="chip route">'+ROUTE_LABEL[p.route]+'</span>'+
-    '<span class="chip">Reading age '+ngrt.toFixed(1)+'</span>'+
     '<span class="chip">ISA Reading: '+ISA_BAND_LABEL[isaBand]+'</span>'+
     '<span class="chip">Strongest: '+ISA_ASPECT_LABEL[isaAspect]+'</span>';
 
@@ -844,9 +886,9 @@ document.getElementById('buildBtn').addEventListener('click', function(){
     (name ? name+', here' : 'Here') + '\u2019s your route';
 
   var whyTier = {
-    support:'Your reading age is below your year group, so you\u2019ll get extra sentence frames, smaller steps, and support cards ready when you need them. The goals are exactly the same.',
-    core:'Your reading age is around your year group, so you\u2019ll work at the core level. Support and push cards are there if you want them.',
-    push:'Your reading age is ahead of your year group, so you\u2019ll get extra push cards and an extension &mdash; still the same goals, taken further.'
+    support:'Your ISA Reading score is below the Grade 5 band, so you\u2019ll get extra sentence frames, smaller steps, and support cards ready when you need them. The goals are exactly the same.',
+    core:'Your ISA Reading score is inside the Grade 5 band, so you\u2019ll work at the core level. Support and push cards are there if you want them.',
+    push:'Your ISA Reading score is above the Grade 5 band, so you\u2019ll get extra push cards and an extension &mdash; still the same goals, taken further.'
   };
   var whyRoute = {
     verbal:' Because your ISA Reading shows you are strongest at '+(isaAspect==='reflecting'?'reflecting on texts':'interpreting texts')+', your starting hints lean on words and discussion.',
@@ -870,18 +912,25 @@ document.getElementById('startBtn').addEventListener('click', function(){
 function applyAdaptation(){
   var tier = STATE.tier, route = STATE.route;
 
-  /* --- Do Now route wording --- */
+  /* --- Do Now (ISA practice) route + tier wording --- */
   var lead = document.getElementById('doNowLead');
-  var q1 = document.getElementById('doNowQ1');
   if(route === 'visual'){
-    lead.innerHTML = 'Picture your favourite film or book in your head. You can sketch it if that helps.';
-    q1.innerHTML = '1. What happens in it? (Picture the main character and their problem.)';
+    lead.innerHTML = 'Read the story one paragraph at a time and picture each one like a comic panel: who is there, and what do they <b>do</b>? Then answer the questions, just like in the ISA Reading test.';
   } else if(route === 'verbal'){
-    lead.innerHTML = 'Think of your favourite film or book and get ready to put it into words.';
-    q1.innerHTML = '1. What is it mostly about? Describe the character and the problem in a full sentence.';
+    lead.innerHTML = 'Read the story carefully and notice the words that show how Layla <b>thinks and feels</b>. Then answer the questions, just like in the ISA Reading test.';
   } else {
-    lead.innerHTML = 'Think of your favourite film or book. Answer in one sentence each:';
-    q1.innerHTML = '1. What is it mostly about? (Name a character and the problem.)';
+    lead.innerHTML = 'Read the story carefully. Then answer the questions, just like in the ISA Reading test. Each question shows which reading skill it checks.';
+  }
+  var isaFrame = document.getElementById('isaFrame');
+  if(tier === 'support'){
+    isaFrame.style.display = 'block';
+    isaFrame.innerHTML = '<b>Sentence frame:</b><span class="s">At the beginning, Layla thought Sami ______.</span><span class="s">At the end, Layla ______.</span><span class="s">This shows the theme because ______.</span>';
+  } else if(tier === 'push'){
+    isaFrame.style.display = 'block';
+    isaFrame.innerHTML = '<b>Push:</b><span class="s">Compare what Layla says in paragraph 1 with what she says in paragraph 4. Explain how that change reveals the theme, and why the main idea alone does not tell you the lesson.</span>';
+  } else {
+    isaFrame.style.display = 'none';
+    isaFrame.innerHTML = '';
   }
 
   /* --- Sort length by tier --- */
@@ -1052,7 +1101,7 @@ function updateProgress(){
     if(nb) done++;
   });
   // Single-choice groups in the workbook (trailers + zootopia choices are saved, not graded).
-  var radioGroups = ['trA','trB','zoot','eptheme'];
+  var radioGroups = ['isa1','isa2','isa3','isa4','trA','trB','zoot','eptheme'];
   var radios = 0;
   radioGroups.forEach(function(name){
     if(document.querySelector('input[name="'+name+'"]:checked')) radios++;
@@ -1234,6 +1283,19 @@ document.querySelectorAll('[data-check]').forEach(function(btn){
       gate();
     }
 
+    if(what==='isaMC'){
+      var missing = ISA_GROUPS.filter(function(n){ return !document.querySelector('input[name="'+n+'"]:checked'); });
+      if(missing.length){
+        fb('isaMC','retry','<b>Answer every question first.</b> Still to do: question '+missing.map(function(n){return n.replace('isa','');}).join(', ')+'.');
+        gate(); return;
+      }
+      // Recorded for the teacher report; no right/wrong shown, matching the rest of the workbook.
+      ISA_GROUPS.forEach(function(n){ lockRadios(n); });
+      lockCheckBtn(btn);
+      fb('isaMC','correct','<b>Saved. &#10003;</b> Your answers are recorded. Now answer question 5 &mdash; that is where you show your thinking.');
+      gate();
+    }
+
     if(what==='eptheme'){
       var c = document.querySelector('input[name="eptheme"]:checked');
       if(!c){ fb('eptheme','retry','<b>Choose a theme first.</b> Which one is a lesson that runs through the <em>whole</em> story?'); return; }
@@ -1330,6 +1392,11 @@ function outstandingItems(){
   if(affLeft>0){
     items.push({label:'Quick Check \u2014 '+affLeft+' statement(s) still need True / False', el: sectionOf(affRows[0])});
   }
+  // Do Now ISA practice: every multiple-choice question answered
+  var isaLeft = ISA_GROUPS.filter(function(n){ return !document.querySelector('input[name="'+n+'"]:checked'); });
+  if(isaLeft.length){
+    items.push({label:'Do Now \u2014 ISA question(s) '+isaLeft.map(function(n){return n.replace('isa','');}).join(', ')+' still need an answer', el: document.getElementById('doNow')});
+  }
   // Enemy Pie theme choice
   if(!document.querySelector('input[name="eptheme"]:checked')){
     items.push({label:'Enemy Pie \u2014 choose the best theme', el: sectionOf(document.querySelector('input[name="eptheme"]')) });
@@ -1407,7 +1474,7 @@ function collectAnswers(){
   var out = [];
   var certNameVal = (document.getElementById('certName').value||'').trim() || STATE.name || 'Star Student';
   out.push({q:'Student', a: certNameVal});
-  out.push({q:'Placement', a: TIER_LABEL[STATE.tier]+' \u00b7 '+ROUTE_LABEL[STATE.route]+' (NGRT reading age '+(STATE.ngrt?STATE.ngrt.toFixed(1):'?')+', ISA Reading '+(ISA_BAND_LABEL[STATE.isaBand]||'?')+', strongest aspect '+(ISA_ASPECT_LABEL[STATE.isaAspect]||'?')+')'});
+  out.push({q:'Placement', a: TIER_LABEL[STATE.tier]+' \u00b7 '+ROUTE_LABEL[STATE.route]+' (ISA Reading '+(ISA_BAND_LABEL[STATE.isaBand]||'?')+', strongest aspect '+(ISA_ASPECT_LABEL[STATE.isaAspect]||'?')+')'});
 
   var descMap = {theme:'Theme \u2014 big feelings, music, sense of destiny.', main:'Main idea \u2014 walks through what happens; suits younger viewers.'};
   var trA = document.querySelector('input[name="trA"]:checked');
@@ -1424,6 +1491,14 @@ function collectAnswers(){
       val = nb ? '(completed in notebook)' : '(left blank)';
     }
     out.push({q: f.getAttribute('data-label') || 'Answer', a: val});
+  });
+
+  out.push({q:'Do Now \u2014 ISA practice score (Q1\u2013Q4)', a: isaScore()+' / 4 correct'});
+  ISA_GROUPS.forEach(function(n, i){
+    var c = document.querySelector('input[name="'+n+'"]:checked');
+    var chose = c ? isaChoiceText(n, c.value) : '(no answer)';
+    var mark = (c && c.value===ISA_KEY[n]) ? '\u2713 correct' : '\u2717 incorrect';
+    out.push({q:'   ISA Q'+(i+1)+' ['+ISA_ASPECT_OF[n]+']', a:'You chose: '+chose+'  |  Correct: '+isaChoiceText(n, ISA_KEY[n])+'  \u2014 '+mark});
   });
 
   var z = document.querySelector('input[name="zoot"]:checked');
@@ -1516,9 +1591,8 @@ document.getElementById('savePdfBtn').addEventListener('click', function(){
   var trPush     = val('Two Trailers \u2014 Push card response');
   var trDebate   = val('Two Trailers \u2014 Debate: is a blend better?');
   var etDiff     = val('Exit Ticket \u2014 Difference between main idea and theme');
-  var etTheme    = val('Exit Ticket \u2014 Theme of your Do Now story');
-  var doNowAbout = val('Do Now \u2014 What is your story mostly about?');
-  var doNowLesson= val('Do Now \u2014 What lesson did it teach you?');
+  var etTheme    = val('Exit Ticket \u2014 Theme of a film or book you know');
+  var isaQ5      = val('Do Now \u2014 ISA Q5: How Layla\'s action shows the theme');
   var epMain     = val('Enemy Pie \u2014 Main idea (what happens)');
   var epTheme    = val('Enemy Pie \u2014 Theme + evidence from a character action');
   var epPush     = val('Enemy Pie \u2014 Extension (push)');
@@ -1660,15 +1734,28 @@ document.getElementById('savePdfBtn').addEventListener('click', function(){
     top = heading('Section 2 \u2014 Exit Ticket', top);
     top = answerBlock('In one sentence, what is the difference between a main idea and a theme?', etDiff, top, true);
     top = spacer(top, 4);
-    top = answerBlock('Theme of your Do Now story \u2014 using a character\u2019s action', etTheme, top, true);
+    top = answerBlock('Theme of a film or book you know \u2014 using a character\u2019s action', etTheme, top, true);
 
     /* ── PAGE 4: Full answers (all remaining sections) ── */
     top = newPortraitPage();
     top = heading('Full Answer Record', top);
 
-    top = subheading('Do Now', top);
-    top = answerBlock('What is your story mostly about?', doNowAbout, top, false);
-    top = answerBlock('What lesson did it teach you?', doNowLesson, top, false);
+    top = subheading('Do Now \u2014 ISA Reading practice: The Torn Kite', top);
+    top = body(isaScore() + ' / 4 correct (multiple choice)', top, 8);
+    top = spacer(top, 2);
+    ISA_GROUPS.forEach(function(n, i){
+      if(top > PH-80){ top = newPortraitPage(); }
+      var c = document.querySelector('input[name="'+n+'"]:checked');
+      var ok = !!(c && c.value===ISA_KEY[n]);
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(9.5);
+      pdf.setTextColor(ok ? 44 : 200, ok ? 140 : 50, ok ? 44 : 50);
+      var line = (ok ? '\u2713' : '\u2717') + '  Q' + (i+1) + ' [' + ISA_ASPECT_OF[n] + '] \u2192 You chose: ' + (c ? isaChoiceText(n, c.value) : 'no answer') + (ok ? '' : '  |  Correct: ' + isaChoiceText(n, ISA_KEY[n]));
+      var ls = pdf.splitTextToSize(line, LW-8);
+      pdf.text(ls, M+8, top);
+      top += ls.length * 12 + 3;
+    });
+    top = answerBlock('Q5 [Reflecting] \u2014 How Layla\u2019s action shows the theme', isaQ5, top, false);
     top = spacer(top, 6);
 
     top = subheading('Story Sort', top);
@@ -1765,14 +1852,14 @@ document.getElementById('resetBtn').addEventListener('click', function(){
   document.querySelectorAll('.feedback').forEach(function(f){f.className='feedback'});
   document.querySelectorAll('.needs-attention').forEach(function(s){ s.classList.remove('needs-attention'); });
   var wl = document.getElementById('whatsLeft'); if(wl){ wl.classList.remove('show'); wl.innerHTML=''; }
+  ISA_GROUPS.forEach(function(n){ document.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ r.disabled=false; }); });
+  var isaBtn = document.querySelector('[data-check="isaMC"]'); if(isaBtn){ isaBtn.disabled=false; isaBtn.style.opacity=''; isaBtn.style.cursor=''; }
   passZoot=passTheme=passSort=passAffirm=false;
   document.getElementById('showCert').disabled=true;
   document.getElementById('certWrap').classList.remove('show');
   document.getElementById('stuName').value='';
-  document.getElementById('ngrt').value='';
   document.getElementById('isaBand').value='';
   document.getElementById('isaAspect').value='';
-  document.getElementById('age').value='';
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
